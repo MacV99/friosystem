@@ -1,3 +1,8 @@
+---
+import { Image } from "astro:assets";
+import ind8 from "../assets/galeria/ind-8.avif";
+---
+
 <section id="nosotros">
   <div class="nos-texto">
     <h2>Quiénes somos</h2>
@@ -18,12 +23,12 @@
   </div>
 
   <figure>
-    <img
-      src="/img/gallery/ind (8).avif"
+    <Image
+      src={ind8}
       alt="Grúa subiendo un equipo de aire acondicionado a una azotea"
-      width="1200"
-      height="1600"
-      loading="lazy"
+      format="avif"
+      widths={[400, 600, 900, 1200]}
+      sizes="(min-width: 750px) 540px, 100vw"
     />
     <figcaption>Ingeniería que enfría, eficiencia que perdura.</figcaption>
   </figure>

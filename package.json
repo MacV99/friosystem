@@ -3,17 +3,21 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/iconos.mjs && astro dev",
+    "build": "node scripts/iconos.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
-    "astro": "^5.16.0"
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "astro": "^5.16.0",
+    "bootstrap-icons": "1.13.1",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
-    "playwright": "^1.60.0"
+    "playwright": "^1.60.0",
+    "subset-font": "^2.10.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

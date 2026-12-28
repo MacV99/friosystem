@@ -1,9 +1,14 @@
+---
+import { Image } from "astro:assets";
+import lg from "../assets/LG_logo.png";
+---
+
 <section id="marcas">
   <h2>Marcas</h2>
 
   <ul class="marcas-lista">
     <li class="marca-lg">
-      <img src="/img/marcas/LG_logo.png" alt="LG" loading="lazy" />
+      <Image src={lg} alt="LG" width={183} format="webp" />
       Distribuidor autorizado
     </li>
     <li>Mirage</li>

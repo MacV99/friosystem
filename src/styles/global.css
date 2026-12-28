@@ -1,18 +1,28 @@
-/* =============================================
-   Global Styles — Plantilla base MacV
-   Colores neutros por defecto; sobrescribir
-   en project.css para cada proyecto.
-   ============================================= */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  /* COLORES — escala neutra (sobrescribir en project.css) */
-  --clr-primary:       #1a1a1a; /* color principal — dark */
-  --clr-primary-mid:   #333333; /* variante media — hover */
-  --clr-primary-light: #eeeeee; /* variante clara — fondos */
-  --clr-green:        #555555; /* acento — botones, activos */
-  --clr-green2:       #777777; /* acento hover */
-  --clr-accent:     #999999; /* tercer color — eyebrows, íconos decorativos */
-  --clr-danger:        #e11d48; /* rojo semántico — errores/alertas */
+  --clr-primary:       #1a1a1a;
+  --clr-primary-mid:   #333333;
+  --clr-primary-light: #eeeeee;
+  --clr-green:        #555555;
+  --clr-green2:       #777777;
+  --clr-accent:     #999999;
 
   --clr-dark:  #191919;
   --clr-dark2: #464646;
@@ -21,20 +31,12 @@
 
   --transition: all 0.2s ease;
 
-  /* CANALES RGB (sobrescribir en project.css junto con los colores) */
   --rgb-primary:   26, 26, 26;
-  --rgb-green:    85, 85, 85;
-  --rgb-accent: 153, 153, 153;
 
-  /* SOMBRAS */
   --shadow-sm: 0 2px 8px  rgba(var(--rgb-primary), 0.08);
   --shadow-md: 0 4px 20px rgba(var(--rgb-primary), 0.12);
   --shadow-lg: 0 8px 40px rgba(var(--rgb-primary), 0.18);
 }
-
-/* =============================================
-   BASE
-   ============================================= */
 
 * {
   margin: 0;
@@ -96,10 +98,6 @@ p {
   line-height: 1.5;
 }
 
-/* =============================================
-   FLEX HELPERS
-   ============================================= */
-
 .flex-column {
   display: flex;
   align-items: center;
@@ -113,10 +111,6 @@ p {
   justify-content: center;
   flex-direction: row;
 }
-
-/* =============================================
-   SECTIONS & FOOTER
-   ============================================= */
 
 section,
 footer {
@@ -133,11 +127,6 @@ footer>* {
   max-width: 900px;
 }
 
-/* =============================================
-   BOTONES
-   ============================================= */
-
-a.boton,
 .button1 {
   padding: 10px 20px;
   border-radius: 14px;
@@ -175,30 +164,6 @@ a.boton,
   color: var(--clr-white);
   border-color: var(--clr-primary);
 }
-
-/* =============================================
-   ANIMACIONES GENÉRICAS
-   ============================================= */
-
-@keyframes floatUp {
-  0%   { transform: translateY(0px);  opacity: 0.6; }
-  50%  { transform: translateY(-8px); opacity: 1;   }
-  100% { transform: translateY(0px);  opacity: 0.6; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0);    }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* =============================================
-   HOVER & RESPONSIVE
-   ============================================= */
 
 @media (hover: hover) {
   .button1:hover {

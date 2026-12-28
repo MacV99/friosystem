@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import lg from "../assets/LG_logo.png";
 const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 const enlaces = [
   { nombre: "Inicio", href: "/" },
@@ -23,7 +25,7 @@ const enlaces = [
       ))
     }
     <div class="nav-lg">
-      <img src="/img/marcas/LG_logo.png" alt="LG" loading="lazy" />
+      <Image src={lg} alt="LG" width={183} format="webp" />
       Distribuidor autorizado
     </div>
   </div>

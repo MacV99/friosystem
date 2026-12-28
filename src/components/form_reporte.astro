@@ -202,7 +202,6 @@ import FsToast from "./FsToast.astro";
       </div>
     </div>
 
-    <!-- ── PANEL DE FIRMA ── -->
     <div id="firma-panel" class="firma-panel" aria-hidden="true">
       <div
         class="firma-hoja"
@@ -247,12 +246,9 @@ import FsToast from "./FsToast.astro";
       </div>
     </div>
 
-    <!-- ── MODAL ── -->
     <FsModal modalId="fsr-modal" />
   </div>
-  <!-- /formulario-reporte -->
 
-  <!-- ── TOAST ── -->
   <FsToast toastId="fsr-toast" />
 </div>
 
@@ -569,7 +565,6 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* ── FIRMA: panel de dibujo ── */
   .firma-panel {
     position: fixed;
     inset: 0;
@@ -867,19 +862,9 @@ import FsToast from "./FsToast.astro";
 <script>
   // @ts-nocheck
 
-  /* ── URL DEL GOOGLE APPS SCRIPT ──────────────────────────────────────
-     Pega aquí la URL de tu web app después de publicarla en Apps Script.
-     Ejemplo: "https://script.google.com/macros/s/AKfy.../exec"
-  ─────────────────────────────────────────────────────────────────── */
   const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbzO7TUz_kLC2dQBo4p-su7O0ltJ2NMoX8H7JbXXey6FUwNEe60XOIkw9K4UDbhLmzpX/exec";
 
-  /* ── TÉCNICOS EDITABLES DESDE GOOGLE SHEETS ─────────────────────────
-     Pestaña "TECNICOS" publicada como CSV (Archivo → Compartir → Publicar
-     en la web → pestaña TECNICOS → CSV). Un nombre por fila en la
-     columna A, con encabezado "TECNICO". Se guarda la última lista en el
-     teléfono para que funcione sin internet. Si falla, queda la lista fija.
-  ─────────────────────────────────────────────────────────────────── */
   const TECNICOS_CSV_URL =
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vTLng3XkAb9JG896pidqqMlH_q46Za3anbgs8cH72NeFGJ4hJZtZraaoW2addA4witXsiFvihNVDN1J/pub?gid=2073220326&single=true&output=csv";
   const TECNICOS_KEY = "fs_tecnicos";
@@ -914,14 +899,12 @@ import FsToast from "./FsToast.astro";
   }
   cargarTecnicos();
 
-  /* ── CONTROL DE ACCESO ── */
   function verificarAcceso() {
     const input = document.getElementById("acceso-password");
     if (input.value === "friosystem123") {
       document.getElementById("acceso-card").remove();
       document.querySelector(".hero").classList.remove("llena");
       document.getElementById("reporte-mantenimiento").classList.add("abierto");
-      // Mostrar cola local y tratar de sincronizar lo pendiente al entrar.
       renderPendientes();
       sincronizarPendientes();
     } else {
@@ -931,7 +914,6 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* ── TOAST ── */
   let fsrToastTimer;
   function fsrToast(msg) {
     clearTimeout(fsrToastTimer);
@@ -944,7 +926,6 @@ import FsToast from "./FsToast.astro";
     );
   }
 
-  /* ── MODAL ── */
   function fsrModalShow({ title, body }) {
     document.getElementById("fsr-modal-title").textContent = title;
     document.getElementById("fsr-modal-body").innerHTML = body;
@@ -962,14 +943,12 @@ import FsToast from "./FsToast.astro";
     if (e.target === this) fsrModalHide();
   });
 
-  /* ── BOTÓN: estados visuales ── */
   function setBtnEstado(estado) {
     const btn = document.getElementById("btn-generar");
     btn.disabled = estado === "cargando";
     btn.textContent = btn.disabled ? "Guardando…" : "Guardar reporte";
   }
 
-  /* ── FOTO: comprimir y previsualizar ── */
   let fotoBase64 = null;
 
   async function comprimirImagen(file, maxWidth = 1280, calidad = 0.78) {
@@ -1011,17 +990,12 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* ── FIRMA: panel de dibujo ──────────────────────────────────────
-     Los trazos se guardan como listas de puntos (no como píxeles), así
-     se pueden deshacer, redibujar al girar el teléfono y exportar
-     recortados y nítidos sin importar el tamaño de la pantalla.
-  ──────────────────────────────────────────────────────────────── */
   const FIRMA_TINTA = "#0a1a2f";
   const FIRMA_GROSOR = 2.6;
 
-  let firmaBase64 = null; // imagen final que viaja con el reporte
-  let firmaGuardada = []; // trazos de la firma aceptada (para "Cambiar")
-  let firmaTrazos = []; // trazos en edición dentro del panel
+  let firmaBase64 = null;
+  let firmaGuardada = [];
+  let firmaTrazos = [];
   let firmaTrazoActual = null;
   let firmaAncho = 0;
   let firmaAlto = 0;
@@ -1039,13 +1013,11 @@ import FsToast from "./FsToast.astro";
     for (const t of trazos) {
       const p = t.map(([x, y]) => [(x - dx) * escala, (y - dy) * escala]);
       if (p.length === 1) {
-        // Un toque sin arrastrar: se dibuja un punto.
         ctx.beginPath();
         ctx.arc(p[0][0], p[0][1], (FIRMA_GROSOR * escala) / 2, 0, Math.PI * 2);
         ctx.fill();
         continue;
       }
-      // Curvas entre puntos medios: la línea sale suave, no quebrada.
       ctx.beginPath();
       ctx.moveTo(p[0][0], p[0][1]);
       for (let i = 1; i < p.length - 1; i++) {
@@ -1071,8 +1043,6 @@ import FsToast from "./FsToast.astro";
     document.getElementById("firma-aceptar").disabled = vacio;
   }
 
-  /* Ajusta el lienzo al tamaño real en pantalla. Si cambió (giro del
-     teléfono), reacomoda lo ya dibujado para que no se pierda. */
   function firmaAjustarLienzo() {
     const r = firmaLienzo.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -1109,7 +1079,6 @@ import FsToast from "./FsToast.astro";
   firmaLienzo.addEventListener("pointermove", (e) => {
     if (!firmaTrazoActual) return;
     e.preventDefault();
-    // getCoalescedEvents da todos los puntos intermedios → trazo más fiel.
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
     for (const ev of evs.length ? evs : [e]) {
       const pt = firmaPunto(ev);
@@ -1127,7 +1096,6 @@ import FsToast from "./FsToast.astro";
   firmaLienzo.addEventListener("pointerup", firmaSoltar);
   firmaLienzo.addEventListener("pointercancel", firmaSoltar);
 
-  /* Devuelve la firma recortada a su contorno, sobre fondo blanco. */
   function firmaExportar() {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const t of firmaTrazos) {
@@ -1143,7 +1111,6 @@ import FsToast from "./FsToast.astro";
     y0 -= margen;
     const w = x1 - x0 + margen;
     const h = y1 - y0 + margen;
-    // Tamaño fijo de salida: nítida en el documento y liviana para enviar.
     const escala = Math.min(700 / w, 320 / h, 3);
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(w * escala));
@@ -1234,7 +1201,6 @@ import FsToast from "./FsToast.astro";
     if (firmaPanel.classList.contains("firma-visible")) firmaAjustarLienzo();
   });
 
-  /* ── LIMPIAR FORMULARIO ── */
   function limpiarFormulario() {
     document
       .querySelectorAll(
@@ -1247,28 +1213,14 @@ import FsToast from "./FsToast.astro";
           el.value = "";
         }
       });
-    // Resetear foto
     fotoBase64 = null;
     document.getElementById("foto-camera-input").value = "";
     document.getElementById("foto-gallery-input").value = "";
     document.getElementById("foto-preview").style.display = "none";
     document.querySelectorAll("#formulario-reporte [aria-invalid]").forEach(quitarError);
-    // Resetear firma
     firmaQuitar();
   }
 
-  /* ────────────────────────────────────────────────────────────────
-     COLA LOCAL DE REPORTES (offline-first)
-
-     Todo reporte se guarda primero en localStorage y luego se intenta
-     sincronizar con el Apps Script. Si no hay red, queda "pendiente" y
-     se reintenta solo al recuperar conexión (evento online) o a mano.
-
-     Estados:
-       pendiente → guardado local, aún no llega a la base de datos
-       error     → se intentó enviar pero el servidor rechazó (no es falta de red)
-       (sincronizado) → llegó a la base; se elimina de la cola
-  ──────────────────────────────────────────────────────────────── */
   const COLA_KEY = "fsr_reportes_pendientes";
   let fsrSincronizando = false;
 
@@ -1278,8 +1230,6 @@ import FsToast from "./FsToast.astro";
     }[c]));
   }
 
-  /* La falta de red se detecta por navigator.onLine o por el TypeError
-     típico de fetch cuando no hay conexión ("Failed to fetch"). */
   function esErrorDeRed(err) {
     return (
       !navigator.onLine ||
@@ -1304,7 +1254,6 @@ import FsToast from "./FsToast.astro";
       localStorage.setItem(COLA_KEY, JSON.stringify(cola));
       return true;
     } catch (err) {
-      // Suele ser QuotaExceededError: la foto base64 llenó el localStorage.
       console.error("No se pudo guardar la cola local:", err);
       fsrToast("El teléfono no tiene espacio para guardar el reporte.");
       return false;
@@ -1338,7 +1287,6 @@ import FsToast from "./FsToast.astro";
     guardarCola(cargarCola().filter((r) => r.id !== id));
   }
 
-  /* Envío puro al Apps Script. Devuelve { consecutivo } o lanza error. */
   async function enviarDatos(datos) {
     if (!APPS_SCRIPT_URL) throw new Error("URL de Apps Script no configurada");
     const res = await fetch(APPS_SCRIPT_URL, {
@@ -1355,8 +1303,6 @@ import FsToast from "./FsToast.astro";
     return { consecutivo: json.consecutivo || "" };
   }
 
-  /* Traduce el error técnico a una explicación en lenguaje natural que
-     le diga al técnico, en pocas palabras, qué fue lo que pasó. */
   function mensajeNatural(err) {
     if (esErrorDeRed(err)) {
       return "No hay Internet en este momento, así que el reporte no se pudo enviar. Quedó guardado en el teléfono y se enviará solo cuando vuelva la conexión.";
@@ -1377,18 +1323,13 @@ import FsToast from "./FsToast.astro";
     if (/timeout|timed out|tard/.test(msg)) {
       return "El envío tardó demasiado y se canceló. La conexión puede estar muy lenta; inténtalo de nuevo. El reporte sigue guardado en el teléfono.";
     }
-    // Si el servidor devolvió un motivo en palabras (ej. "Faltan datos
-    // obligatorios"), lo mostramos tal cual porque explica bien qué pasó.
     const motivo = (err?.message || "").trim();
     if (motivo && /[a-záéíóúñ]/i.test(motivo) && !/apps script reportó fallo/i.test(motivo)) {
       return `El servidor no aceptó el reporte: «${motivo}». Sigue guardado en el teléfono; corrige lo que haga falta y vuelve a intentarlo.`;
     }
-    // Cualquier otro caso: mensaje genérico claro (sin jerga técnica).
     return "No se pudo enviar el reporte por un problema inesperado. Sigue guardado en el teléfono; vuelve a intentarlo y, si continúa, avisa al administrador.";
   }
 
-  /* Intenta sincronizar un registro. Actualiza su estado en la cola.
-     Devuelve true si llegó a la base de datos. */
   async function intentarSincronizar(r) {
     try {
       const { consecutivo } = await enviarDatos(r.datos);
@@ -1404,8 +1345,6 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* Auto-sync: recorre solo los pendientes (falta de red). Los "error"
-     de servidor se reintentan a mano para no repetir un envío inválido. */
   async function sincronizarPendientes(todos = false) {
     if (fsrSincronizando || !navigator.onLine) return;
     const pendientes = cargarCola().filter((r) => todos || r.estado === "pendiente");
@@ -1456,7 +1395,6 @@ import FsToast from "./FsToast.astro";
     btn.textContent = cargando ? "Enviando…" : "Enviar todos";
   }
 
-  /* Texto explicativo bajo el badge, en lenguaje natural. */
   function detalleEstado(r) {
     if (r.estado === "error") {
       return r.error || "No se pudo enviar por un problema inesperado. Sigue guardado en el teléfono.";
@@ -1464,7 +1402,6 @@ import FsToast from "./FsToast.astro";
     return "Se envía solo cuando vuelva el internet.";
   }
 
-  /* Pinta el panel de reportes en cola. Oculto si no hay ninguno. */
   function renderPendientes() {
     const panel = document.getElementById("fsr-pendientes");
     const lista = document.getElementById("fsr-pend-lista");
@@ -1542,7 +1479,6 @@ import FsToast from "./FsToast.astro";
     campo.addEventListener("input", () => quitarError(campo));
   });
 
-  /* ── ENVIAR REPORTE ── */
   async function enviarReporte() {
     const v = (id) => document.getElementById(id)?.value.trim() ?? "";
 
@@ -1585,7 +1521,6 @@ import FsToast from "./FsToast.astro";
 
     setBtnEstado("cargando");
 
-    // 1. Guardar SIEMPRE en local antes de intentar enviar → nunca se pierde.
     const record = agregarACola(datos);
     const quedoGuardado = cargarCola().some((r) => r.id === record.id);
     renderPendientes();
@@ -1598,7 +1533,6 @@ import FsToast from "./FsToast.astro";
       });
     };
 
-    // 2. Sin conexión → queda pendiente, ni se intenta enviar.
     if (!navigator.onLine) {
       if (!quedoGuardado) return avisarSinEspacio();
       setBtnEstado("normal");
@@ -1611,7 +1545,6 @@ import FsToast from "./FsToast.astro";
       return;
     }
 
-    // 3. Hay conexión → intentar enviar.
     const res = await intentarSincronizar(record);
 
     if (res.ok) {
@@ -1625,7 +1558,6 @@ import FsToast from "./FsToast.astro";
       return;
     }
 
-    // 4. Falló el envío. El registro ya quedó marcado (pendiente | error).
     if (!quedoGuardado) return avisarSinEspacio();
     const registroActual = cargarCola().find((r) => r.id === record.id);
     const fueRed = !registroActual || registroActual.estado === "pendiente";
@@ -1646,7 +1578,6 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* ── CONECTAR ZONA DE FOTO ── */
   const fotoCameraInput = document.getElementById("foto-camera-input");
   const fotoGalleryInput = document.getElementById("foto-gallery-input");
   document.getElementById("btn-camara").addEventListener("click", () => fotoCameraInput.click());
@@ -1654,7 +1585,6 @@ import FsToast from "./FsToast.astro";
   fotoCameraInput.addEventListener("change", () => previsualizarFoto(fotoCameraInput));
   fotoGalleryInput.addEventListener("change", () => previsualizarFoto(fotoGalleryInput));
 
-  /* ── PANEL PENDIENTES: eventos ── */
   document
     .getElementById("fsr-pend-sync-all")
     ?.addEventListener("click", () => {
@@ -1685,7 +1615,6 @@ import FsToast from "./FsToast.astro";
       if (si) descartarUno(si.getAttribute("data-si"));
     });
 
-  /* ── CONECTIVIDAD ── */
   window.addEventListener("online", () => {
     sincronizarPendientes();
   });

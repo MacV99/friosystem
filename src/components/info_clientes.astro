@@ -70,7 +70,6 @@
     </div>
   </div>
 
-  <!-- ── PLANTILLA HTML PARA REPORTE V2 (html2canvas) ── -->
   <div
     id="reporte-html-preview"
     style="position:fixed;left:100vw;top:0;pointer-events:none;z-index:-1;width:794px;"
@@ -79,7 +78,6 @@
       id="reporte-html-doc"
       style="width:794px;font-family:Montserrat,Arial,sans-serif;font-size:9.5px;background:#fff;border:2px solid #032132;color:#000;line-height:1.3;"
     >
-      <!-- ENCABEZADO -->
       <div
         style="display:flex;border-bottom:1px solid #032132;min-height:60px;"
       >
@@ -124,7 +122,6 @@
         </div>
       </div>
 
-      <!-- BARRA AZUL -->
       <div
         style="background:#032132;color:white;font-size:7.5px;font-weight:600;letter-spacing:0.5px;padding:4px 8px;text-align:center;border-bottom:1px solid #032132;"
       >
@@ -132,7 +129,6 @@
         CIVILES
       </div>
 
-      <!-- DATOS DEL CLIENTE -->
       <div style="display:flex;border-bottom:1px solid #032132;">
         <div style="flex:1;border-right:1px solid #032132;">
           <div
@@ -192,7 +188,6 @@
         </div>
       </div>
 
-      <!-- TIPO SERVICIO / INVENTARIO / TIPO EQUIPO -->
       <div
         style="background:#032132;color:white;display:flex;border-bottom:1px solid #032132;"
       >
@@ -306,7 +301,6 @@
         </div>
       </div>
 
-      <!-- PARÁMETROS + REGISTRO FOTOGRÁFICO -->
       <div style="display:flex;border-bottom:1px solid #032132;height:380px;">
         <div
           style="flex:1;border-right:1px solid #032132;display:flex;flex-direction:column;"
@@ -501,7 +495,6 @@
             </div>
             <div style="flex:0.4;padding:2px 4px;font-size:7px;">°C</div>
           </div>
-          <!-- DESCRIPCIÓN dentro de la columna izquierda -->
           <div
             style="background:#032132;color:white;font-size:8px;font-weight:700;padding:3px 6px;text-align:center;border-top:1px solid #032132;border-bottom:1px solid #032132;"
           >
@@ -528,7 +521,6 @@
         </div>
       </div>
 
-      <!-- MATERIAL + FIRMA -->
       <div style="display:flex;border-bottom:1px solid #032132;">
         <div style="flex:1;border-right:1px solid #032132;">
           <div
@@ -584,7 +576,6 @@
         </div>
       </div>
 
-      <!-- CALIFICACIÓN + OBSERVACIONES -->
       <div style="display:flex;">
         <div style="flex:1;border-right:1px solid #032132;">
           <div
@@ -950,19 +941,14 @@
   }
 </style>
 
-<script is:inline>
+<script>
   //@ts-nocheck
 
   const SHEET_URL =
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vTLng3XkAb9JG896pidqqMlH_q46Za3anbgs8cH72NeFGJ4hJZtZraaoW2addA4witXsiFvihNVDN1J/pub?output=csv";
 
-  /* ── REGISTROS ACTUALES ── */
   let _registrosActuales = [];
 
-  /* ── CSV PARSER (maneja campos con comas entre comillas) ── */
-  /* Parsea CSV completo respetando comillas: maneja comas y saltos de línea
-     dentro de campos entre comillas, y comillas escapadas ("").
-     Devuelve array de filas, cada fila array de celdas (trim aplicado). */
   function parseCsv(text) {
     const rows = [];
     let row = [],
@@ -1003,17 +989,13 @@
     return rows;
   }
 
-  /* ── BUSCAR COLUMNA POR PALABRAS CLAVE ── */
   function findCol(headers, ...keywords) {
     return headers.findIndex((h) => keywords.some((kw) => h.toLowerCase().includes(kw.toLowerCase())));
   }
 
-  /* URL del Apps Script — mismo endpoint usado para guardar reportes. */
   const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbzO7TUz_kLC2dQBo4p-su7O0ltJ2NMoX8H7JbXXey6FUwNEe60XOIkw9K4UDbhLmzpX/exec";
 
-  /* Convierte URLs de Google Drive a formato CDN hotlinkeable.
-     Soporta: drive.google.com/uc?id=ID, drive.google.com/file/d/ID/view, open?id=ID, lh3.googleusercontent.com/d/ID. */
   function normalizarUrlDrive(url) {
     if (!url) return "";
     const patrones = [
@@ -1030,7 +1012,6 @@
     return url;
   }
 
-  /* Extrae file ID de cualquier URL de Drive/lh3. */
   function extraerIdDrive(url) {
     if (!url) return "";
     const patrones = [
@@ -1047,7 +1028,6 @@
     return "";
   }
 
-  /* Pide al Apps Script el archivo en base64 para que html2canvas pueda capturarlo sin CORS. */
   async function obtenerFotoDataUrl(url) {
     const id = extraerIdDrive(url);
     if (!id) return "";
@@ -1065,7 +1045,6 @@
     return texto.toLowerCase().replace(/[\s.]/g, "").split("-")[0];
   }
 
-  /* ── LÓGICA DE BÚSQUEDA ── */
   async function buscarDatos(identificacion, url) {
     const res = await fetch(`${url}&rand=${Date.now()}`, {
       cache: "no-store",
@@ -1216,8 +1195,6 @@
     });
   }
 
-  /* ── REPORTE: HTML → html2canvas → jsPDF ── */
-
   function loadScript(globalKey, url) {
     return new Promise((resolve, reject) => {
       if (window[globalKey]) { resolve(window[globalKey]); return; }
@@ -1229,8 +1206,6 @@
     });
   }
 
-  // Normaliza para comparar sin importar mayúsculas ni acentos
-  // (ej. "Instalación" del Sheet vs "Instalacion" de la etiqueta).
   function normalizarComparable(str) {
     return str
       .trim()
@@ -1240,7 +1215,6 @@
   }
 
   function marcarCheckboxHTML(id, valor, etiquetas) {
-    // Limpia todos primero
     etiquetas.forEach(({ elId }) => {
       const el = document.getElementById(elId);
       if (el) el.style.background = "white";
@@ -1268,12 +1242,9 @@
 
     estadoFila(index, "generando");
 
-    // Fecha+hora tal cual viene. Vacío si el registro no la trae (sin fallback a hoy).
     const fechaStr = d.fecha || "";
-    // Para el nombre del archivo solo se usa la parte de fecha (sin hora).
     const [dd, mm, yyyy] = fechaStr.split(" ")[0].replace(/,/g, "").split("/");
 
-    // Rellenar campos de texto
     setText("rh-fecha", fechaStr);
     setText("rh-cliente", (d.cliente || "").toUpperCase());
     setText("rh-cedula", d.cedula || "");
@@ -1298,7 +1269,6 @@
     setText("rh-observacion", d.observacion || "");
     setText("rh-telefono", d.telefono || "");
 
-    // Marcar checkboxes
     marcarCheckboxHTML("rh-tipo-servicio", d.tipoServicio, [
       { elId: "rh-chk-preventivo", label: "Preventivo" },
       { elId: "rh-chk-correctivo", label: "Correctivo" },
@@ -1321,7 +1291,6 @@
       { elId: "rh-chk-malo", label: "MALO" },
     ]);
 
-    // Foto — normalizar URL de Google Drive a CDN hotlinkeable
     const fotoUrl = normalizarUrlDrive(d.foto);
     const fotoEl = document.getElementById("rh-foto");
     if (fotoUrl) {
@@ -1361,8 +1330,6 @@
       }
     };
 
-    // Firma de quien recibe — misma ruta que la foto (base64 vía Apps Script).
-    // Si el registro no tiene firma, el espacio queda en blanco.
     const firmaEl = document.getElementById("rh-firma");
     firmaEl.style.backgroundImage = "none";
     const firmaRaw = (d.firma || "").trim();
@@ -1380,7 +1347,6 @@
       }
     }
 
-    // Para el PDF: pedir base64 al Apps Script (evita CORS en html2canvas) y reemplazar background-image.
     if (fotoUrl) {
       const dataUrl = await obtenerFotoDataUrl(fotoUrl);
       if (dataUrl) {
@@ -1390,7 +1356,6 @@
         tempImg.onerror = doCapture;
         tempImg.src = dataUrl;
       } else {
-        // Fallback: usar la URL hotlinkeable directa (puede salir vacía en el PDF si CORS falla).
         const tempImg = new Image();
         tempImg.crossOrigin = "anonymous";
         tempImg.onload = doCapture;

@@ -1,46 +1,52 @@
+---
+import { Image, getImage } from "astro:assets";
+import ind1 from "../assets/galeria/ind-1.avif";
+import ind2 from "../assets/galeria/ind-2.avif";
+import ind3 from "../assets/galeria/ind-3.avif";
+import ind4 from "../assets/galeria/ind-4.avif";
+import ind5 from "../assets/galeria/ind-5.avif";
+import ind6 from "../assets/galeria/ind-6.avif";
+import ind7 from "../assets/galeria/ind-7.avif";
+import ind9 from "../assets/galeria/ind-9.avif";
+
+const fotos = await Promise.all(
+  [
+    { foto: ind2, alt: "Grúa y equipos de aire acondicionado listos para montaje en un edificio", nombre: "Montaje con grúa" },
+    { foto: ind3, alt: "Unidad exterior LG Multi V en la terraza de un edificio", nombre: "VRF LG Multi V" },
+    { foto: ind5, alt: "Sistema VRF Samsung DVM S2 instalado en una terraza", nombre: "VRF Samsung" },
+    { foto: ind1, alt: "Aire acondicionado cassette redondo instalado en el techo de una oficina", nombre: "Cassette en oficina" },
+    { foto: ind6, alt: "Chiller en el cuarto de máquinas de un edificio", nombre: "Chiller" },
+    { foto: ind4, alt: "Unidades exteriores LG Multi V instaladas en una azotea", nombre: "LG Multi V en azotea" },
+    { foto: ind9, alt: "Mantenimiento de un chiller con refrigerante 134a", nombre: "Mantenimiento de chiller" },
+    { foto: ind7, alt: "Unidades exteriores de aire acondicionado LG sobre base metálica", nombre: "Unidades LG" },
+  ].map(async (f) => ({ ...f, grande: (await getImage({ src: f.foto, format: "avif" })).src })),
+);
+---
+
 <section id="galeria">
   <h2>Proyectos</h2>
 
   <div class="gallery-grid" id="galleryGrid">
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (2).avif" alt="Grúa y equipos de aire acondicionado listos para montaje en un edificio" loading="lazy" />
-      <span>Montaje con grúa</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (3).avif" alt="Unidad exterior LG Multi V en la terraza de un edificio" loading="lazy" />
-      <span>VRF LG Multi V</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (5).avif" alt="Sistema VRF Samsung DVM S2 instalado en una terraza" loading="lazy" />
-      <span>VRF Samsung</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (1).avif" alt="Aire acondicionado cassette redondo instalado en el techo de una oficina" loading="lazy" />
-      <span>Cassette en oficina</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (6).avif" alt="Chiller en el cuarto de máquinas de un edificio" loading="lazy" />
-      <span>Chiller</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (4).avif" alt="Unidades exteriores LG Multi V instaladas en una azotea" loading="lazy" />
-      <span>LG Multi V en azotea</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (9).avif" alt="Mantenimiento de un chiller con refrigerante 134a" loading="lazy" />
-      <span>Mantenimiento de chiller</span>
-    </button>
-    <button type="button" class="gallery-item">
-      <img src="/img/gallery/ind (7).avif" alt="Unidades exteriores de aire acondicionado LG sobre base metálica" loading="lazy" />
-      <span>Unidades LG</span>
-    </button>
+    {
+      fotos.map(({ foto, alt, nombre, grande }, i) => (
+        <button type="button" class="gallery-item" data-grande={grande}>
+          <Image
+            src={foto}
+            alt={alt}
+            format="avif"
+            widths={[300, 600, 900, 1200]}
+            sizes={i === 0 ? "(min-width: 700px) 540px, 100vw" : "(min-width: 700px) 290px, 52vw"}
+          />
+          <span>{nombre}</span>
+        </button>
+      ))
+    }
   </div>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
     <button type="button" class="lb-close cerrar" id="lbClose" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
     <button type="button" class="lb-prev cerrar" id="lbPrev" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
-    <img src="" alt="" id="lbImg" />
+    <img alt="" id="lbImg" />
     <button type="button" class="lb-next cerrar" id="lbNext" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button>
   </div>
 </section>
@@ -54,10 +60,10 @@
   const lbNext = document.getElementById('lbNext')!;
   let current = 0;
 
-  const imgs = Array.from(items).map(item => {
-    const img = item.querySelector('img') as HTMLImageElement | null;
-    return img ? { src: img.src, alt: img.alt } : { src: '', alt: '' };
-  });
+  const imgs = Array.from(items).map((item) => ({
+    src: item.dataset.grande ?? '',
+    alt: item.querySelector('img')?.alt ?? '',
+  }));
 
   let prevOverflow = '';
 
@@ -182,7 +188,6 @@
     }
   }
 
-  /* ─── LIGHTBOX ─── */
   .lightbox {
     display: none;
     position: fixed;
@@ -223,7 +228,6 @@
   .lb-prev { left: 12px; }
   .lb-next { right: 12px; }
 
-  /* ─── RESPONSIVE ─── */
   @media (min-width: 700px) {
     .gallery-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));

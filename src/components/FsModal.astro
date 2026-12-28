@@ -28,7 +28,6 @@ const { modalId } = Astro.props;
 </div>
 
 <style is:global>
-  /* ── BACKDROP ── */
   .fs-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -49,7 +48,6 @@ const { modalId } = Astro.props;
     visibility: visible;
   }
 
-  /* ── CARD ── */
   .fs-modal-card {
     position: relative;
     width: min(400px, 95vw);
@@ -72,14 +70,12 @@ const { modalId } = Astro.props;
     opacity: 1;
   }
 
-  /* ── BOTÓN CERRAR ── */
   .fs-modal-card .fs-modal-close {
     position: absolute;
     top: 14px;
     right: 14px;
   }
 
-  /* ── HEADER ── */
   .fs-modal-header {
     flex-shrink: 0;
     padding: 20px 66px 0 20px;
@@ -94,7 +90,6 @@ const { modalId } = Astro.props;
     color: var(--clr-primary);
   }
 
-  /* ── BODY — único elemento que hace scroll ── */
   .fs-modal-body {
     flex: 1;
     min-height: 0;
@@ -105,7 +100,6 @@ const { modalId } = Astro.props;
     line-height: 1.5;
   }
 
-  /* ── FOOTER ── */
   .fs-modal-footer {
     flex-shrink: 0;
     padding: 0 20px 20px;
@@ -125,7 +119,6 @@ const { modalId } = Astro.props;
     max-width: unset;
   }
 
-  /* ── HOVER ── */
   @media (hover: hover) {
     .fs-modal-card .fs-modal-btn:hover {
       background-color: var(--clr-primary-mid);

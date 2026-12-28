@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import lg from "../assets/LG_logo.png";
 import Navbar from "../components/navbar.astro";
 ---
 
@@ -9,7 +11,7 @@ import Navbar from "../components/navbar.astro";
   </a>
 
   <div class="lg-auth">
-    <img src="/img/marcas/LG_logo.png" alt="LG" />
+    <Image src={lg} alt="LG" width={183} format="webp" loading="eager" />
     <span>Distribuidor autorizado</span>
   </div>
 

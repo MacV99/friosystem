@@ -1,4 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import ind1 from "../assets/galeria/ind-1.avif";
+import ind2 from "../assets/galeria/ind-2.avif";
+import ind3 from "../assets/galeria/ind-3.avif";
+import ind6 from "../assets/galeria/ind-6.avif";
 import Layout1 from "../layouts/Layout1.astro";
 import Hero from "../sections/Hero.astro";
 import Guia from "../sections/Guia.astro";
@@ -54,12 +59,12 @@ const preguntas = [
           capacidad que necesitas.
         </p>
       </div>
-      <img
-        src="/img/gallery/ind (2).avif"
+      <Image
+        src={ind2}
         alt="Grúa y equipos de aire acondicionado listos para montaje en un edificio"
-        width="1600"
-        height="1200"
-        loading="lazy"
+        format="avif"
+        widths={[400, 600, 900, 1200]}
+        sizes="(min-width: 750px) 470px, 100vw"
       />
     </div>
   </Guia>
@@ -73,17 +78,17 @@ const preguntas = [
         <p>Para cuartos, salas, oficinas y locales.</p>
       </li>
       <li>
-        <img src="/img/gallery/ind (1).avif" alt="Aire cassette instalado en el techo de una oficina" loading="lazy" />
+        <Image src={ind1} alt="Aire cassette instalado en el techo de una oficina" format="avif" widths={[300, 600, 900]} sizes="310px" />
         <h3>Cassette</h3>
         <p>Va en el techo, para locales y oficinas grandes.</p>
       </li>
       <li>
-        <img src="/img/gallery/ind (3).avif" alt="Unidad exterior VRF LG Multi V en una terraza" loading="lazy" />
+        <Image src={ind3} alt="Unidad exterior VRF LG Multi V en una terraza" format="avif" widths={[300, 600, 900]} sizes="310px" />
         <h3>VRF</h3>
         <p>Un solo sistema para muchos espacios de un edificio.</p>
       </li>
       <li>
-        <img src="/img/gallery/ind (6).avif" alt="Chiller en el cuarto de máquinas de un edificio" loading="lazy" />
+        <Image src={ind6} alt="Chiller en el cuarto de máquinas de un edificio" format="avif" widths={[300, 600, 900]} sizes="310px" />
         <h3>Chiller</h3>
         <p>Para clínicas, industrias y centros comerciales.</p>
       </li>

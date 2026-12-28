@@ -1,5 +1,4 @@
 :root {
-  /* ── PALETA DEL PROYECTO ── */
   --clr-primary: #032132;
   --clr-primary-mid: color-mix(in oklch, var(--clr-primary) 90%, white);
   --clr-primary-light: color-mix(in oklch, var(--clr-primary) 8%, white);
@@ -9,22 +8,9 @@
   --clr-green: #2b9348;
   --clr-green2: color-mix(in oklch, var(--clr-green) 75%, black);
 
-  /* ── CANALES RGB DEL PROYECTO ── */
   --rgb-primary: 3, 33, 50;
-  --rgb-green: 43, 147, 72;
-  --rgb-accent: 234, 75, 94;
 
-
-  /* ── SOMBRAS CON PRIMARIO DEL PROYECTO ── */
-  --shadow-sm: 0 2px 8px rgba(var(--rgb-primary), 0.08);
-  --shadow-md: 0 4px 20px rgba(var(--rgb-primary), 0.12);
-  --shadow-lg: 0 8px 40px rgba(var(--rgb-primary), 0.18);
-
-  /* ── MODALES ── */
-  --clr-modal-aviso: #fef9c3;
   --clr-modal-error: #fee2e2;
-  --clr-modal-exito: #dcfce7;
-  --clr-modal-carga: #e0f2fe;
 
   --control-alto: 44px;
   --control-radio: 12px;
@@ -38,44 +24,7 @@
   --ventana-radio: 16px;
   --ventana-fondo: rgba(var(--rgb-primary), 0.6);
 
-  /* ── OVERLAYS ── */
-  --modal-backdrop: rgba(15, 23, 42, 0.38);
-  --overlay-bg: rgba(0, 0, 0, 0.7);
-
-  /* ── HEADER ── */
   --header-bg-mobile: rgba(255, 255, 255, 0.95);
-  --header-bg-desktop: rgba(255, 255, 255, 0.6);
-
-  /* ── HERO ── */
-  --hero-overlay: rgba(var(--rgb-primary), 0.72);
-
-  /* ── CARRITO ── */
-  --cart-item-odd: #f5f5f5;
-
-  /* ── FOOTER ── */
-  --footer-hover-bg: rgba(255, 255, 255, 0.07);
-
-  /* ── BORDES ── */
-  --border-soft: rgba(var(--rgb-primary), 0.1);
-  --border-hover: rgba(var(--rgb-primary), 0.22);
-
-  /* ── FONDOS Y OVERLAYS ── */
-  --bg-subtle: rgba(var(--rgb-primary), 0.06);
-  --overlay-card: rgba(var(--rgb-primary), 0.88);
-
-  /* ── FOCUS RING ── */
-  --focus-ring: 0 0 0 3px rgba(var(--rgb-primary), 0.08);
-}
-
-/* ── UTILITARIOS DEL PROYECTO ── */
-
-.eyebrow {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--clr-accent);
-  display: block;
 }
 
 @view-transition {

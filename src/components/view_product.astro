@@ -158,13 +158,3 @@
     }
   }
 </style>
-
-<script is:inline>
-  document.addEventListener("DOMContentLoaded", () => {
-    const ventana = document.getElementById("v-product");
-    ventana.querySelector(".close-v-product").addEventListener("click", () => ventana.close());
-    ventana.addEventListener("click", (e) => {
-      if (e.target === ventana) ventana.close();
-    });
-  });
-</script>
