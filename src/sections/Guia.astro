@@ -1,76 +1,329 @@
-<section class="guia">
+---
+interface Props {
+  tono?: "blanca" | "suave" | "oscura";
+}
+
+const { tono = "blanca" } = Astro.props;
+---
+
+<section class:list={["guia", tono]}>
   <slot />
 </section>
 
 <style is:global>
   .guia {
-    background: var(--clr-white);
-    padding: 70px 24px;
-    gap: 44px;
+    gap: 20px;
+    padding: 50px 24px;
+    background: #fff;
   }
 
-  .guia > div {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .guia.suave {
+    background: #e9f1f7;
+  }
+
+  .guia.oscura {
+    background: var(--clr-primary);
+  }
+
+  .guia > * {
     width: 100%;
-    max-width: 760px;
+    max-width: 1080px;
   }
 
   .guia h2 {
-    font-size: 1.25rem;
-    letter-spacing: 1px;
-    line-height: 1.3;
     padding-left: 0;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     text-transform: none;
     color: var(--clr-primary);
   }
 
-  .guia p,
-  .guia li,
-  .guia td {
-    font-size: 0.92rem;
-    line-height: 1.7;
-    color: var(--clr-dark2);
+  .guia h3 {
+    padding-left: 0;
+    font-size: 1.08rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--clr-primary);
   }
 
-  .guia ul {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-left: 18px;
+  .guia p {
+    font-size: 0.98rem;
+    line-height: 1.6;
   }
 
-  .guia li {
-    list-style: disc;
-  }
-
-  .guia a {
+  .guia p a {
     font-weight: 600;
     text-decoration: underline;
+    text-underline-offset: 3px;
     color: var(--clr-primary);
   }
 
-  .guia table {
+  .guia a:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 2px;
+  }
+
+  .guia.oscura h2,
+  .guia.oscura p a {
+    color: #fff;
+  }
+
+  .guia.oscura > p {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .guia-intro {
+    display: grid;
+    gap: 22px;
+  }
+
+  .guia-intro h2 {
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+
+  .guia-intro p + p {
+    margin-top: 10px;
+  }
+
+  .guia-intro img {
     width: 100%;
-    border-collapse: collapse;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
   }
 
-  .guia th,
-  .guia td {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--clr-gray);
-    text-align: left;
+  .guia-equipos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .guia th {
-    font-size: 0.85rem;
+  .guia-equipos li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 200px;
+    padding: 14px;
+    background: var(--clr-accent);
+    border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .guia-equipos img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .guia-equipos img + * {
+    color: #fff;
+  }
+
+  .guia-equipos li:has(img)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 15%, rgba(var(--rgb-primary), 0.92) 72%);
+  }
+
+  .guia-equipos p {
+    font-size: 0.89rem;
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--clr-primary);
+  }
+
+  .guia-equipos li:has(img) p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .guia-equipos i {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: -1;
+    font-size: 76px;
+    line-height: 1;
+    color: #fff;
+    opacity: 0.6;
+  }
+
+  .guia-tarjetas {
+    display: grid;
+    gap: 10px;
+  }
+
+  .guia-tarjetas li {
+    position: relative;
+    padding: 16px 18px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .guia-tarjetas li > i:not(.guia-flecha) {
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 84px;
+    line-height: 1;
+    color: var(--clr-primary);
+    opacity: 0.1;
+  }
+
+  .guia-tarjetas h3 {
+    margin-bottom: 4px;
+    font-size: 1.2rem;
+  }
+
+  .guia-tarjetas p {
+    position: relative;
+    max-width: 44em;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--clr-primary);
+  }
+
+  .guia-tarjetas .azul {
+    background: var(--clr-accent);
+  }
+
+  .guia-tarjetas .noche {
+    background: color-mix(in oklch, var(--clr-accent) 38%, var(--clr-primary));
+  }
+
+  .guia-tarjetas .noche * {
+    color: #fff;
+  }
+
+  .guia-tarjetas .con-enlace {
+    padding-right: 70px;
+  }
+
+  .con-enlace h3 a {
+    color: inherit;
+  }
+
+  .con-enlace h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 16px;
+  }
+
+  .con-enlace h3 a:focus-visible {
+    outline: none;
+  }
+
+  .con-enlace h3 a:focus-visible::after {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: -6px;
+  }
+
+  .guia-flecha {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    color: #fff;
+    background: var(--clr-primary);
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+  }
+
+  .guia-puntos {
+    display: grid;
+    gap: 8px;
+  }
+
+  .guia-puntos li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    font-size: 0.97rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+  }
+
+  .guia-puntos i {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: var(--clr-accent);
+  }
+
+  @media (hover: hover) {
+    .con-enlace:hover .guia-flecha {
+      transform: translateX(5px);
+    }
+  }
+
+  @media (min-width: 620px) {
+    .guia-puntos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
   }
 
   @media (min-width: 750px) {
-    .guia h2 {
-      font-size: 1.5rem;
+    .guia {
+      padding-block: 64px;
+    }
+
+    .guia-intro {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .guia-intro img {
+      height: 270px;
+    }
+
+    .guia-equipos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .guia-equipos li {
+      min-height: 230px;
+      padding: 16px;
+    }
+
+    .guia-tarjetas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .guia-tarjetas li {
+      min-height: 128px;
+    }
+
+    .guia-tarjetas .con-enlace {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .guia-puntos.de-tres {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

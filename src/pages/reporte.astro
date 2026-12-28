@@ -2,11 +2,14 @@
 import Layout1 from "../layouts/Layout1.astro";
 
 import Hero from "../sections/Hero.astro";
+import AccesoReporte from "../components/acceso_reporte.astro";
 import FormReporte from "../components/form_reporte.astro";
 ---
 
 <Layout1 title="Reporte de servicio | AC Friosystem" noindex>
-	<Hero />
+	<Hero title="Reporte de servicio" subtitle="Para técnicos de AC Friosystem" baja llena>
+		<AccesoReporte />
+	</Hero>
 
 	<FormReporte />
 </Layout1>

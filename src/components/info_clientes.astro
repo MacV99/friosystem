@@ -1,31 +1,74 @@
----
-import FsModal from "./FsModal.astro";
-import FsToast from "./FsToast.astro";
----
+<section id="consulta-equipos">
+  <div class="cl-grid">
+    <form id="cl-form" class="cl-form" novalidate>
+      <h2>Consulta tus reportes</h2>
+      <label for="identificacion">Cédula o NIT</label>
+      <div class="cl-campo">
+        <input
+          type="text"
+          id="identificacion"
+          autocomplete="off"
+          aria-describedby="cl-aviso"
+        />
+        <button type="submit" id="cl-consultar">Consultar</button>
+      </div>
+      <p id="cl-aviso" class="cl-aviso" role="status"></p>
+      <a
+        id="cl-ayuda"
+        class="cl-ayuda"
+        href="https://wa.link/o7aqgt"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden>Escríbenos por WhatsApp</a
+      >
+    </form>
 
-<section id="consulta-equipos" class="flex-column">
-  <div class="flex-column recuadro">
-    <h2>Consulta el Estado de tus Equipos</h2>
-    <p>
-      Ingresa tu número de identificación para ver el estado actual de tus
-      equipos con nosotros
-    </p>
+    <div id="cl-panel" class="cl-panel">
+      <div id="cl-info">
+        <h2>Qué trae cada reporte</h2>
+        <ul class="cl-trae">
+          <li>
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            <div>
+              <h3>Trabajo realizado</h3>
+              <p>Descripción del servicio y materiales usados.</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-speedometer2" aria-hidden="true"></i>
+            <div>
+              <h3>Medidas del equipo</h3>
+              <p>Voltaje, consumo, presión del gas y temperaturas.</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-camera" aria-hidden="true"></i>
+            <div>
+              <h3>Foto</h3>
+              <p>El equipo o el trabajo, el día del servicio.</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-pen" aria-hidden="true"></i>
+            <div>
+              <h3>Técnico y firma</h3>
+              <p>Quién hizo el trabajo y quién lo recibió.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
 
-    <div class="form-container flex-column">
-      <input
-        type="text"
-        id="identificacion"
-        placeholder="Ingresa tu Cédula o NIT"
-      />
-      <button onclick="consultarEstado()">Consultar</button>
+      <div id="cl-carga" class="cl-carga" hidden aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div id="cl-resultados" hidden>
+        <h2 id="cl-nombre" tabindex="-1"></h2>
+        <p id="cl-total"></p>
+        <ul id="cl-lista" class="cl-lista"></ul>
+      </div>
     </div>
   </div>
-
-  <!-- ── MODAL ── -->
-  <FsModal modalId="fs-modal" />
-
-  <!-- ── TOAST ── -->
-  <FsToast toastId="fs-toast" />
 
   <!-- ── PLANTILLA HTML PARA REPORTE V2 (html2canvas) ── -->
   <div
@@ -604,151 +647,306 @@ import FsToast from "./FsToast.astro";
   </div>
 </section>
 
-<style is:inline>
-  /* BASE */
-
-  /* ── FORMULARIO ── */
+<style is:global>
   #consulta-equipos {
-    gap: 10px;
-    background-color: var(--clr-white);
-    --fs-toast-bg: var(--clr-primary);
-    --fs-toast-color: var(--clr-white);
+    padding: 32px 24px 50px;
+    background: #e9f1f7;
   }
 
-  .recuadro {
-    background-color: var(--clr-white);
-    padding: 32px 24px;
-    border-radius: 20px;
-    border: 1px solid var(--clr-gray);
+  .cl-grid {
+    display: grid;
+    gap: 14px;
     width: 100%;
-    max-width: 560px;
-    text-align: center;
-    box-shadow: var(--shadow-md);
+    max-width: 1080px;
+  }
+
+  .cl-form,
+  .cl-panel {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .cl-form {
+    display: flex;
+    flex-direction: column;
+    background: var(--clr-accent);
+  }
+
+  .cl-panel {
+    background: #fff;
   }
 
   #consulta-equipos h2 {
-    color: var(--clr-primary);
-    margin-bottom: 8px;
-    text-align: center;
-  }
-
-  #consulta-equipos p {
-    color: var(--clr-dark2);
-    margin-bottom: 10px;
-  }
-
-  .form-container {
-    gap: 10px;
-    width: 100%;
-  }
-
-  #consulta-equipos input {
-    width: 100%;
-    max-width: 400px;
-    padding: 12px 16px;
-    font-size: 15px;
-    border-radius: 12px;
-    border: 1.5px solid var(--clr-gray);
-    background-color: var(--clr-white);
-    transition: var(--transition);
-  }
-
-  #consulta-equipos input:focus {
-    outline: none;
-    border-color: var(--clr-primary);
-    box-shadow: 0 0 0 3px rgba(3, 33, 50, 0.08);
-  }
-
-  /* Solo el botón del formulario, no los botones del modal */
-  .form-container button {
-    background-color: var(--clr-primary);
-    color: var(--clr-white);
-    border: none;
-    border-radius: 12px;
-    padding: 12px 36px;
-    font-size: 13px;
+    padding-left: 0;
+    font-size: 1.33rem;
     font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: var(--transition);
-    width: 100%;
-    max-width: 400px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--clr-primary);
   }
 
-  /* HOVER */
-  @media (hover: hover) {
-    .form-container button:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-
+  #consulta-equipos h2:focus {
+    outline: none;
   }
 
-  /* ── TARJETAS DE REPORTE ── */
-  .reporte-lista {
-    display: flex;
-    flex-direction: column;
+  .cl-form label {
+    display: block;
+    margin: auto 0 6px;
+    padding-top: 14px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+  }
+
+  .cl-campo {
+    display: grid;
     gap: 8px;
   }
 
-  .reporte-intro {
-    color: var(--clr-dark2);
-    margin-bottom: 4px;
-    font-size: 14px;
-  }
-
-  .reporte-card {
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 12px;
-    background: var(--clr-white);
-  }
-
-  .reporte-card-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .reporte-label {
-    font-weight: 700;
+  .cl-campo input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--clr-primary);
-    font-size: 14px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 12px;
   }
 
-  .reporte-sub {
-    font-size: 12px;
-    color: var(--clr-dark2);
+  .cl-campo input:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+  }
+
+  .cl-campo button {
+    height: 46px;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--clr-primary);
+    border: 2px solid var(--clr-primary);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .cl-campo button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+
+  .cl-campo button:disabled {
+    cursor: progress;
+  }
+
+  .cl-aviso {
+    margin-top: 10px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--clr-primary);
+  }
+
+  .cl-aviso:empty {
+    margin: 0;
+  }
+
+  .cl-ayuda[hidden] {
+    display: none;
+  }
+
+  .cl-ayuda {
+    font-size: 0.93rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--clr-primary);
+  }
+
+  .cl-trae {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .cl-trae li {
+    display: flex;
+    gap: 14px;
+  }
+
+  .cl-trae i {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+    color: var(--clr-primary);
+    background: color-mix(in srgb, var(--clr-accent) 28%, #fff);
+    border-radius: 12px;
+  }
+
+  .cl-trae h3 {
+    padding-left: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--clr-primary);
+  }
+
+  .cl-trae p,
+  #cl-total {
+    font-size: 0.92rem;
+  }
+
+  #cl-total {
+    margin-top: 2px;
+  }
+
+  .cl-lista,
+  .cl-carga {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .cl-carga[hidden] {
+    display: none;
+  }
+
+  .cl-carga span {
+    height: 64px;
+    background: #e9f1f7;
+    border-radius: 14px;
+  }
+
+  .cl-carga span:first-child {
+    width: 60%;
+    height: 42px;
+  }
+
+  .cl-fila {
     display: flex;
     align-items: center;
-    gap: 4px;
-  }
-
-  .reporte-btn {
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--clr-primary);
-    color: white;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 14px 10px 16px;
+    text-align: left;
+    color: var(--clr-primary);
+    background: #f1f6fa;
     border: none;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: 14px;
     cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.2s;
+    transition: background 0.2s ease;
   }
 
-  .reporte-btn:hover:not(:disabled) {
-    background: var(--clr-primary-mid);
+  .cl-fila:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 2px;
   }
 
-  .reporte-btn:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
+  .cl-fila:disabled {
+    cursor: progress;
+  }
+
+  .cl-fila strong,
+  .cl-fila small {
+    display: block;
+  }
+
+  .cl-fila strong {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cl-fila small {
+    margin-top: 2px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--clr-dark2);
+  }
+
+  .cl-fila i {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    color: #fff;
+    background: var(--clr-primary);
+    border-radius: 50%;
+  }
+
+  @keyframes cl-latido {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cl-carga span,
+    .cl-fila[data-estado="generando"] i {
+      animation: cl-latido 1.2s ease-in-out infinite;
+    }
+  }
+
+  @media (hover: hover) {
+    .cl-campo button:not(:disabled):hover {
+      background: var(--clr-primary-mid);
+    }
+
+    .cl-fila:not(:disabled):hover {
+      background: color-mix(in srgb, var(--clr-accent) 28%, #fff);
+    }
+  }
+
+  @media (min-width: 560px) {
+    .cl-trae {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+    }
+  }
+
+  @media (min-width: 560px) and (max-width: 859px) {
+    .cl-campo {
+      grid-template-columns: minmax(0, 1fr) 150px;
+    }
+  }
+
+  @media (min-width: 860px) {
+    #consulta-equipos {
+      padding-block: 40px 64px;
+    }
+
+    .cl-grid {
+      grid-template-columns: 340px minmax(0, 1fr);
+    }
+
+    .cl-grid:has(#cl-info:not([hidden])) .cl-form {
+      align-self: stretch;
+    }
+
+    .cl-form,
+    .cl-panel {
+      padding: 24px;
+    }
+
+    .cl-form {
+      align-self: start;
+      min-height: 246px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .cl-panel {
+      min-height: 246px;
+    }
   }
 </style>
 
@@ -760,51 +958,6 @@ import FsToast from "./FsToast.astro";
 
   /* ── REGISTROS ACTUALES ── */
   let _registrosActuales = [];
-
-  /* ── TOAST ── */
-  let toastTimer;
-  function fsToast(msg, icono = "🔔") {
-    clearTimeout(toastTimer);
-    const t = document.getElementById("fs-toast");
-    document.getElementById("fs-toast-icon").textContent = icono;
-    document.getElementById("fs-toast-msg").textContent = msg;
-    t.classList.add("fs-toast-visible");
-    toastTimer = setTimeout(() => t.classList.remove("fs-toast-visible"), 3200);
-  }
-
-  /* ── MODAL ── */
-  const VARIANTES = {
-    aviso: { emoji: "💡", clase: "fs-icon-aviso" },
-    error: { emoji: "❌", clase: "fs-icon-error" },
-    exito: { emoji: "✅", clase: "fs-icon-exito" },
-    carga: { emoji: "❄️", clase: "fs-icon-carga" },
-  };
-
-  function fsModalShow({ title, body, variante = "aviso" }) {
-    const v = VARIANTES[variante] || VARIANTES.aviso;
-    const iconEl = document.getElementById("fs-modal-icon");
-    iconEl.textContent = v.emoji;
-    iconEl.className = "fs-modal-icon flex-row " + v.clase;
-    document.getElementById("fs-modal-title").textContent = title;
-    document.getElementById("fs-modal-body").innerHTML = body;
-    // Ancho amplio solo cuando hay datos de cliente (variante exito)
-    document
-      .querySelector(".fs-modal-card")
-      .classList.toggle("fs-modal-data", variante === "exito");
-    document.getElementById("fs-modal").classList.add("fs-modal-visible");
-  }
-
-  function fsModalHide() {
-    document.getElementById("fs-modal").classList.remove("fs-modal-visible");
-    document.getElementById("fs-modal-body").innerHTML = "";
-    document.getElementById("identificacion").value = "";
-  }
-
-  document.getElementById("fs-modal-ok").onclick = fsModalHide;
-  document.getElementById("fs-modal-close").onclick = fsModalHide;
-  document.getElementById("fs-modal").addEventListener("click", function (e) {
-    if (e.target === this) fsModalHide();
-  });
 
   /* ── CSV PARSER (maneja campos con comas entre comillas) ── */
   /* Parsea CSV completo respetando comillas: maneja comas y saltos de línea
@@ -908,6 +1061,10 @@ import FsToast from "./FsToast.astro";
     }
   }
 
+  function normalizarId(texto) {
+    return texto.toLowerCase().replace(/[\s.]/g, "").split("-")[0];
+  }
+
   /* ── LÓGICA DE BÚSQUEDA ── */
   async function buscarDatos(identificacion, url) {
     const res = await fetch(`${url}&rand=${Date.now()}`, {
@@ -957,21 +1114,14 @@ import FsToast from "./FsToast.astro";
     const iObservacion = findCol(headers, "observacion", "observación");
     const iFecha = findCol(headers, "fecha");
 
-    if (iCedula === -1) {
-      fsModalShow({
-        title: "Error de configuración",
-        body: `No se encontró la columna de cédula/NIT.<br><small>Columnas detectadas: ${headers.join(", ")}</small>`,
-        variante: "error",
-      });
-      return null;
-    }
+    if (iCedula === -1) throw new Error("La hoja no tiene la columna de cédula");
 
-    const id = identificacion.trim().toLowerCase();
+    const id = normalizarId(identificacion);
     const filas = [];
 
     for (let i = 1; i < rows.length; i++) {
       const cells = rows[i];
-      if (cells[iCedula]?.toLowerCase().trim() === id) {
+      if (normalizarId(cells[iCedula] || "") === id) {
         filas.push({
           cedula: cells[iCedula] || "",
           cliente: cells[iCliente] || "",
@@ -1008,33 +1158,62 @@ import FsToast from "./FsToast.astro";
     return filas.length ? filas : null;
   }
 
-  /* ── LISTA DE REPORTES EN MODAL ── */
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-  function buildReportesListHTML(registros) {
-    const cards = registros
-      .map((r, i) => {
-        const etiqueta =
-          [r.tipoEquipo, r.tipoServicio].filter(Boolean).join(" · ") ||
-          `Servicio ${i + 1}`;
-        return `
-        <div class="reporte-card flex-row">
-          <div class="reporte-card-info">
-            <span class="reporte-label">${etiqueta}</span>
-            ${r.fecha ? `<span class="reporte-sub"><i class="bi bi-calendar3"></i> ${r.fecha.split(" ")[0].replace(/,/g, "")}</span>` : ""}
-            ${(r.zona || r.marca) ? `<span class="reporte-sub"><i class="bi bi-geo-alt"></i> ${[r.zona, r.marca].filter(Boolean).join(" · ")}</span>` : ""}
-          </div>
-          <button class="reporte-btn flex-row" id="reporte-btn-${i}" onclick="descargarReporteHTML(${i})">
-            <i class="bi bi-download"></i> Descargar
-          </button>
-        </div>`;
-      })
-      .join("");
-    const n = registros.length;
-    return `
-      <div class="reporte-lista">
-        <p class="reporte-intro">Tienes <strong>${n} reporte${n > 1 ? "s" : ""}</strong> disponible${n > 1 ? "s" : ""}:</p>
-        ${cards}
-      </div>`;
+  function fechaCorta(fecha) {
+    const [d, m, a] = fecha.split(/[\s,]/)[0].split("/");
+    return MESES[m - 1] && a ? `${Number(d)} ${MESES[m - 1]} ${a}` : fecha;
+  }
+
+  function comoFrase(texto) {
+    const t = texto.trim().toLowerCase();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  function crearFila(r, i) {
+    const li = document.createElement("li");
+    const fila = document.createElement("button");
+    const texto = document.createElement("span");
+    const titulo = document.createElement("strong");
+    const detalle = document.createElement("small");
+    const icono = document.createElement("i");
+    fila.type = "button";
+    fila.className = "cl-fila";
+    fila.id = `reporte-btn-${i}`;
+    titulo.textContent =
+      [r.tipoEquipo, r.tipoServicio].filter((t) => t.trim()).map(comoFrase).join(" · ") ||
+      "Servicio";
+    detalle.textContent = [r.fecha && fechaCorta(r.fecha), r.zona, r.marca]
+      .filter(Boolean)
+      .join(" · ");
+    fila.dataset.detalle = detalle.textContent;
+    icono.className = "bi bi-download";
+    icono.setAttribute("aria-hidden", "true");
+    texto.append(titulo, detalle);
+    fila.append(texto, icono);
+    fila.setAttribute("aria-label", `Descargar reporte: ${titulo.textContent}, ${detalle.textContent}`);
+    fila.addEventListener("click", () => descargarReporteHTML(i));
+    li.append(fila);
+    return li;
+  }
+
+  const ESTADOS_FILA = {
+    generando: { icono: "hourglass-split", texto: "Preparando el PDF…" },
+    listo: { icono: "check-lg", texto: "Descargado" },
+    error: { icono: "arrow-clockwise", texto: "No se pudo descargar. Toca para intentar de nuevo." },
+  };
+
+  function estadoFila(index, estado) {
+    const fila = document.getElementById(`reporte-btn-${index}`);
+    if (!fila) return;
+    const { icono, texto } = ESTADOS_FILA[estado];
+    fila.dataset.estado = estado;
+    fila.querySelector("i").className = `bi bi-${icono}`;
+    fila.querySelector("small").textContent =
+      estado === "listo" ? `${fila.dataset.detalle} · ${texto}` : texto;
+    document.querySelectorAll(".cl-fila").forEach((f) => {
+      f.disabled = estado === "generando";
+    });
   }
 
   /* ── REPORTE: HTML → html2canvas → jsPDF ── */
@@ -1087,11 +1266,7 @@ import FsToast from "./FsToast.astro";
     const d = _registrosActuales[index];
     if (!d) return;
 
-    const btn = document.getElementById(`reporte-btn-${index}`);
-    if (btn) {
-      btn.disabled = true;
-      btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Generando...';
-    }
+    estadoFila(index, "generando");
 
     // Fecha+hora tal cual viene. Vacío si el registro no la trae (sin fallback a hoy).
     const fechaStr = d.fecha || "";
@@ -1178,19 +1353,11 @@ import FsToast from "./FsToast.astro";
         const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [pdfW, pdfH] });
         pdf.addImage(imgData, "JPEG", 0, 0, pdfW, pdfH);
         const sufFecha = fechaStr ? `_${dd}-${mm}-${yyyy}` : "";
-        const nombre = `ReporteV2_${(d.cliente || "cliente").replace(/\s+/g, "_")}${sufFecha}.pdf`;
+        const nombre = `Reporte_${(d.cliente || "cliente").replace(/\s+/g, "_")}${sufFecha}.pdf`;
         pdf.save(nombre);
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="bi bi-check-circle"></i> Descargado';
-        }
-        fsToast("¡Reporte v2 descargado!", "✅");
+        estadoFila(index, "listo");
       } catch {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="bi bi-download"></i> Descargar';
-        }
-        fsToast("Error al generar reporte", "❌");
+        estadoFila(index, "error");
       }
     };
 
@@ -1235,73 +1402,76 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  window.descargarReporteHTML = descargarReporteHTML;
-
   async function buscarConReintentos(identificacion, url, intentos = 3) {
-    for (let i = 0; i < intentos; i++) {
+    for (let i = 0; ; i++) {
       try {
         return await buscarDatos(identificacion, url);
       } catch (e) {
         console.warn(`Intento ${i + 1} fallido:`, e);
-        if (i < intentos - 1) await new Promise((r) => setTimeout(r, 800));
+        if (i >= intentos - 1) throw e;
+        await new Promise((r) => setTimeout(r, 800));
       }
     }
-    return null;
+  }
+
+  function mostrarPanel(cual) {
+    ["cl-info", "cl-carga", "cl-resultados"].forEach((id) => {
+      document.getElementById(id).hidden = id !== cual;
+    });
+  }
+
+  function avisar(texto, conAyuda = false) {
+    document.getElementById("cl-aviso").textContent = texto;
+    document.getElementById("cl-ayuda").hidden = !conAyuda;
   }
 
   async function consultarEstado() {
-    const identificacion = document
-      .getElementById("identificacion")
-      .value.trim();
+    const campo = document.getElementById("identificacion");
+    const boton = document.getElementById("cl-consultar");
+    const identificacion = campo.value.trim();
+    if (boton.disabled) return;
 
     if (!identificacion) {
-      fsModalShow({
-        title: "Campo vacío",
-        body: "Por favor ingresa tu número de cédula o NIT para consultar.",
-        variante: "aviso",
-      });
+      avisar("Escribe tu cédula o NIT.");
+      campo.focus();
       return;
     }
 
-    fsToast("Consultando tu información...", "🔍");
+    boton.disabled = true;
+    boton.textContent = "Consultando…";
+    avisar("");
+    mostrarPanel("cl-carga");
 
-    const registros = await buscarConReintentos(identificacion, SHEET_URL);
-
-    if (!registros) {
-      fsToast("No se encontró el registro", "❌");
-      setTimeout(() => {
-        fsModalShow({
-          title: "Sin resultados",
-          body: "No encontramos información asociada a esta identificación.<br>Verifica el número ingresado o contáctanos.",
-          variante: "error",
-        });
-      }, 600);
-      return;
+    try {
+      const registros = await buscarConReintentos(identificacion, SHEET_URL);
+      if (!registros) {
+        mostrarPanel("cl-info");
+        avisar("No hay reportes con ese número. Revísalo o pregúntanos.", true);
+        return;
+      }
+      _registrosActuales = registros.reverse();
+      const n = registros.length;
+      const nombre = document.getElementById("cl-nombre");
+      nombre.textContent = registros[0].cliente || "Tus reportes";
+      document.getElementById("cl-total").textContent =
+        n === 1 ? "1 reporte. Tócalo para descargarlo." : `${n} reportes. Toca uno para descargarlo.`;
+      document.getElementById("cl-lista").replaceChildren(...registros.map(crearFila));
+      mostrarPanel("cl-resultados");
+      nombre.focus({ preventScroll: true });
+      if (window.innerWidth < 860) {
+        document.getElementById("cl-panel").scrollIntoView({ block: "start" });
+      }
+    } catch {
+      mostrarPanel("cl-info");
+      avisar("No pudimos consultar. Revisa tu internet e intenta de nuevo.");
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Consultar";
     }
-
-    const nombre = registros[0].cliente || identificacion;
-    _registrosActuales = registros;
-    const body = buildReportesListHTML(registros);
-
-    fsToast("¡Registro encontrado!", "✅");
-    setTimeout(() => {
-      fsModalShow({
-        title:
-          registros.length > 1
-            ? `${nombre} — ${registros.length} reportes disponibles`
-            : `Reporte disponible — ${nombre}`,
-        body,
-        variante: "exito",
-      });
-    }, 600);
   }
 
-  /* ── EVENTOS ── */
-  document
-    .getElementById("identificacion")
-    ?.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") consultarEstado();
-    });
-
-  window.consultarEstado = consultarEstado;
+  document.getElementById("cl-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    consultarEstado();
+  });
 </script>

@@ -2,6 +2,7 @@
 import Layout1 from "../layouts/Layout1.astro";
 
 import Hero from "../sections/Hero.astro";
+import Contacto from "../sections/Contacto.astro";
 import InfoClientes from "../components/info_clientes.astro";
 ---
 
@@ -10,8 +11,13 @@ import InfoClientes from "../components/info_clientes.astro";
   description="Consulta el historial de mantenimiento de tus equipos de aire acondicionado. Portal exclusivo para clientes de AC Friosystem en Neiva, Huila."
   canonical="https://www.friosystem.com/clientes/"
 >
-  <Hero />
+  <Hero
+    title="Tus equipos y reportes"
+    subtitle="Descarga el reporte de cada servicio que te hicimos"
+    baja
+  />
 
   <InfoClientes />
+  <Contacto />
 </Layout1>
 

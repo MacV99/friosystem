@@ -3,391 +3,203 @@ import FsModal from "./FsModal.astro";
 import FsToast from "./FsToast.astro";
 ---
 
-<section id="reporte-mantenimiento" class="flex-column">
-  <!-- ── PANTALLA DE ACCESO ── -->
-  <div id="acceso-card" class="acceso-card flex-column">
-    <div class="acceso-icon">
-      <i class="bi bi-shield-lock"></i>
-    </div>
-    <h2>Acceso Restringido</h2>
-    <p>
-      Esta sección es exclusiva Para técnicos de AC FRIOSYSTEM SAS.<br />Ingresa
-      la contraseña para continuar.
-    </p>
-    <div class="acceso-input-wrap">
-      <input
-        type="password"
-        id="acceso-password"
-        placeholder="Contraseña"
-        onkeydown="if(event.key==='Enter') verificarAcceso()"
-        autocomplete="current-password"
-      />
-      <button onclick="verificarAcceso()" class="flex-row">
-        <i class="bi bi-unlock"></i> Ingresar
-      </button>
-    </div>
-  </div>
-
-  <!-- ── FORMULARIO ── -->
+<div id="reporte-mantenimiento">
   <div id="formulario-reporte">
-    <div class="form-card flex-column">
-      <!-- Header -->
-      <div class="form-header">
-        <div class="form-header-icon flex-row">
-          <i class="bi bi-file-earmark-medical"></i>
-        </div>
-        <div>
-          <h2>Reporte de Mantenimiento</h2>
-          <p class="form-subtitle">
-            Complete todos los campos y guarde el reporte
-          </p>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- ── PANEL DE REPORTES SIN SINCRONIZAR ── -->
+    <div class="hoja">
       <div id="fsr-pendientes" class="fsr-pendientes" style="display:none;">
         <div class="fsr-pend-header">
-          <div class="fsr-pend-title flex-row">
-            <i class="bi bi-cloud-arrow-up"></i>
-            <span>Reportes sin sincronizar (<span id="fsr-pend-count">0</span>)</span>
-          </div>
-          <button
-            type="button"
-            id="fsr-pend-sync-all"
-            class="fsr-pend-syncall flex-row"
-          >
-            <i class="bi bi-arrow-repeat"></i> Sincronizar todos
-          </button>
+          <h2>Reportes por enviar (<span id="fsr-pend-count">0</span>)</h2>
+          <button type="button" id="fsr-pend-sync-all" class="fsr-pend-syncall">Enviar todos</button>
         </div>
         <div id="fsr-pend-lista" class="fsr-pend-lista"></div>
       </div>
 
-      <!-- ── SECCIÓN 1: DATOS DEL CLIENTE ── -->
-      <div class="form-section-title">
-        <i class="bi bi-person-lines-fill"></i> Datos del Cliente
-      </div>
+      <section class="bloque">
+        <h2>Cliente</h2>
+        <div class="campos">
+          <div class="campo">
+            <label for="cedula">Cédula o NIT <span class="req">*</span></label>
+            <input type="text" id="cedula" autocomplete="off" />
+          </div>
+          <div class="campo">
+            <label for="cliente">Nombre <span class="req">*</span></label>
+            <input type="text" id="cliente" autocomplete="off" />
+          </div>
+          <div class="campo">
+            <label for="funcionario">Quién recibe</label>
+            <input type="text" id="funcionario" autocomplete="off" />
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" autocomplete="off" />
+          </div>
+          <div class="campo">
+            <label for="zona">Zona del servicio</label>
+            <input type="text" id="zona" placeholder="Oficina gerencia" />
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad" />
+          </div>
+        </div>
+      </section>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="cedula">
-            <i class="bi bi-card-text"></i> Cédula / NIT <span class="req"
-              >*</span
-            >
-          </label>
-          <input type="text" id="cedula" placeholder="Ej: 1234567890" />
+      <section class="bloque">
+        <h2>Equipo</h2>
+        <div class="campos">
+          <div class="campo">
+            <label for="tipo-equipo">Tipo de equipo</label>
+            <input type="text" id="tipo-equipo" placeholder="Mini split, cassette…" />
+          </div>
+          <div class="campo">
+            <label for="marca">Marca</label>
+            <input type="text" id="marca" />
+          </div>
+          <div class="campo">
+            <label for="inventario">Número de inventario</label>
+            <input type="text" id="inventario" />
+          </div>
+          <div class="campo">
+            <label for="capacidad">Capacidad (BTU)</label>
+            <input type="number" id="capacidad" inputmode="numeric" placeholder="12000" />
+          </div>
+          <div class="campo todo">
+            <label for="tipo-servicio">Tipo de servicio</label>
+            <select id="tipo-servicio">
+              <option value="">Elegir</option>
+              <option value="Preventivo">Preventivo</option>
+              <option value="Correctivo">Correctivo</option>
+              <option value="Instalación">Instalación</option>
+              <option value="Revisión">Revisión</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="cliente">
-            <i class="bi bi-person"></i> Cliente <span class="req">*</span>
-          </label>
-          <input type="text" id="cliente" placeholder="Nombre completo" />
-        </div>
-      </div>
+      </section>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="funcionario">
-            <i class="bi bi-person-badge"></i> Nombre Funcionario
-          </label>
-          <input
-            type="text"
-            id="funcionario"
-            placeholder="Nombre del contacto"
-          />
+      <section class="bloque">
+        <h2>Medidas</h2>
+        <div class="medidas">
+          <h3>Amperaje (A)</h3>
+          <div class="campos tres">
+          <div class="campo">
+            <label for="l1">L1</label>
+            <input type="number" id="l1" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="l2">L2</label>
+            <input type="number" id="l2" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="l3">L3</label>
+            <input type="number" id="l3" step="0.1" inputmode="decimal" />
+          </div>
+          </div>
+          <h3>Temperatura (°C)</h3>
+          <div class="campos tres">
+          <div class="campo">
+            <label for="t-sum">Suministro</label>
+            <input type="number" id="t-sum" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="t-ret">Retorno</label>
+            <input type="number" id="t-ret" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="t-amb">Ambiente</label>
+            <input type="number" id="t-amb" step="0.1" inputmode="decimal" />
+          </div>
+          </div>
+          <h3>Presión (PSI) y voltaje (V)</h3>
+          <div class="campos tres">
+          <div class="campo">
+            <label for="succion">Succión</label>
+            <input type="number" id="succion" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="desc-p">Descarga</label>
+            <input type="number" id="desc-p" step="0.1" inputmode="decimal" />
+          </div>
+          <div class="campo">
+            <label for="voltaje">Voltaje</label>
+            <input type="number" id="voltaje" step="0.1" inputmode="decimal" />
+          </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="telefono">
-            <i class="bi bi-telephone"></i> Teléfono
-          </label>
-          <input type="tel" id="telefono" placeholder="Ej: 3001234567" />
-        </div>
-      </div>
+      </section>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="zona">
-            <i class="bi bi-map"></i> Zona del servicio
-          </label>
-          <input type="text" id="zona" placeholder="Ej: Oficina gerencia..." />
-        </div>
-        <div class="form-group">
-          <label for="ciudad">
-            <i class="bi bi-geo-alt"></i> Ciudad
-          </label>
-          <input type="text" id="ciudad" placeholder="Ej: Bogotá" />
-        </div>
-      </div>
-
-      <!-- ── SECCIÓN 2: DATOS DEL EQUIPO ── -->
-      <div class="section-divider"></div>
-      <div class="form-section-title">
-        <i class="bi bi-wind"></i> Datos del Equipo
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="tipo-equipo">
-            <i class="bi bi-box"></i> Tipo de Equipo
-          </label>
-          <input
-            type="text"
-            id="tipo-equipo"
-            placeholder="Ej: Split, Cassette..."
-          />
-        </div>
-        <div class="form-group">
-          <label for="marca">
-            <i class="bi bi-tag"></i> Marca
-          </label>
-          <input type="text" id="marca" placeholder="Ej: LG, Carrier..." />
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="inventario">
-            <i class="bi bi-hash"></i> Inventario
-          </label>
-          <input
-            type="text"
-            id="inventario"
-            placeholder="Número de inventario"
-          />
-        </div>
-        <div class="form-group">
-          <label for="tipo-servicio">
-            <i class="bi bi-tools"></i> Tipo de Servicio
-          </label>
-          <select id="tipo-servicio">
-            <option value="">Seleccionar...</option>
-            <option value="Preventivo">Preventivo</option>
-            <option value="Correctivo">Correctivo</option>
-            <option value="Instalación">Instalación</option>
-            <option value="Revisión">Revisión</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-row form-row-narrow">
-        <div class="form-group">
-          <label for="capacidad">
-            <i class="bi bi-speedometer2"></i> Capacidad (BTU)
-          </label>
-          <input type="number" id="capacidad" placeholder="Ej: 12000" />
-        </div>
-      </div>
-
-      <!-- ── SECCIÓN 3: PARÁMETROS TÉCNICOS ── -->
-      <div class="section-divider"></div>
-      <div class="form-section-title">
-        <i class="bi bi-thermometer-half"></i> Parámetros Técnicos
-      </div>
-
-      <div class="params-label">Amperaje (A)</div>
-      <div class="form-row-3">
-        <div class="form-group">
-          <label for="l1"><i class="bi bi-lightning"></i> L1</label>
-          <input type="number" step="0.1" id="l1" placeholder="0.0" />
-        </div>
-        <div class="form-group">
-          <label for="l2"><i class="bi bi-lightning"></i> L2</label>
-          <input type="number" step="0.1" id="l2" placeholder="0.0" />
-        </div>
-        <div class="form-group">
-          <label for="l3"><i class="bi bi-lightning"></i> L3</label>
-          <input type="number" step="0.1" id="l3" placeholder="0.0" />
-        </div>
-      </div>
-
-      <div class="params-label">Presión (PSI)</div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="succion"
-            ><i class="bi bi-arrow-down-circle"></i> Succión</label
-          >
-          <input type="number" step="0.1" id="succion" placeholder="0.0" />
-        </div>
-        <div class="form-group">
-          <label for="desc-p"
-            ><i class="bi bi-arrow-up-circle"></i> P. Descarga</label
-          >
-          <input type="number" step="0.1" id="desc-p" placeholder="0.0" />
-        </div>
-      </div>
-
-      <div class="form-row form-row-narrow">
-        <div class="form-group">
-          <label for="voltaje"><i class="bi bi-plug"></i> Voltaje (V)</label>
-          <input type="number" step="0.1" id="voltaje" placeholder="220" />
-        </div>
-      </div>
-
-      <div class="params-label">Temperatura (°C)</div>
-      <div class="form-row-3">
-        <div class="form-group">
-          <label for="t-sum"
-            ><i class="bi bi-thermometer-low"></i> T. Sum.</label
-          >
-          <input type="number" step="0.1" id="t-sum" placeholder="0.0" />
-        </div>
-        <div class="form-group">
-          <label for="t-ret"><i class="bi bi-thermometer"></i> T. Ret.</label>
-          <input type="number" step="0.1" id="t-ret" placeholder="0.0" />
-        </div>
-        <div class="form-group">
-          <label for="t-amb"
-            ><i class="bi bi-thermometer-high"></i> T. Amb.</label
-          >
-          <input type="number" step="0.1" id="t-amb" placeholder="0.0" />
-        </div>
-      </div>
-
-      <!-- ── SECCIÓN 4: SERVICIO REALIZADO ── -->
-      <div class="section-divider"></div>
-      <div class="form-section-title">
-        <i class="bi bi-clipboard-check"></i> Servicio Realizado
-      </div>
-
-      <div class="form-group">
-        <label for="descripcion">
-          <i class="bi bi-file-text"></i> Descripción del Servicio
-        </label>
-        <textarea
-          id="descripcion"
-          rows="3"
-          placeholder="Describa el trabajo realizado..."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="material">
-          <i class="bi bi-boxes"></i> Material Utilizado
-        </label>
-        <textarea
-          id="material"
-          rows="2"
-          placeholder="Liste los materiales usados..."></textarea>
-      </div>
-
-      <div class="form-row form-row-narrow">
-        <div class="form-group">
-          <label for="calificacion">
-            <i class="bi bi-star"></i> Calificación (1–5)
-          </label>
-          <input
-            type="number"
-            id="calificacion"
-            min="1"
-            max="5"
-            placeholder="5"
-          />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label><i class="bi bi-camera-fill"></i> Foto del Servicio</label>
-        <input type="file" id="foto-camera-input" accept="image/*" capture="environment" style="display:none" />
-        <input type="file" id="foto-gallery-input" accept="image/*" style="display:none" />
-        <div class="foto-upload-area flex-column" id="foto-upload-area">
-          <div id="foto-placeholder" class="foto-placeholder flex-column">
-            <div class="foto-btns flex-row">
-              <button type="button" id="btn-camara" class="foto-btn">
-                <i class="bi bi-camera-fill"></i>
-                <span>Cámara</span>
+      <section class="bloque">
+        <h2>Trabajo realizado</h2>
+        <div class="campos">
+          <div class="campo todo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" rows="3"></textarea>
+          </div>
+          <div class="campo todo">
+            <label for="material">Materiales usados</label>
+            <textarea id="material" rows="2"></textarea>
+          </div>
+          <div class="campo todo">
+            <span class="etiqueta">Foto</span>
+            <input type="file" id="foto-camera-input" accept="image/*" capture="environment" style="display:none" />
+            <input type="file" id="foto-gallery-input" accept="image/*" style="display:none" />
+            <img id="foto-preview" style="display:none;" alt="Foto del servicio" />
+            <div class="foto-btns">
+              <button type="button" id="btn-camara" class="btn-suave">
+                <i class="bi bi-camera" aria-hidden="true"></i> Cámara
               </button>
-              <button type="button" id="btn-galeria" class="foto-btn">
-                <i class="bi bi-images"></i>
-                <span>Galería</span>
+              <button type="button" id="btn-galeria" class="btn-suave">
+                <i class="bi bi-images" aria-hidden="true"></i> Galería
               </button>
             </div>
-            <small>Se comprime automáticamente antes de enviar</small>
           </div>
-          <img id="foto-preview" style="display:none;" alt="Vista previa" />
-        </div>
-        <p id="foto-info" class="foto-info" style="display:none;"></p>
-      </div>
-
-      <div class="form-group">
-        <label for="observacion">
-          <i class="bi bi-chat-left-text"></i> Observaciones
-        </label>
-        <textarea
-          id="observacion"
-          rows="2"
-          placeholder="Observaciones adicionales..."></textarea>
-      </div>
-
-      <!-- ── TÉCNICO ── -->
-      <div class="section-divider"></div>
-      <div class="form-section-title">
-        <i class="bi bi-person-check"></i> Técnico Responsable
-      </div>
-
-      <div class="form-group">
-        <label for="tecnico">
-          <i class="bi bi-person-badge"></i> Técnico <span class="req">*</span>
-        </label>
-        <select id="tecnico">
-          <option value="">Seleccionar técnico...</option>
-          <option value="Luis Camilo Sánchez">Luis Camilo Sánchez</option>
-          <option value="Juan Diego Parra">Juan Diego Parra</option>
-          <option value="Sergio Mauricio Tovar">Sergio Mauricio Tovar</option>
-          <option value="John Fausto Quintero">John Fausto Quintero</option>
-          <option value="Iván Darío Ibáñez">Iván Darío Ibáñez</option>
-          <option value="Juan Camilo Peñuela">Juan Camilo Peñuela</option>
-          <option value="Ing. Luis Alberto Sánchez">Ing. Luis Alberto Sánchez</option>
-          <option value="Elvis Fernando Parra">Elvis Fernando Parra</option>
-        </select>
-      </div>
-
-      <!-- ── FIRMA ── -->
-      <div class="section-divider"></div>
-      <div class="form-section-title">
-        <i class="bi bi-pen"></i> Firma de quien recibe
-      </div>
-
-      <div class="form-group">
-        <button type="button" id="firma-caja" class="firma-caja flex-column">
-          <span id="firma-vacia" class="firma-vacia flex-column">
-            <i class="bi bi-pen"></i>
-            <strong>Firmar</strong>
-            <small>Toca aquí para abrir el panel de firma</small>
-          </span>
-          <img id="firma-preview" alt="Firma" style="display:none;" />
-        </button>
-        <div id="firma-acciones" class="firma-acciones" style="display:none;">
-          <span class="firma-ok flex-row">
-            <i class="bi bi-check-circle-fill"></i> Firmado
-          </span>
-          <div class="flex-row firma-acciones-btns">
-            <button type="button" id="firma-cambiar" class="firma-mini flex-row">
-              <i class="bi bi-arrow-repeat"></i> Cambiar
-            </button>
-            <button type="button" id="firma-quitar" class="firma-mini firma-mini-del flex-row">
-              <i class="bi bi-trash"></i> Quitar
-            </button>
+          <div class="campo todo">
+            <label for="observacion">Observaciones</label>
+            <textarea id="observacion" rows="2"></textarea>
+          </div>
+          <div class="campo todo">
+            <label for="calificacion">Calificación del 1 al 5</label>
+            <input type="number" id="calificacion" min="1" max="5" inputmode="numeric" />
           </div>
         </div>
+      </section>
+
+      <section class="bloque">
+        <h2>Entrega</h2>
+        <div class="campos">
+          <div class="campo todo">
+            <label for="tecnico">Técnico <span class="req">*</span></label>
+            <select id="tecnico">
+              <option value="">Elegir</option>
+              <option value="Luis Camilo Sánchez">Luis Camilo Sánchez</option>
+              <option value="Juan Diego Parra">Juan Diego Parra</option>
+              <option value="Sergio Mauricio Tovar">Sergio Mauricio Tovar</option>
+              <option value="John Fausto Quintero">John Fausto Quintero</option>
+              <option value="Iván Darío Ibáñez">Iván Darío Ibáñez</option>
+              <option value="Juan Camilo Peñuela">Juan Camilo Peñuela</option>
+              <option value="Ing. Luis Alberto Sánchez">Ing. Luis Alberto Sánchez</option>
+              <option value="Elvis Fernando Parra">Elvis Fernando Parra</option>
+            </select>
+          </div>
+          <div class="campo todo">
+            <span class="etiqueta">Firma de quien recibe</span>
+            <button type="button" id="firma-caja" class="firma-caja">
+              <span id="firma-vacia" class="firma-vacia">
+                <i class="bi bi-pen" aria-hidden="true"></i> Toca para firmar
+              </span>
+              <img id="firma-preview" alt="Firma" style="display:none;" />
+            </button>
+            <div id="firma-acciones" class="firma-acciones" style="display:none;">
+              <button type="button" id="firma-cambiar" class="btn-suave">Cambiar</button>
+              <button type="button" id="firma-quitar" class="btn-suave">Quitar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="guardar">
+        <button type="button" onclick="enviarReporte()" class="btn-generar" id="btn-generar">Guardar reporte</button>
+        <p><span class="req">*</span> Obligatorio</p>
       </div>
-
-      <input type="hidden" id="fecha-servicio" />
-
-      <!-- Botón -->
-      <button
-        onclick="enviarReporte()"
-        class="btn-generar flex-row"
-        id="btn-generar"
-      >
-        <i class="bi bi-cloud-upload" id="btn-icon"></i>
-        <span id="btn-texto">Guardar Reporte</span>
-      </button>
-
-      <p class="form-note flex-row">
-        <i class="bi bi-info-circle"></i>
-        Los campos marcados con <span class="req" style="margin:0 2px;">*</span> son
-        obligatorios
-      </p>
     </div>
 
     <!-- ── PANEL DE FIRMA ── -->
@@ -401,7 +213,7 @@ import FsToast from "./FsToast.astro";
         <div class="firma-top">
           <div class="firma-top-txt">
             <h3 id="firma-titulo">Firma de quien recibe</h3>
-            <p id="firma-nombre">Firme dentro del recuadro</p>
+            <p id="firma-nombre">Firma dentro del recuadro</p>
           </div>
           <button
             type="button"
@@ -416,20 +228,20 @@ import FsToast from "./FsToast.astro";
         <div class="firma-lienzo-wrap">
           <canvas id="firma-lienzo"></canvas>
           <span id="firma-guia" class="firma-guia flex-row">
-            <i class="bi bi-hand-index-thumb"></i> Firme aquí con el dedo
+            Firma aquí con el dedo
           </span>
           <div class="firma-linea"><span>✕</span></div>
         </div>
 
         <div class="firma-botones">
           <button type="button" id="firma-borrar" class="firma-btn-sec flex-row" disabled>
-            <i class="bi bi-eraser"></i> Borrar
+            Borrar
           </button>
           <button type="button" id="firma-deshacer" class="firma-btn-sec flex-row" disabled>
-            <i class="bi bi-arrow-counterclockwise"></i> Deshacer
+            Deshacer
           </button>
           <button type="button" id="firma-aceptar" class="firma-btn-ok flex-row" disabled>
-            <i class="bi bi-check-lg"></i> Aceptar firma
+            Aceptar firma
           </button>
         </div>
       </div>
@@ -442,436 +254,317 @@ import FsToast from "./FsToast.astro";
 
   <!-- ── TOAST ── -->
   <FsToast toastId="fsr-toast" />
-</section>
+</div>
 
 <style>
-  /* ── PANTALLA DE ACCESO ── */
-  .acceso-card {
-    background: var(--clr-white);
-    border: 1px solid var(--clr-gray);
-    border-radius: 20px;
-    box-shadow: var(--shadow-md);
-    padding: 48px 32px;
-    width: 100%;
-    max-width: 500px;
-    text-align: center;
-    gap: 16px;
-  }
-
-  .acceso-icon {
-    font-size: 48px;
-    color: var(--clr-primary);
-    line-height: 1;
-  }
-
-  .acceso-card h2 {
-    color: var(--clr-primary);
-    margin: 0;
-  }
-
-  .acceso-card p {
-    color: var(--clr-dark2);
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .acceso-input-wrap {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    margin-top: 8px;
-  }
-
-  .acceso-input-wrap input {
-    flex: 1;
-    padding: 12px 16px;
-    font-size: 15px;
-    border-radius: 12px;
-    border: 1.5px solid var(--clr-gray);
-    background: var(--clr-white);
-    transition: border-color 0.2s;
-  }
-
-  .acceso-input-wrap input:focus {
-    outline: none;
-    border-color: var(--clr-primary);
-    box-shadow: var(--focus-ring);
-  }
-
-  .acceso-input-wrap button {
-    padding: 12px 20px;
-    background: var(--clr-primary);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    gap: 6px;
-    transition: opacity 0.2s;
-  }
-
-  .acceso-input-wrap button:hover {
-    opacity: 0.88;
-  }
-
-  /* ── BASE ── */
   #reporte-mantenimiento {
-    padding: 40px 20px;
-  }
-
-  #formulario-reporte {
     display: none;
+    flex-grow: 1;
     width: 100%;
-    justify-content: center;
+    padding: 32px 24px 50px;
+    background: #e9f1f7;
   }
 
-  /* ── TARJETA ── */
-  .form-card {
-    background-color: var(--clr-white);
-    padding: 24px 18px;
-    border-radius: 18px;
-    border: solid 1px var(--clr-gray);
+  #reporte-mantenimiento.abierto {
+    display: block;
+  }
+
+  #reporte-mantenimiento h2,
+  #reporte-mantenimiento h3 {
+    padding-left: 0;
+    line-height: 1.2;
+    text-transform: none;
+    color: var(--clr-primary);
+  }
+
+  #reporte-mantenimiento h2 {
+    font-size: 1.27rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hoja {
     width: 100%;
-    max-width: 720px;
-    gap: 0;
-    box-shadow: var(--shadow-md);
-    align-items: stretch;
+    max-width: 1080px;
+    margin-inline: auto;
   }
 
-  /* ── HEADER ── */
-  .form-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
+  .hoja {
+    display: grid;
+    gap: 10px;
   }
 
-  .form-header-icon {
-    width: 52px;
-    height: 52px;
-    background-color: var(--clr-primary);
-    border-radius: 14px;
-    color: var(--clr-white);
-    font-size: 24px;
-    flex-shrink: 0;
+  .bloque {
+    display: grid;
+    align-items: start;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    border-radius: 16px;
   }
 
-  .form-header h2 {
-    font-size: 1rem;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
-    color: var(--clr-dark);
+  .bloque > * {
+    width: 100%;
+    max-width: none;
   }
 
-  .form-subtitle {
-    font-size: 0.8rem;
-    color: var(--clr-dark2);
-    margin: 0;
+  .campos {
+    display: grid;
+    gap: 12px;
   }
 
-  /* ── DIVISORES ── */
-  .divider {
-    height: 1px;
-    background-color: var(--clr-gray);
-    margin-bottom: 24px;
-  }
-
-  .section-divider {
-    height: 1px;
-    background-color: var(--clr-gray);
-    margin: 20px 0 20px;
-    opacity: 0.6;
-  }
-
-  /* ── TÍTULO DE SECCIÓN ── */
-  .form-section-title {
-    display: flex;
-    align-items: center;
+  .campos.tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--clr-primary);
-    margin-bottom: 16px;
   }
 
-  .form-section-title .bi {
-    font-size: 14px;
+  .medidas {
+    display: grid;
+    gap: 8px;
   }
 
-  /* ── ETIQUETA DE GRUPO DE PARÁMETROS ── */
-  .params-label {
-    font-size: 11px;
+  .medidas h3 {
+    font-size: 0.97rem;
+    letter-spacing: 0;
+  }
+
+  .medidas .campos:not(:last-child) {
+    margin-bottom: 10px;
+  }
+
+  .campo label,
+  .etiqueta {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.89rem;
     font-weight: 600;
-    color: var(--clr-dark2);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    margin-top: 4px;
-  }
-
-  /* ── FILAS DE CAMPOS ── */
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .form-row-3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-  }
-
-  .form-row-narrow {
-    grid-template-columns: 1fr;
-    max-width: 50%;
-  }
-
-  /* ── CAMPO INDIVIDUAL ── */
-  .form-group {
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-    font-weight: 700;
-    color: var(--clr-dark);
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .form-group label .bi {
-    font-size: 13px;
+    line-height: 1.4;
     color: var(--clr-primary);
+  }
+
+  .campo label[data-error]::after {
+    content: " " attr(data-error);
+    color: var(--clr-danger);
   }
 
   .req {
-    color: var(--clr-accent);
     font-weight: 700;
+    color: var(--clr-danger);
   }
 
-  /* ── INPUTS ── */
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
+  .campo input,
+  .campo select,
+  .campo textarea {
+    display: block;
     width: 100%;
-    padding: 11px 13px;
-    font-size: 14px;
-    font-family: inherit;
-    border-radius: 10px;
-    border: solid 1.5px var(--clr-gray);
-    background-color: var(--clr-white);
-    box-sizing: border-box;
-    transition: var(--transition);
-    color: var(--clr-dark);
+    min-width: 0;
+    padding: 0 14px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--clr-primary);
+    background-color: #f1f6fa;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    scroll-margin-top: 130px;
   }
 
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
+  .campo input,
+  .campo select {
+    height: 44px;
+  }
+
+  .campo textarea {
+    padding-block: 10px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
     outline: none;
+    background-color: #fff;
     border-color: var(--clr-primary);
-    box-shadow: var(--focus-ring);
   }
 
-  .form-group input::placeholder,
-  .form-group textarea::placeholder {
-    color: #bbb;
-    font-size: 13px;
+  .campo [aria-invalid="true"] {
+    border-color: var(--clr-danger);
   }
 
-  .form-group select {
-    cursor: pointer;
+  .campo ::placeholder {
+    color: #5d7280;
+  }
+
+  .campo select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23032132' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
-    padding-right: 36px;
-  }
-
-  .form-group textarea {
-    resize: vertical;
-    min-height: 70px;
-  }
-
-  /* ── FOTO UPLOAD ── */
-  .foto-upload-area {
-    border: 2px dashed var(--clr-gray);
-    border-radius: 10px;
-    min-height: 120px;
     cursor: pointer;
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-    overflow: hidden;
-    gap: 0;
   }
 
-  .foto-upload-area:hover {
-    border-color: var(--clr-primary);
-    background: var(--clr-primary-light);
-  }
-
-  .foto-upload-area.tiene-foto {
-    border-style: solid;
-    border-color: var(--clr-green);
-    min-height: unset;
-  }
-
-  .foto-placeholder {
-    gap: 12px;
-    color: var(--clr-dark2);
-    padding: 24px;
-    text-align: center;
-  }
-
-  .foto-placeholder small {
-    font-size: 11px;
-    color: #bbb;
-  }
-
-  .foto-btns {
-    gap: 12px;
-    justify-content: center;
-  }
-
-  .foto-btn {
-    display: flex;
-    flex-direction: column;
+  .btn-suave {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 14px 24px;
-    border: 2px solid var(--clr-primary);
-    border-radius: 10px;
-    background: transparent;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 0.93rem;
+    font-weight: 700;
     color: var(--clr-primary);
+    background: color-mix(in srgb, var(--clr-accent) 28%, #fff);
+    border: none;
+    border-radius: 12px;
     cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s ease;
   }
 
-  .foto-btn .bi {
-    font-size: 28px;
+  .btn-suave i {
+    font-size: 17px;
   }
 
-  .foto-btn span {
-    font-size: 12px;
-    font-weight: 600;
+  .foto-btns,
+  .firma-acciones {
+    display: flex;
+    gap: 8px;
   }
 
-  @media (hover: hover) {
-    .foto-btn:hover {
-      background: var(--clr-primary);
-      color: #fff;
-    }
+  .foto-btns .btn-suave {
+    flex: 1;
   }
 
   #foto-preview {
-    width: 100%;
-    height: auto;
     display: block;
-  }
-
-  .foto-info {
-    font-size: 11px;
-    color: var(--clr-dark2);
-    margin-top: 6px;
-    margin-bottom: 0;
-  }
-
-  /* ── FIRMA: caja en el formulario ── */
-  .firma-caja {
     width: 100%;
-    min-height: 130px;
-    padding: 0;
-    border: 2px dashed var(--clr-gray);
-    border-radius: 10px;
-    background: transparent;
+    max-height: 340px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    background: #f1f6fa;
+    border-radius: 12px;
+  }
+
+  .firma-caja {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 120px;
     color: var(--clr-primary);
-    font-family: inherit;
+    background: #f1f6fa;
+    border: 2px dashed #a9c3d4;
+    border-radius: 12px;
     cursor: pointer;
     overflow: hidden;
-    transition:
-      border-color 0.2s,
-      background 0.2s;
+    transition: border-color 0.2s ease;
   }
 
   .firma-caja.tiene-firma {
-    border-style: solid;
-    border-color: var(--clr-green);
     background: #fff;
+    border-style: solid;
   }
 
   .firma-vacia {
-    gap: 4px;
-    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.97rem;
+    font-weight: 700;
   }
 
-  .firma-vacia .bi {
-    font-size: 30px;
-  }
-
-  .firma-vacia strong {
-    font-size: 14px;
-    letter-spacing: 1px;
-  }
-
-  .firma-vacia small {
-    font-size: 11px;
-    color: #aaa;
+  .firma-vacia i {
+    font-size: 19px;
   }
 
   #firma-preview {
-    display: block;
     width: 100%;
-    max-height: 170px;
-    padding: 12px;
+    height: 100%;
+    padding: 10px;
     object-fit: contain;
   }
 
   .firma-acciones {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
     margin-top: 8px;
   }
 
-  .firma-ok {
-    gap: 6px;
-    font-size: 12px;
+  .guardar {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .guardar p {
+    font-size: 0.89rem;
+  }
+
+  .btn-generar {
+    width: 100%;
+    height: 50px;
+    font-size: 1.04rem;
     font-weight: 700;
-    color: #1e7a3c;
-  }
-
-  .firma-acciones-btns {
-    gap: 6px;
-  }
-
-  .firma-mini {
-    gap: 5px;
-    padding: 7px 12px;
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--clr-dark2);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
+    color: #fff;
+    background: var(--clr-primary);
+    border: none;
+    border-radius: 14px;
     cursor: pointer;
-    transition:
-      color 0.2s,
-      border-color 0.2s;
+    transition: background 0.2s ease;
+  }
+
+  .btn-generar:disabled {
+    cursor: progress;
+    opacity: 0.75;
+  }
+
+  .btn-suave:focus-visible,
+  .firma-caja:focus-visible,
+  .btn-generar:focus-visible {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .btn-suave:hover {
+      background: color-mix(in srgb, var(--clr-accent) 55%, #fff);
+    }
+
+    .firma-caja:hover {
+      border-color: var(--clr-primary);
+    }
+
+    .btn-generar:not(:disabled):hover {
+      background: var(--clr-primary-mid);
+    }
+  }
+
+  @media (min-width: 620px) {
+    .campos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campos .todo {
+      grid-column: 1 / -1;
+    }
+
+    .foto-btns .btn-suave {
+      flex: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    #reporte-mantenimiento {
+      padding-block: 40px 64px;
+    }
+
+    .bloque {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .btn-generar {
+      width: 280px;
+    }
   }
 
   /* ── FIRMA: panel de dibujo ── */
@@ -906,7 +599,7 @@ import FsToast from "./FsToast.astro";
     max-height: 100dvh;
     padding: 16px 14px calc(14px + env(safe-area-inset-bottom));
     border-radius: 20px 20px 0 0;
-    background: var(--clr-white);
+    background: #fff;
     box-shadow: var(--shadow-lg);
     transform: translateY(24px);
     transition: transform 0.25s ease;
@@ -929,9 +622,8 @@ import FsToast from "./FsToast.astro";
 
   .firma-top h3 {
     margin: 0 0 2px;
-    font-size: 0.95rem;
-    letter-spacing: 1px;
-    color: var(--clr-dark);
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
   }
 
   .firma-top p {
@@ -1038,9 +730,8 @@ import FsToast from "./FsToast.astro";
   .firma-btn-ok {
     grid-column: 1 / -1;
     border: none;
-    background: var(--clr-green);
-    color: var(--clr-white);
-    letter-spacing: 1px;
+    background: var(--clr-primary);
+    color: #fff;
   }
 
   .firma-btn-sec:disabled,
@@ -1050,25 +741,10 @@ import FsToast from "./FsToast.astro";
   }
 
   @media (hover: hover) {
-    .firma-caja:hover {
-      border-color: var(--clr-primary);
-      background: var(--clr-primary-light);
-    }
-
-    .firma-caja.tiene-firma:hover {
-      background: #fff;
-    }
-
-    .firma-mini:hover,
     .firma-cerrar:hover,
     .firma-btn-sec:hover {
       border-color: var(--clr-primary);
       color: var(--clr-primary);
-    }
-
-    .firma-mini-del:hover {
-      border-color: var(--clr-danger);
-      color: var(--clr-danger);
     }
 
     .firma-btn-ok:hover {
@@ -1096,57 +772,13 @@ import FsToast from "./FsToast.astro";
     }
   }
 
-  /* ── BOTÓN GUARDAR ── */
-  .btn-generar {
-    width: 100%;
-    background-color: var(--clr-green);
-    color: var(--clr-white);
-    border: none;
-    border-radius: 12px;
-    padding: 14px 24px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: var(--transition);
-    margin-top: 8px;
-    gap: 8px;
-  }
+</style>
 
-  .btn-generar:active {
-    transform: translateY(0);
-  }
-
-  .btn-generar:disabled {
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  /* ── NOTA ── */
-  .form-note {
-    gap: 6px;
-    margin-top: 14px;
-    font-size: 0.75rem;
-    color: #aaa;
-  }
-
-  /* ── HOVER ── */
-  @media (hover: hover) {
-    .btn-generar:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-
-  }
-
-  /* ── PANEL PENDIENTES ── */
+<style is:global>
   .fsr-pendientes {
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 14px;
-    background: #fffdf5;
-    padding: 14px 16px;
-    margin-bottom: 24px;
+    padding: 18px;
+    background: #fff3cf;
+    border-radius: 16px;
   }
 
   .fsr-pend-header {
@@ -1154,185 +786,80 @@ import FsToast from "./FsToast.astro";
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    flex-wrap: wrap;
     margin-bottom: 12px;
   }
 
-  .fsr-pend-title {
-    gap: 8px;
-    font-size: 12px;
+  .fsr-pend-syncall,
+  .fsr-pend-retry,
+  .fsr-pend-del {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.89rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    color: var(--clr-primary);
-  }
-
-  .fsr-pend-title .bi {
-    font-size: 16px;
-  }
-
-  .fsr-pend-syncall {
-    gap: 6px;
-    padding: 7px 14px;
-    background: var(--clr-primary);
     color: #fff;
+    background: var(--clr-primary);
     border: none;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: 12px;
     cursor: pointer;
-    transition: opacity 0.2s;
   }
 
-  .fsr-pend-syncall:disabled {
-    opacity: 0.6;
-    pointer-events: none;
+  .fsr-pend-del {
+    color: var(--clr-primary);
+    background: transparent;
+  }
+
+  .fsr-pend-syncall:disabled,
+  .fsr-pend-retry:disabled {
+    cursor: progress;
+    opacity: 0.7;
   }
 
   .fsr-pend-lista {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 8px;
   }
 
   .fsr-pend-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 11px;
-    background: var(--clr-white);
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 14px;
   }
 
-  .fsr-pend-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  .fsr-pend-cliente {
-    font-weight: 700;
-    color: var(--clr-dark);
-    font-size: 14px;
-  }
-
-  .fsr-pend-meta {
-    font-size: 12px;
-    color: var(--clr-dark2);
-  }
-
-  .fsr-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    width: fit-content;
-    padding: 3px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-
-  .fsr-badge-pend {
-    background: #fff4d6;
-    color: #96690a;
-  }
-
-  .fsr-badge-error {
-    background: #fde2e4;
-    color: #b3261e;
-  }
-
-  .fsr-badge-ok {
-    background: #dcf5e3;
-    color: #1e7a3c;
-  }
-
-  .fsr-pend-det {
-    font-size: 11.5px;
+  .fsr-pend-info strong,
+  .fsr-pend-info span {
+    display: block;
     line-height: 1.4;
-    color: var(--clr-dark2);
-    word-break: break-word;
   }
 
-  .fsr-pend-err {
-    color: #b3261e;
+  .fsr-pend-info strong {
+    font-size: 1rem;
+    color: var(--clr-primary);
+  }
+
+  .fsr-pend-info span {
+    font-size: 0.89rem;
+    color: var(--clr-dark2);
+  }
+
+  .fsr-pend-info .fsr-pend-err {
+    font-weight: 600;
+    color: #a3162f;
   }
 
   .fsr-pend-acciones {
-    gap: 6px;
-    flex-shrink: 0;
-    align-items: stretch;
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 
-  .fsr-pend-retry {
-    gap: 6px;
-    padding: 8px 12px;
-    background: var(--clr-primary);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: opacity 0.2s;
-  }
-
-  .fsr-pend-retry:disabled {
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  .fsr-pend-del {
-    padding: 6px 10px;
-    background: transparent;
-    color: var(--clr-dark2);
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  @media (hover: hover) {
-    .fsr-pend-syncall:hover,
-    .fsr-pend-retry:hover {
-      opacity: 0.88;
-    }
-
-    .fsr-pend-del:hover {
-      color: var(--clr-accent);
-      border-color: var(--clr-accent);
-    }
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (min-width: 500px) {
-    .form-card {
-      padding: 32px 28px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .form-row,
-    .form-row-3 {
-      grid-template-columns: 1fr;
-    }
-
-    .form-row-narrow {
-      max-width: 100%;
-    }
-
-    .acceso-input-wrap {
-      flex-direction: column;
-    }
-
-    .acceso-input-wrap button {
-      width: 100%;
-      justify-content: center;
+  @media (min-width: 750px) {
+    .fsr-pend-card {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
     }
   }
 </style>
@@ -1361,7 +888,7 @@ import FsToast from "./FsToast.astro";
     const sel = document.getElementById("tecnico");
     if (!sel || !nombres?.length) return;
     const actual = sel.value;
-    sel.innerHTML = '<option value="">Seleccionar técnico...</option>';
+    sel.innerHTML = '<option value="">Elegir</option>';
     nombres.forEach((n) => sel.add(new Option(n, n)));
     if (actual && nombres.includes(actual)) sel.value = actual;
   }
@@ -1391,16 +918,14 @@ import FsToast from "./FsToast.astro";
   function verificarAcceso() {
     const input = document.getElementById("acceso-password");
     if (input.value === "friosystem123") {
-      document.getElementById("acceso-card").style.display = "none";
-      document.getElementById("formulario-reporte").style.display = "flex";
-      const _hoy = new Date();
-      document.getElementById("fecha-servicio").value =
-        `${String(_hoy.getDate()).padStart(2, "0")}/${String(_hoy.getMonth() + 1).padStart(2, "0")}/${_hoy.getFullYear()}`;
+      document.getElementById("acceso-card").remove();
+      document.querySelector(".hero").classList.remove("llena");
+      document.getElementById("reporte-mantenimiento").classList.add("abierto");
       // Mostrar cola local y tratar de sincronizar lo pendiente al entrar.
       renderPendientes();
       sincronizarPendientes();
     } else {
-      fsrToast("Contraseña incorrecta", "🔒");
+      document.getElementById("acceso-aviso").textContent = "Contraseña incorrecta.";
       input.value = "";
       input.focus();
     }
@@ -1408,10 +933,9 @@ import FsToast from "./FsToast.astro";
 
   /* ── TOAST ── */
   let fsrToastTimer;
-  function fsrToast(msg, icono = "🔔") {
+  function fsrToast(msg) {
     clearTimeout(fsrToastTimer);
     const t = document.getElementById("fsr-toast");
-    document.getElementById("fsr-toast-icon").textContent = icono;
     document.getElementById("fsr-toast-msg").textContent = msg;
     t.classList.add("fs-toast-visible");
     fsrToastTimer = setTimeout(
@@ -1421,20 +945,11 @@ import FsToast from "./FsToast.astro";
   }
 
   /* ── MODAL ── */
-  const FSR_VARIANTES = {
-    aviso: { emoji: "💡", clase: "fs-icon-aviso" },
-    error: { emoji: "❌", clase: "fs-icon-error" },
-    exito: { emoji: "✅", clase: "fs-icon-exito" },
-  };
-
-  function fsrModalShow({ title, body, variante = "aviso" }) {
-    const v = FSR_VARIANTES[variante] || FSR_VARIANTES.aviso;
-    const iconEl = document.getElementById("fsr-modal-icon");
-    iconEl.textContent = v.emoji;
-    iconEl.className = "fs-modal-icon flex-row " + v.clase;
+  function fsrModalShow({ title, body }) {
     document.getElementById("fsr-modal-title").textContent = title;
     document.getElementById("fsr-modal-body").innerHTML = body;
     document.getElementById("fsr-modal").classList.add("fs-modal-visible");
+    setTimeout(() => document.getElementById("fsr-modal-ok").focus(), 80);
   }
 
   function fsrModalHide() {
@@ -1450,27 +965,8 @@ import FsToast from "./FsToast.astro";
   /* ── BOTÓN: estados visuales ── */
   function setBtnEstado(estado) {
     const btn = document.getElementById("btn-generar");
-    const icono = document.getElementById("btn-icon");
-    const texto = document.getElementById("btn-texto");
-
-    const estados = {
-      normal: {
-        icon: "bi-cloud-upload",
-        txt: "Guardar Reporte",
-        disabled: false,
-      },
-      cargando: {
-        icon: "bi-hourglass-split",
-        txt: "Guardando...",
-        disabled: true,
-      },
-      exito: { icon: "bi-check-circle", txt: "¡Guardado!", disabled: true },
-    };
-
-    const e = estados[estado] || estados.normal;
-    icono.className = `bi ${e.icon}`;
-    texto.textContent = e.txt;
-    btn.disabled = e.disabled;
+    btn.disabled = estado === "cargando";
+    btn.textContent = btn.disabled ? "Guardando…" : "Guardar reporte";
   }
 
   /* ── FOTO: comprimir y previsualizar ── */
@@ -1505,23 +1001,13 @@ import FsToast from "./FsToast.astro";
   async function previsualizarFoto(input) {
     const file = input.files[0];
     if (!file) return;
-    fsrToast("Procesando imagen...", "🖼️");
     try {
       fotoBase64 = await comprimirImagen(file);
       const preview = document.getElementById("foto-preview");
-      const placeholder = document.getElementById("foto-placeholder");
-      const area = document.getElementById("foto-upload-area");
-      const info = document.getElementById("foto-info");
       preview.src = fotoBase64;
       preview.style.display = "block";
-      placeholder.style.display = "none";
-      area.classList.add("tiene-foto");
-      const sizeKB = Math.round((fotoBase64.length * 0.75) / 1024);
-      info.textContent = `${file.name}  ·  ${sizeKB} KB`;
-      info.style.display = "block";
-      fsrToast("Foto lista", "✅");
     } catch {
-      fsrToast("Error al procesar la imagen", "❌");
+      fsrToast("No se pudo usar esa foto. Prueba con otra.");
     }
   }
 
@@ -1674,8 +1160,8 @@ import FsToast from "./FsToast.astro";
       document.getElementById("funcionario").value.trim() ||
       document.getElementById("cliente").value.trim();
     document.getElementById("firma-nombre").textContent = nombre
-      ? `Firma: ${nombre}`
-      : "Firme dentro del recuadro";
+      ? nombre
+      : "Firma dentro del recuadro";
     firmaTrazos = firmaGuardada.map((t) => t.map((p) => [...p]));
     firmaTrazoActual = null;
     firmaAncho = firmaGuardada.ancho || 0;
@@ -1711,7 +1197,6 @@ import FsToast from "./FsToast.astro";
     firmaGuardada.alto = firmaAlto;
     firmaMostrarEnFormulario();
     firmaCerrar();
-    fsrToast("Firma lista", "✅");
   }
 
   function firmaQuitar() {
@@ -1740,6 +1225,7 @@ import FsToast from "./FsToast.astro";
     if (e.target === firmaPanel) firmaCerrar();
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fsrModalHide();
     if (e.key === "Escape" && firmaPanel.classList.contains("firma-visible")) {
       firmaCerrar();
     }
@@ -1766,9 +1252,7 @@ import FsToast from "./FsToast.astro";
     document.getElementById("foto-camera-input").value = "";
     document.getElementById("foto-gallery-input").value = "";
     document.getElementById("foto-preview").style.display = "none";
-    document.getElementById("foto-placeholder").style.display = "flex";
-    document.getElementById("foto-upload-area").classList.remove("tiene-foto");
-    document.getElementById("foto-info").style.display = "none";
+    document.querySelectorAll("#formulario-reporte [aria-invalid]").forEach(quitarError);
     // Resetear firma
     firmaQuitar();
   }
@@ -1822,7 +1306,7 @@ import FsToast from "./FsToast.astro";
     } catch (err) {
       // Suele ser QuotaExceededError: la foto base64 llenó el localStorage.
       console.error("No se pudo guardar la cola local:", err);
-      fsrToast("Almacenamiento local lleno", "⚠️");
+      fsrToast("El teléfono no tiene espacio para guardar el reporte.");
       return false;
     }
   }
@@ -1922,9 +1406,9 @@ import FsToast from "./FsToast.astro";
 
   /* Auto-sync: recorre solo los pendientes (falta de red). Los "error"
      de servidor se reintentan a mano para no repetir un envío inválido. */
-  async function sincronizarPendientes() {
+  async function sincronizarPendientes(todos = false) {
     if (fsrSincronizando || !navigator.onLine) return;
-    const pendientes = cargarCola().filter((r) => r.estado === "pendiente");
+    const pendientes = cargarCola().filter((r) => todos || r.estado === "pendiente");
     if (!pendientes.length) return;
 
     fsrSincronizando = true;
@@ -1937,12 +1421,12 @@ import FsToast from "./FsToast.astro";
     fsrSincronizando = false;
     setSyncAllEstado(false);
     renderPendientes();
-    if (ok) fsrToast(`${ok} reporte${ok > 1 ? "s" : ""} sincronizado${ok > 1 ? "s" : ""}`, "✅");
+    if (ok) fsrToast(`${ok} reporte${ok > 1 ? "s" : ""} enviado${ok > 1 ? "s" : ""}`);
   }
 
   async function reintentarUno(id) {
     if (!navigator.onLine) {
-      fsrToast("Sin conexión a Internet", "📡");
+      fsrToast("No hay internet.");
       return;
     }
     const r = cargarCola().find((x) => x.id === id);
@@ -1950,13 +1434,12 @@ import FsToast from "./FsToast.astro";
     const btn = document.querySelector(`[data-retry="${id}"]`);
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Enviando...';
+      btn.textContent = "Enviando…";
     }
     const res = await intentarSincronizar(r);
     renderPendientes();
     fsrToast(
-      res.ok ? `Sincronizado${res.consecutivo ? " " + res.consecutivo : ""}` : "No se pudo sincronizar",
-      res.ok ? "✅" : "❌",
+      res.ok ? `Reporte enviado${res.consecutivo ? ": " + res.consecutivo : ""}` : "No se pudo enviar.",
     );
   }
 
@@ -1964,23 +1447,14 @@ import FsToast from "./FsToast.astro";
     if (!confirm("¿Descartar este reporte? No se podrá recuperar.")) return;
     eliminarRegistro(id);
     renderPendientes();
-    fsrToast("Reporte descartado", "🗑️");
+    fsrToast("Reporte descartado");
   }
 
   function setSyncAllEstado(cargando) {
     const btn = document.getElementById("fsr-pend-sync-all");
     if (!btn) return;
     btn.disabled = cargando;
-    btn.innerHTML = cargando
-      ? '<i class="bi bi-hourglass-split"></i> Sincronizando...'
-      : '<i class="bi bi-arrow-repeat"></i> Sincronizar todos';
-  }
-
-  function badgeHTML(estado) {
-    if (estado === "error") {
-      return '<span class="fsr-badge fsr-badge-error"><i class="bi bi-exclamation-triangle-fill"></i> No se pudo enviar</span>';
-    }
-    return '<span class="fsr-badge fsr-badge-pend"><i class="bi bi-cloud-slash-fill"></i> Guardado · falta enviar</span>';
+    btn.textContent = cargando ? "Enviando…" : "Enviar todos";
   }
 
   /* Texto explicativo bajo el badge, en lenguaje natural. */
@@ -1988,7 +1462,7 @@ import FsToast from "./FsToast.astro";
     if (r.estado === "error") {
       return r.error || "No se pudo enviar por un problema inesperado. Sigue guardado en el teléfono.";
     }
-    return "Sin Internet. Se enviará solo cuando vuelva la conexión, o toca «Reintentar».";
+    return "Se envía solo cuando vuelva el internet.";
   }
 
   /* Pinta el panel de reportes en cola. Oculto si no hay ninguno. */
@@ -2016,23 +1490,53 @@ import FsToast from "./FsToast.astro";
         return `
         <div class="fsr-pend-card" data-id="${esc(r.id)}">
           <div class="fsr-pend-info">
-            <span class="fsr-pend-cliente">${esc(r.datos.cliente) || "(sin cliente)"}</span>
-            ${meta ? `<span class="fsr-pend-meta">${meta}</span>` : ""}
-            ${badgeHTML(r.estado)}
-            <span class="fsr-pend-det ${r.estado === "error" ? "fsr-pend-err" : ""}">${esc(detalleEstado(r))}</span>
+            <strong>${esc(r.datos.cliente) || "Sin nombre"}</strong>
+            ${meta ? `<span>${meta}</span>` : ""}
+            <span class="${r.estado === "error" ? "fsr-pend-err" : ""}">${esc(detalleEstado(r))}</span>
           </div>
-          <div class="fsr-pend-acciones flex-column">
-            <button type="button" class="fsr-pend-retry flex-row" data-retry="${esc(r.id)}">
-              <i class="bi bi-arrow-repeat"></i> Reintentar
-            </button>
-            <button type="button" class="fsr-pend-del" data-del="${esc(r.id)}" title="Descartar">
-              <i class="bi bi-trash"></i>
-            </button>
+          <div class="fsr-pend-acciones">
+            <button type="button" class="fsr-pend-retry" data-retry="${esc(r.id)}">Enviar</button>
+            <button type="button" class="fsr-pend-del" data-del="${esc(r.id)}">Descartar</button>
           </div>
         </div>`;
       })
       .join("");
   }
+
+  function fechaDeHoy() {
+    const h = new Date();
+    return [h.getDate(), h.getMonth() + 1, h.getFullYear()]
+      .map((n) => String(n).padStart(2, "0"))
+      .join("/");
+  }
+
+  const OBLIGATORIOS = {
+    cedula: "Escribe la cédula o el NIT",
+    cliente: "Escribe el nombre",
+    tecnico: "Elige el técnico",
+  };
+
+  function quitarError(campo) {
+    campo.removeAttribute("aria-invalid");
+    document.querySelector(`label[for="${campo.id}"]`).removeAttribute("data-error");
+  }
+
+  function faltanDatos() {
+    const vacios = Object.keys(OBLIGATORIOS)
+      .map((id) => document.getElementById(id))
+      .filter((campo) => !campo.value.trim());
+    vacios.forEach((campo) => {
+      campo.setAttribute("aria-invalid", "true");
+      document.querySelector(`label[for="${campo.id}"]`).dataset.error = OBLIGATORIOS[campo.id];
+    });
+    vacios[0]?.focus();
+    return vacios.length > 0;
+  }
+
+  Object.keys(OBLIGATORIOS).forEach((id) => {
+    const campo = document.getElementById(id);
+    campo.addEventListener("input", () => quitarError(campo));
+  });
 
   /* ── ENVIAR REPORTE ── */
   async function enviarReporte() {
@@ -2066,27 +1570,12 @@ import FsToast from "./FsToast.astro";
       calificacion: v("calificacion"),
       tecnico: v("tecnico"),
       observacion: v("observacion"),
-      fecha: v("fecha-servicio"),
+      fecha: fechaDeHoy(),
     };
 
-    /* Validación de campos obligatorios */
-    if (!datos.cedula) {
-      fsrToast("Ingresa la cédula / NIT del cliente", "⚠️");
-      document.getElementById("cedula").focus();
-      return;
-    }
-    if (!datos.cliente) {
-      fsrToast("Ingresa el nombre del cliente", "⚠️");
-      document.getElementById("cliente").focus();
-      return;
-    }
-    if (!datos.tecnico) {
-      fsrToast("Ingresa el nombre del técnico", "⚠️");
-      document.getElementById("tecnico").focus();
-      return;
-    }
+    if (faltanDatos()) return;
     if (!APPS_SCRIPT_URL) {
-      fsrToast("URL de Apps Script no configurada", "⚙️");
+      fsrToast("Falta configurar el envío. Avisa al administrador.");
       return;
     }
 
@@ -2094,44 +1583,46 @@ import FsToast from "./FsToast.astro";
 
     // 1. Guardar SIEMPRE en local antes de intentar enviar → nunca se pierde.
     const record = agregarACola(datos);
+    const quedoGuardado = cargarCola().some((r) => r.id === record.id);
     renderPendientes();
+
+    const avisarSinEspacio = () => {
+      setBtnEstado("normal");
+      fsrModalShow({
+        title: "Todavía no está guardado",
+        body: "No se pudo enviar y el teléfono no tiene espacio. No cierres esta página: toca Guardar reporte otra vez cuando haya internet.",
+      });
+    };
 
     // 2. Sin conexión → queda pendiente, ni se intenta enviar.
     if (!navigator.onLine) {
+      if (!quedoGuardado) return avisarSinEspacio();
       setBtnEstado("normal");
       limpiarFormulario();
       renderPendientes();
-      fsrToast("Guardado local · sin conexión", "📡");
       fsrModalShow({
-        title: "Guardado sin conexión",
-        body: `El reporte de <strong>${esc(datos.cliente)}</strong> se guardó en este dispositivo.<br><small style="color:#888">Quedó <strong>pendiente de sincronización</strong>: se enviará solo cuando vuelva el Internet.</small>`,
-        variante: "aviso",
+        title: "Guardado en el teléfono",
+        body: `No hay internet. El reporte de <strong>${esc(datos.cliente)}</strong> se envía solo cuando vuelva.`,
       });
       return;
     }
 
     // 3. Hay conexión → intentar enviar.
-    fsrToast("Guardando reporte...", "⏳");
     const res = await intentarSincronizar(record);
 
     if (res.ok) {
-      const consecutivo = res.consecutivo || "";
-      setBtnEstado("exito");
-      fsrToast(consecutivo ? `¡Guardado! ${consecutivo}` : "¡Reporte guardado!", "✅");
-      setTimeout(() => {
-        fsrModalShow({
-          title: "Reporte guardado",
-          body: `${consecutivo ? `<div style="font-size:1.4rem;font-weight:800;letter-spacing:2px;color:var(--clr-primary);margin-bottom:8px;">${consecutivo}</div>` : ""}El reporte de <strong>${esc(datos.cliente)}</strong> fue registrado correctamente.<br><small style="color:#888">Cédula/NIT: ${esc(datos.cedula)} · Técnico: ${esc(datos.tecnico)}</small>`,
-          variante: "exito",
-        });
-        setBtnEstado("normal");
-        limpiarFormulario();
-        renderPendientes();
-      }, 800);
+      setBtnEstado("normal");
+      limpiarFormulario();
+      renderPendientes();
+      fsrModalShow({
+        title: res.consecutivo ? `Guardado: ${esc(res.consecutivo)}` : "Reporte guardado",
+        body: `El reporte de <strong>${esc(datos.cliente)}</strong> ya está en el sistema.`,
+      });
       return;
     }
 
     // 4. Falló el envío. El registro ya quedó marcado (pendiente | error).
+    if (!quedoGuardado) return avisarSinEspacio();
     const registroActual = cargarCola().find((r) => r.id === record.id);
     const fueRed = !registroActual || registroActual.estado === "pendiente";
     setBtnEstado("normal");
@@ -2139,18 +1630,14 @@ import FsToast from "./FsToast.astro";
     renderPendientes();
 
     if (fueRed) {
-      fsrToast("Guardado local · sin conexión", "📡");
       fsrModalShow({
-        title: "Guardado sin conexión",
-        body: `El reporte de <strong>${esc(datos.cliente)}</strong> se guardó en este dispositivo.<br><small style="color:#888">Quedó <strong>pendiente de sincronización</strong>: se reintentará cuando vuelva el Internet.</small>`,
-        variante: "aviso",
+        title: "Guardado en el teléfono",
+        body: `No hay internet. El reporte de <strong>${esc(datos.cliente)}</strong> se envía solo cuando vuelva.`,
       });
     } else {
-      fsrToast("No se pudo enviar el reporte", "❌");
       fsrModalShow({
         title: "No se pudo enviar",
-        body: `${esc(registroActual?.error || "No se pudo enviar el reporte por un problema inesperado. Sigue guardado en el teléfono.")}<br><br><small style="color:#888">Puedes volver a enviarlo desde <strong>Reportes sin sincronizar</strong>.</small>`,
-        variante: "error",
+        body: `${esc(registroActual?.error || "Hubo un problema inesperado. El reporte sigue guardado en el teléfono.")}<br><br>Puedes enviarlo de nuevo desde <strong>Reportes por enviar</strong>.`,
       });
     }
   }
@@ -2166,7 +1653,10 @@ import FsToast from "./FsToast.astro";
   /* ── PANEL PENDIENTES: eventos ── */
   document
     .getElementById("fsr-pend-sync-all")
-    ?.addEventListener("click", sincronizarPendientes);
+    ?.addEventListener("click", () => {
+      if (!navigator.onLine) fsrToast("No hay internet.");
+      sincronizarPendientes(true);
+    });
 
   document
     .getElementById("fsr-pend-lista")
@@ -2182,13 +1672,15 @@ import FsToast from "./FsToast.astro";
 
   /* ── CONECTIVIDAD ── */
   window.addEventListener("online", () => {
-    fsrToast("Conexión restaurada · sincronizando...", "🌐");
     sincronizarPendientes();
   });
   window.addEventListener("offline", () => {
-    fsrToast("Sin conexión · los reportes se guardarán localmente", "📡");
+    fsrToast("Sin internet. Los reportes se guardan en el teléfono.");
   });
 
-  window.verificarAcceso = verificarAcceso;
+  document.getElementById("acceso-card").addEventListener("submit", (e) => {
+    e.preventDefault();
+    verificarAcceso();
+  });
   window.enviarReporte = enviarReporte;
 </script>

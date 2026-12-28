@@ -1,0 +1,106 @@
+<form id="acceso-card" class="acceso-card" novalidate>
+  <h2>Entrada de técnicos</h2>
+  <label for="acceso-password">Contraseña</label>
+  <div class="acceso-campo">
+    <input
+      type="password"
+      id="acceso-password"
+      autocomplete="current-password"
+      aria-describedby="acceso-aviso"
+    />
+    <button type="submit">Entrar</button>
+  </div>
+  <p id="acceso-aviso" role="alert"></p>
+</form>
+
+<style>
+  .acceso-card {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 24px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .acceso-card label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+  }
+
+  .acceso-campo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .acceso-campo input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 1rem;
+    color: var(--clr-primary);
+    background: #fff;
+    border: 2px solid #a9c3d4;
+    border-radius: 12px;
+  }
+
+  .acceso-campo input:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+  }
+
+  .acceso-campo button {
+    height: 46px;
+    padding: 0 22px;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--clr-primary);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .acceso-card p {
+    margin-top: 10px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+  }
+
+  h2 {
+    padding-left: 0;
+    font-size: 1.27rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--clr-primary);
+  }
+
+  .acceso-card p:empty {
+    margin: 0;
+  }
+
+  .acceso-campo button:focus-visible {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .acceso-campo button:hover {
+      background: var(--clr-primary-mid);
+    }
+  }
+
+  @media (min-width: 860px) {
+    .acceso-card {
+      margin-top: 0;
+    }
+  }
+</style>

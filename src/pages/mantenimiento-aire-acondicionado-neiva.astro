@@ -45,63 +45,75 @@ const preguntas = [
   />
 
   <Guia>
-    <div id="detalle">
-      <h2>Técnicos de aire acondicionado en Neiva</h2>
-      <p>
-        En AC Friosystem hacemos mantenimiento y reparación de aires
-        acondicionados en Neiva y el Huila desde 2011. Atendemos mini split,
-        inverter, cassette, VRF y chiller en casas, locales, oficinas,
-        industrias y clínicas.
-      </p>
-      <p>
-        Con el calor de Neiva los equipos trabajan muchas horas al día. Un aire
-        sucio enfría menos, gasta más luz y se daña antes.
-      </p>
+    <div id="detalle" class="guia-intro">
+      <div>
+        <h2>Técnicos de aire acondicionado en Neiva</h2>
+        <p>
+          En AC Friosystem hacemos mantenimiento y reparación de aires
+          acondicionados en Neiva y el Huila desde 2011. Atendemos mini split,
+          inverter, cassette, VRF y chiller en casas, locales, oficinas,
+          industrias y clínicas.
+        </p>
+        <p>
+          Con el calor de Neiva los equipos trabajan muchas horas al día. Un
+          aire sucio enfría menos, gasta más luz y se daña antes.
+        </p>
+      </div>
+      <img
+        src="/img/gallery/ind (9).avif"
+        alt="Mantenimiento de un chiller con refrigerante 134a"
+        width="1200"
+        height="1600"
+        loading="lazy"
+      />
     </div>
+  </Guia>
 
-    <div>
-      <h2>Tipos de servicio</h2>
-      <ul>
-        <li>
-          <strong>Preventivo:</strong> limpieza y revisión para que el equipo no
-          falle.
-        </li>
-        <li>
-          <strong>Correctivo:</strong> reparación cuando el equipo ya tiene un
-          daño.
-        </li>
-        <li>
-          <strong>Revisión:</strong> buscamos la causa de la falla y te decimos
-          qué necesita.
-        </li>
-      </ul>
-    </div>
+  <Guia tono="suave">
+    <h2>Tipos de servicio</h2>
+    <ul class="guia-tarjetas">
+      <li class="azul">
+        <h3>Preventivo</h3>
+        <p>Limpieza y revisión para que el equipo no falle.</p>
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+      </li>
+      <li>
+        <h3>Correctivo</h3>
+        <p>Reparación cuando el equipo ya tiene un daño.</p>
+        <i class="bi bi-tools" aria-hidden="true"></i>
+      </li>
+      <li class="noche">
+        <h3>Revisión</h3>
+        <p>Buscamos la causa de la falla y te decimos qué necesita.</p>
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </li>
+      <li class="con-enlace">
+        <h3><a href="/clientes">Tu equipo queda con historial</a></h3>
+        <p>
+          En cada servicio el técnico llena un reporte con las medidas del
+          equipo: voltaje, consumo, presión del gas y temperaturas. Después lo
+          consultas con tu cédula o NIT en el portal de clientes.
+        </p>
+        <i class="bi bi-arrow-right guia-flecha" aria-hidden="true"></i>
+      </li>
+    </ul>
+  </Guia>
 
-    <div>
-      <h2>Tu equipo queda con historial</h2>
-      <p>
-        En cada servicio el técnico llena un reporte con las medidas del equipo:
-        voltaje, consumo, presión del gas y temperaturas. Después lo consultas
-        con tu cédula o NIT en el <a href="/clientes">portal de clientes</a>.
-      </p>
-    </div>
-
-    <div>
-      <h2>Señales de que tu aire necesita revisión</h2>
-      <ul>
-        <li>Enfría poco o se demora mucho en enfriar.</li>
-        <li>Gotea agua por dentro.</li>
-        <li>Huele mal al prenderlo.</li>
-        <li>Hace un ruido que antes no hacía.</li>
-        <li>El recibo de la luz subió sin explicación.</li>
-        <li>Se apaga solo o tumba el breaker.</li>
-      </ul>
-      <p>
-        Si el equipo ya es viejo y la reparación sale muy cara, mira los
-        <a href="/tienda">aires acondicionados que tenemos en venta</a> o
-        nuestra <a href="/instalacion-aire-acondicionado-neiva">instalación</a>.
-      </p>
-    </div>
+  <Guia tono="oscura">
+    <h2>Señales de que tu aire necesita revisión</h2>
+    <ul class="guia-puntos de-tres">
+      <li><i class="bi bi-thermometer-half" aria-hidden="true"></i>Enfría poco o se demora mucho en enfriar.</li>
+      <li><i class="bi bi-droplet" aria-hidden="true"></i>Gotea agua por dentro.</li>
+      <li><i class="bi bi-wind" aria-hidden="true"></i>Huele mal al prenderlo.</li>
+      <li><i class="bi bi-volume-up" aria-hidden="true"></i>Hace un ruido que antes no hacía.</li>
+      <li><i class="bi bi-receipt" aria-hidden="true"></i>El recibo de la luz subió sin explicación.</li>
+      <li><i class="bi bi-power" aria-hidden="true"></i>Se apaga solo o tumba el breaker.</li>
+    </ul>
+    <p>
+      Si el equipo ya es viejo y la reparación sale muy cara, mira los
+      <a href="/tienda">aires acondicionados que tenemos en venta</a> o nuestra
+      <a href="/instalacion-aire-acondicionado-neiva">instalación</a>.
+    </p>
   </Guia>
 
   <Preguntas preguntas={preguntas} />

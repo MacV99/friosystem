@@ -3,12 +3,14 @@ interface Props {
   title?: string;
   subtitle?: string;
   baja?: boolean;
+  llena?: boolean;
 }
 
 const {
   title,
   subtitle = "Aire acondicionado en Neiva, Huila",
   baja = false,
+  llena = false,
 } = Astro.props;
 
 const corta = baja || !title;
@@ -21,7 +23,7 @@ const accesos = [
 ].filter(({ href }) => href !== ruta);
 ---
 
-<section class:list={["hero", { corta, larga: !corta && title && title.length > 30, baja }]}>
+<section class:list={["hero", { corta, larga: !corta && title && title.length > 30, baja, llena }]}>
   <img
     src="/img/backgrounds/hero.avif"
     alt=""
@@ -30,10 +32,13 @@ const accesos = [
     fetchpriority="high"
   />
 
-  <div class="hero-texto">
-    {!corta && <p class="hero-nombre">AC Friosystem S.A.S</p>}
-    <h1>{title ?? "AC Friosystem"}</h1>
-    <p class="hero-sub">{subtitle}</p>
+  <div class="hero-fila">
+    <div class="hero-texto">
+      {!corta && <p class="hero-nombre">AC Friosystem S.A.S</p>}
+      <h1>{title ?? "AC Friosystem"}</h1>
+      <p class="hero-sub">{subtitle}</p>
+    </div>
+    <slot />
   </div>
 
   {
@@ -80,7 +85,12 @@ const accesos = [
     object-position: center 22%;
   }
 
-  .hero-texto {
+  .hero.llena {
+    flex-grow: 1;
+    padding-bottom: 48px;
+  }
+
+  .hero-fila {
     position: relative;
     width: 100%;
     max-width: 1080px;
@@ -231,6 +241,19 @@ const accesos = [
 
     .hero-accesos small {
       display: block;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .llena.corta .hero-fila {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero.llena.corta h1 {
+      font-size: clamp(2.44rem, 3.82vw, 3.07rem);
     }
   }
 
