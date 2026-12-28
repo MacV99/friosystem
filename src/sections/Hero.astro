@@ -1,19 +1,37 @@
 ---
 import Particles from "../components/Particles.astro";
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  destino?: string;
+}
+
+const {
+  title,
+  subtitle = "Empresa de aire acondicionado INVERTER · Neiva, Huila",
+  destino = "#nosotros",
+} = Astro.props;
 ---
 
 <section class="hero flex-column">
   <Particles zIndex={1} />
 
   <div class="hero-content flex-column">
-    <span class="eyebrow">Neiva, Huila · Colombia</span>
-    <h1>AC FRIOSYSTEM S.A.S</h1>
-    <p class="hero-sub">Empresa de aire acondicionado INVERTER · Neiva, Huila</p>
+    <span class="eyebrow">
+      {title ? "AC Friosystem S.A.S" : "Neiva, Huila · Colombia"}
+    </span>
+    <h1 class:list={{ largo: title }}>{title ?? "AC FRIOSYSTEM S.A.S"}</h1>
+    <p class="hero-sub">{subtitle}</p>
 
     <div class="hero-pills">
-      <span><i class="bi bi-tools"></i> Mantenimiento</span>
-      <span><i class="bi bi-rulers"></i> Diseño y Montaje</span>
-      <span><i class="bi bi-box-seam"></i> Suministro</span>
+      <a href="/tienda"><i class="bi bi-box-seam"></i> Venta</a>
+      <a href="/instalacion-aire-acondicionado-neiva">
+        <i class="bi bi-rulers"></i> Instalación
+      </a>
+      <a href="/mantenimiento-aire-acondicionado-neiva">
+        <i class="bi bi-tools"></i> Mantenimiento
+      </a>
     </div>
 
     <div class="hero-btns">
@@ -33,7 +51,7 @@ import Particles from "../components/Particles.astro";
     </div>
   </div>
 
-  <a href="#nosotros" class="hero-scroll" aria-label="Ir al contenido">
+  <a href={destino} class="hero-scroll" aria-label="Ir al contenido">
     <i class="bi bi-chevron-down"></i>
   </a>
 </section>
@@ -74,6 +92,12 @@ import Particles from "../components/Particles.astro";
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
   }
 
+  h1.largo {
+    font-size: clamp(20px, 6.4vw, 24px);
+    letter-spacing: 2px;
+    padding-left: 2px;
+  }
+
   .hero-sub {
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.78rem;
@@ -94,7 +118,7 @@ import Particles from "../components/Particles.astro";
     animation: fadeInUp 0.8s 0.25s ease both;
   }
 
-  .hero-pills span {
+  .hero-pills a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -107,11 +131,12 @@ import Particles from "../components/Particles.astro";
     letter-spacing: 1.5px;
     padding: 6px 14px;
     text-transform: uppercase;
+    transition: var(--transition);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
 
-  .hero-pills span i {
+  .hero-pills a i {
     font-size: 12px;
     display: inline-flex;
     color: var(--clr-accent);
@@ -186,6 +211,10 @@ import Particles from "../components/Particles.astro";
 
   /* ─── HOVER ─── */
   @media (hover: hover) {
+    .hero-pills a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
     .hero-btn:hover {
       background-color: var(--clr-primary);
       color: var(--clr-white);
@@ -209,6 +238,11 @@ import Particles from "../components/Particles.astro";
     h1 {
       font-size: 36px;
       letter-spacing: 10px;
+    }
+
+    h1.largo {
+      font-size: 36px;
+      letter-spacing: 4px;
     }
 
     .hero-sub {

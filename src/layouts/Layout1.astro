@@ -9,21 +9,103 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  servicio?: string;
   noindex?: boolean;
 }
 
 const {
   title,
   description = "Empresa de aire acondicionado en Neiva, Huila. Instalación, mantenimiento y suministro de equipos INVERTER, Mini Split, VRF y Chiller. +13 años de experiencia. ☎ Contáctenos.",
-  canonical = "https://www.friosystem.com/",
+  canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site).href,
   ogImage = "https://www.friosystem.com/img/backgrounds/hero.jpg",
   noindex = false,
+  servicio,
 } = Astro.props;
 
 const siteUrl = "https://www.friosystem.com";
+const zonas = [
+  { "@type": "City", name: "Neiva" },
+  { "@type": "State", name: "Huila" },
+];
+const negocio = {
+  "@type": "HVACBusiness",
+  "@id": `${siteUrl}/#negocio`,
+  name: "AC Friosystem S.A.S",
+  image: `${siteUrl}/img/branding/logo.jpg`,
+  url: `${siteUrl}/`,
+  telephone: "+573107751017",
+  email: "friosystemneiva@gmail.com",
+  priceRange: "$$",
+  description:
+    "Venta, instalación, mantenimiento y reparación de aire acondicionado en Neiva y el Huila.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Calle 7 # 23A - 29",
+    addressLocality: "Neiva",
+    addressRegion: "Huila",
+    addressCountry: "CO",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 2.931703,
+    longitude: -75.273455,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "08:00",
+      closes: "13:00",
+    },
+  ],
+  areaServed: zonas,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de aire acondicionado",
+    itemListElement: [
+      ["Venta de aires acondicionados", "/tienda/"],
+      ["Instalación de aire acondicionado", "/instalacion-aire-acondicionado-neiva/"],
+      ["Mantenimiento y reparación de aire acondicionado", "/mantenimiento-aire-acondicionado-neiva/"],
+    ].map(([name, ruta]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, url: `${siteUrl}${ruta}` },
+    })),
+  },
+  sameAs: [
+    "https://www.instagram.com/ac_friosystem_sas",
+    "https://www.facebook.com/aireacondicionadoneiva",
+    "https://www.tiktok.com/@friosystem",
+  ],
+  foundingDate: "2011",
+};
+const datos = {
+  "@context": "https://schema.org",
+  "@graph": [
+    negocio,
+    ...(servicio
+      ? [
+          {
+            "@type": "Service",
+            name: `${servicio} en Neiva`,
+            serviceType: servicio,
+            description,
+            url: canonical,
+            provider: { "@id": negocio["@id"] },
+            areaServed: zonas,
+          },
+        ]
+      : []),
+  ],
+};
 ---
 
-<html lang="es">
+<html lang="es-CO">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,82 +140,15 @@ const siteUrl = "https://www.friosystem.com";
     <link rel="apple-touch-icon" href="/img/branding/apple-touch-icon.png" />
 
     <!-- LocalBusiness Schema (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "HVACBusiness",
-        "name": "AC Friosystem S.A.S",
-        "image": "https://www.friosystem.com/img/branding/logo.jpg",
-        "url": "https://www.friosystem.com",
-        "telephone": "+573107751017",
-        "priceRange": "$$",
-        "description": "Empresa de aire acondicionado en Neiva, Huila. Instalación, mantenimiento preventivo y correctivo, suministro de equipos INVERTER, Mini Split, VRF, Chiller y ventilación mecánica.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Neiva",
-          "addressRegion": "Huila",
-          "addressCountry": "CO"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "2.9273",
-          "longitude": "-75.2820"
-        },
-        "areaServed": [
-          {
-            "@type": "City",
-            "name": "Neiva"
-          },
-          {
-            "@type": "State",
-            "name": "Huila"
-          }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Servicios de Aire Acondicionado",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Mantenimiento de Aire Acondicionado",
-                "description": "Mantenimiento preventivo y correctivo de equipos INVERTER, Mini Split, Cassette, Chiller en Neiva y Huila"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Instalación de Aire Acondicionado",
-                "description": "Instalación y montaje de sistemas de aire acondicionado INVERTER en Neiva, Huila"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Suministro de Equipos INVERTER",
-                "description": "Venta y suministro de equipos de aire acondicionado INVERTER, Mini Split, VRF de las mejores marcas"
-              }
-            }
-          ]
-        },
-        "sameAs": [
-          "https://www.instagram.com/acfriosystem"
-        ],
-        "foundingDate": "2011",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "minValue": 5,
-          "maxValue": 20
-        }
-      }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datos)} />
 
     <!-- Google Fonts: Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    />
 
     <!-- Bootstrap Icons -->
     <link

@@ -3,11 +3,7 @@ import SectionHeader from "../components/SectionHeader.astro";
 ---
 
 <section id="mision-vision">
-  <SectionHeader
-    eyebrow="Nuestra razón de ser"
-    title="MISIÓN & VISIÓN"
-    description="El propósito y la dirección que guían cada proyecto que emprendemos"
-  />
+  <SectionHeader title="MISIÓN & VISIÓN" />
 
   <div class="mv-cards">
     <div class="mv-card">
@@ -22,12 +18,6 @@ import SectionHeader from "../components/SectionHeader.astro";
         responsabilidad, confiabilidad y servicio en todos sus proyectos y
         montajes.
       </p>
-      <div class="mv-divider"></div>
-      <ul class="mv-values">
-        <li><i class="bi bi-check2"></i> Experiencia</li>
-        <li><i class="bi bi-check2"></i> Responsabilidad</li>
-        <li><i class="bi bi-check2"></i> Confiabilidad</li>
-      </ul>
     </div>
 
     <div class="mv-card">
@@ -39,12 +29,6 @@ import SectionHeader from "../components/SectionHeader.astro";
         uso de tecnología de alto nivel y nuestro compromiso permanente con el
         ahorro energético, la innovación y la excelencia en el servicio.
       </p>
-      <div class="mv-divider"></div>
-      <ul class="mv-values">
-        <li><i class="bi bi-check2"></i> Liderazgo regional</li>
-        <li><i class="bi bi-check2"></i> Innovación</li>
-        <li><i class="bi bi-check2"></i> Ahorro energético</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -92,36 +76,6 @@ import SectionHeader from "../components/SectionHeader.astro";
   p {
     color: rgba(255, 255, 255, 0.58);
     font-size: 0.85rem;
-  }
-
-  .mv-divider {
-    height: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    margin: 4px 0;
-  }
-
-  .mv-values {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .mv-values li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.6);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .mv-values li i {
-    font-size: 14px;
-    color: var(--clr-accent);
-    display: inline-flex;
-    flex-shrink: 0;
   }
 
   /* ─── HOVER ─── */

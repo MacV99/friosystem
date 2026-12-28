@@ -1,0 +1,110 @@
+---
+import Layout1 from "../layouts/Layout1.astro";
+import Hero from "../sections/Hero.astro";
+import Guia from "../sections/Guia.astro";
+import Preguntas from "../sections/Preguntas.astro";
+import Contacto from "../sections/Contacto.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Cada cuánto se hace mantenimiento a un aire acondicionado?",
+    respuesta:
+      "En una casa de Neiva, cada 6 meses es una buena medida. En locales, oficinas o sitios donde el aire trabaja todo el día, cada 3 o 4 meses.",
+  },
+  {
+    pregunta: "¿Cuánto cuesta el mantenimiento de un aire acondicionado en Neiva?",
+    respuesta:
+      "Depende del tipo de equipo, su capacidad, cuántos son y qué tan fácil es llegar a ellos. Escríbenos por WhatsApp con esos datos y una foto, y te damos el precio.",
+  },
+  {
+    pregunta: "¿Por qué mi aire acondicionado no enfría?",
+    respuesta:
+      "Lo más común es filtro o serpentín sucio, falta de gas por una fuga, o una falla eléctrica en la unidad de afuera. Limpia el filtro primero. Si sigue igual, pide una revisión.",
+  },
+  {
+    pregunta: "¿Por qué gotea agua el aire acondicionado?",
+    respuesta:
+      "Casi siempre es el desagüe tapado. También pasa cuando el equipo está muy sucio, tiene poco gas y se congela, o quedó mal nivelado.",
+  },
+  {
+    pregunta: "¿Hacen mantenimiento a todas las marcas?",
+    respuesta:
+      "Sí. Atendemos equipos de todas las marcas, para casa, comercio, industria y clínicas.",
+  },
+];
+---
+
+<Layout1
+  title="Mantenimiento de Aire Acondicionado en Neiva | AC Friosystem"
+  description="Mantenimiento y reparación de aire acondicionado en Neiva, Huila. Técnicos para casas, negocios y clínicas, todas las marcas. Escríbenos por WhatsApp y cotiza."
+  servicio="Mantenimiento y reparación de aire acondicionado"
+>
+  <Hero
+    title="Mantenimiento de aire acondicionado en Neiva"
+    subtitle="Limpieza, revisión y reparación de todas las marcas"
+    destino="#detalle"
+  />
+
+  <Guia>
+    <div id="detalle">
+      <h2>Técnicos de aire acondicionado en Neiva</h2>
+      <p>
+        En AC Friosystem hacemos mantenimiento y reparación de aires
+        acondicionados en Neiva y el Huila desde 2011. Atendemos mini split,
+        inverter, cassette, VRF y chiller en casas, locales, oficinas,
+        industrias y clínicas.
+      </p>
+      <p>
+        Con el calor de Neiva los equipos trabajan muchas horas al día. Un aire
+        sucio enfría menos, gasta más luz y se daña antes.
+      </p>
+    </div>
+
+    <div>
+      <h2>Tipos de servicio</h2>
+      <ul>
+        <li>
+          <strong>Preventivo:</strong> limpieza y revisión para que el equipo no
+          falle.
+        </li>
+        <li>
+          <strong>Correctivo:</strong> reparación cuando el equipo ya tiene un
+          daño.
+        </li>
+        <li>
+          <strong>Revisión:</strong> buscamos la causa de la falla y te decimos
+          qué necesita.
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Tu equipo queda con historial</h2>
+      <p>
+        En cada servicio el técnico llena un reporte con las medidas del equipo:
+        voltaje, consumo, presión del gas y temperaturas. Después lo consultas
+        con tu cédula o NIT en el <a href="/clientes">portal de clientes</a>.
+      </p>
+    </div>
+
+    <div>
+      <h2>Señales de que tu aire necesita revisión</h2>
+      <ul>
+        <li>Enfría poco o se demora mucho en enfriar.</li>
+        <li>Gotea agua por dentro.</li>
+        <li>Huele mal al prenderlo.</li>
+        <li>Hace un ruido que antes no hacía.</li>
+        <li>El recibo de la luz subió sin explicación.</li>
+        <li>Se apaga solo o tumba el breaker.</li>
+      </ul>
+      <p>
+        Si el equipo ya es viejo y la reparación sale muy cara, mira los
+        <a href="/tienda">aires acondicionados que tenemos en venta</a> o
+        nuestra <a href="/instalacion-aire-acondicionado-neiva">instalación</a>.
+      </p>
+    </div>
+  </Guia>
+
+  <Preguntas preguntas={preguntas} />
+  <Contacto />
+</Layout1>

@@ -2,7 +2,7 @@
 interface Props {
   eyebrow?: string;
   title: string;
-  description: string;
+  description?: string;
 }
 const { eyebrow, title, description } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { eyebrow, title, description } = Astro.props;
 <div class="section-header flex-column">
   {eyebrow && <span class="eyebrow">{eyebrow}</span>}
   <h2>{title}</h2>
-  <p>{description}</p>
+  {description && <p>{description}</p>}
 </div>
 
 <style is:global>

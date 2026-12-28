@@ -5,7 +5,7 @@ import Particles from "../components/Particles.astro";
 <footer class="flex-column">
   <Particles zIndex={0} />
 
-  <img src="/img/branding/logo.jpg" alt="logo" />
+  <img src="/img/branding/logo.jpg" alt="AC Friosystem" />
   <h3>AC FRIOSYSTEM S.A.S</h3>
 
   <div class="contact-info">
@@ -13,6 +13,12 @@ import Particles from "../components/Particles.astro";
     <p>+57 310 7751017</p>
     <p>friosystemneiva@gmail.com</p>
   </div>
+
+  <nav class="flex-row enlaces" aria-label="Servicios">
+    <a href="/tienda">Venta de aires acondicionados</a>
+    <a href="/instalacion-aire-acondicionado-neiva">Instalación</a>
+    <a href="/mantenimiento-aire-acondicionado-neiva">Mantenimiento</a>
+  </nav>
 
   <div class="flex-row follow">
     <a
@@ -85,6 +91,18 @@ import Particles from "../components/Particles.astro";
 
   .contact-info p i {
     margin-right: 10px;
+  }
+
+  .enlaces {
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  .enlaces a {
+    padding: 6px 0;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    color: var(--clr-white);
   }
 
   .follow {

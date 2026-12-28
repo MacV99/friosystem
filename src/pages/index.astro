@@ -9,15 +9,57 @@ import Galeria from "../sections/Galeria.astro";
 import MisionVision from "../sections/Mision-vision.astro";
 import Marcas from "../sections/Marcas.astro";
 import InstagramFeed from "../sections/InstagramFeed.astro";
+import Preguntas from "../sections/Preguntas.astro";
 import Contacto from "../sections/Contacto.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Cuánto cuesta un aire acondicionado en Neiva?",
+    respuesta:
+      "Depende de la marca, la capacidad y si es inverter o tradicional. En la tienda están los precios.",
+    enlace: { href: "/tienda", texto: "Ver precios" },
+  },
+  {
+    pregunta: "¿Cuántos BTU necesito para mi cuarto?",
+    respuesta:
+      "Como guía para Neiva, un cuarto de 3 x 4 metros va con 9.000 BTU y uno de 4 x 4 con 12.000 BTU.",
+    enlace: { href: "/tienda#btu", texto: "Ver la tabla completa" },
+  },
+  {
+    pregunta: "¿Hacen instalación de aires acondicionados?",
+    respuesta:
+      "Sí, en casas, negocios, empresas y clínicas de Neiva y el Huila.",
+    enlace: {
+      href: "/instalacion-aire-acondicionado-neiva",
+      texto: "Cómo es la instalación",
+    },
+  },
+  {
+    pregunta: "¿Cada cuánto se hace mantenimiento?",
+    respuesta:
+      "En casa, cada 6 meses. En negocios donde el aire trabaja todo el día, cada 3 o 4 meses.",
+    enlace: {
+      href: "/mantenimiento-aire-acondicionado-neiva",
+      texto: "Más sobre el mantenimiento",
+    },
+  },
+  {
+    pregunta: "¿Atienden fuera de Neiva?",
+    respuesta:
+      "Trabajamos en Neiva y el Huila. Si estás en Pitalito, Garzón u otro municipio, escríbenos y te confirmamos la visita.",
+  },
+];
 ---
 
 <Layout1
-  title="Aire Acondicionado en Neiva y Huila | AC Friosystem S.A.S"
-  description="Empresa de aire acondicionado en Neiva, Huila. Instalación, mantenimiento y venta de equipos INVERTER, Mini Split, Chiller y VRF. +13 años de experiencia. ¡Contáctenos hoy!"
+  title="Aire Acondicionado en Neiva, Huila | AC Friosystem S.A.S"
+  description="Venta, instalación y mantenimiento de aires acondicionados en Neiva, Huila. Inverter, mini split y portátiles. Empresa huilense desde 2011. Cotiza por WhatsApp."
   canonical="https://www.friosystem.com/"
 >
-	<Hero />
+	<Hero
+		title="Aire acondicionado en Neiva"
+		subtitle="Venta, instalación y mantenimiento para casas y empresas"
+	/>
 	<Stats />
 	<Nosotros />
 	<Servicios />
@@ -25,6 +67,7 @@ import Contacto from "../sections/Contacto.astro";
 	<MisionVision />
 	<Marcas />
 	<InstagramFeed />
+	<Preguntas preguntas={preguntas} />
 	<Contacto />
 </Layout1>
 

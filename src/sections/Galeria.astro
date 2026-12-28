@@ -3,11 +3,7 @@ import SectionHeader from "../components/SectionHeader.astro";
 ---
 
 <section id="galeria">
-  <SectionHeader
-    eyebrow="Nuestro trabajo"
-    title="GALERÍA DE PROYECTOS"
-    description="Instalaciones reales, proyectos de alto nivel y soluciones a medida en Neiva y el Huila"
-  />
+  <SectionHeader title="GALERÍA DE PROYECTOS" />
 
   <div class="tech-banner">
     <div class="tech-item">
@@ -34,39 +30,35 @@ import SectionHeader from "../components/SectionHeader.astro";
 
   <div class="gallery-grid" id="galleryGrid">
     <div class="gallery-item">
-      <img src="/img/gallery/ind (1).avif" alt="Proyecto de instalación AC Friosystem" loading="lazy" />
+      <img src="/img/gallery/ind (5).avif" alt="Sistema VRF Samsung DVM S2 instalado en una terraza" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (2).avif" alt="Proyecto de climatización industrial" loading="lazy" />
+      <img src="/img/gallery/ind (1).avif" alt="Aire acondicionado cassette redondo instalado en el techo de una oficina" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (3).avif" alt="Instalación aire acondicionado comercial" loading="lazy" />
+      <img src="/img/gallery/ind (2).avif" alt="Grúa y equipos de aire acondicionado listos para montaje en un edificio" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (4).avif" alt="Mantenimiento sistema HVAC" loading="lazy" />
+      <img src="/img/gallery/ind (3).avif" alt="Unidad exterior LG Multi V en la terraza de un edificio" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (5).avif" alt="Proyecto VRF Neiva" loading="lazy" />
+      <img src="/img/gallery/ind (4).avif" alt="Unidades exteriores LG Multi V instaladas en una azotea" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (6).avif" alt="Instalación equipo industrial" loading="lazy" />
+      <img src="/img/gallery/ind (6).avif" alt="Chiller en el cuarto de máquinas de un edificio" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (7).avif" alt="Sistema de ventilación mecánica" loading="lazy" />
+      <img src="/img/gallery/ind (7).avif" alt="Unidades exteriores de aire acondicionado LG sobre base metálica" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
     <div class="gallery-item">
-      <img src="/img/gallery/ind (8).avif" alt="Montaje aire acondicionado hospitalario" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
-      <img src="/img/gallery/ind (9).avif" alt="Proyecto integral de climatización" loading="lazy" />
+      <img src="/img/gallery/ind (9).avif" alt="Mantenimiento de un chiller con refrigerante 134a" loading="lazy" />
       <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
     </div>
   </div>
@@ -293,6 +285,16 @@ import SectionHeader from "../components/SectionHeader.astro";
   @media (min-width: 640px) {
     .gallery-grid {
       grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      aspect-ratio: auto;
+    }
+
+    .gallery-item:first-child img {
+      position: absolute;
+      inset: 0;
     }
   }
 </style>

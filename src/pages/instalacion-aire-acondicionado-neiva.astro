@@ -1,0 +1,100 @@
+---
+import Layout1 from "../layouts/Layout1.astro";
+import Hero from "../sections/Hero.astro";
+import Guia from "../sections/Guia.astro";
+import Preguntas from "../sections/Preguntas.astro";
+import Contacto from "../sections/Contacto.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Cuánto cuesta instalar un aire acondicionado en Neiva?",
+    respuesta:
+      "Depende de la capacidad del equipo, la distancia entre la unidad de adentro y la de afuera, la altura y si hay que arreglar la parte eléctrica. Mándanos fotos del sitio por WhatsApp y te cotizamos.",
+  },
+  {
+    pregunta: "¿Es mejor un aire de 110 o de 220 voltios?",
+    respuesta:
+      "Los dos enfrían igual si tienen la misma capacidad. Lo que manda es la instalación eléctrica de tu casa. Los equipos grandes, de 18.000 BTU en adelante, casi siempre son de 220.",
+  },
+  {
+    pregunta: "¿Dónde se debe poner la unidad de afuera?",
+    respuesta:
+      "En un sitio ventilado, firme, con espacio alrededor y fácil de alcanzar para el mantenimiento. Si le da sombra, mejor.",
+  },
+  {
+    pregunta: "¿Instalan en otros municipios del Huila?",
+    respuesta:
+      "Trabajamos en Neiva y el Huila. Si estás en Pitalito, Garzón, Campoalegre, Rivera u otro municipio, escríbenos y te confirmamos la visita.",
+  },
+];
+---
+
+<Layout1
+  title="Instalación de Aire Acondicionado en Neiva | AC Friosystem"
+  description="Instalación de aire acondicionado en Neiva y el Huila: mini split, inverter, cassette y VRF para casas, negocios y empresas. Electricistas certificados. Cotiza."
+  servicio="Instalación de aire acondicionado"
+>
+  <Hero
+    title="Instalación de aire acondicionado en Neiva"
+    subtitle="Casas, negocios, empresas y clínicas"
+    destino="#detalle"
+  />
+
+  <Guia>
+    <div id="detalle">
+      <h2>Instalamos tu aire acondicionado en Neiva y el Huila</h2>
+      <p>
+        En AC Friosystem instalamos aires acondicionados desde 2011. Tenemos
+        ingenieros, técnicos de aire acondicionado y electricistas con matrícula
+        CONTE, y somos distribuidores autorizados de LG.
+      </p>
+      <p>
+        Una mala instalación hace que un equipo nuevo enfríe poco, gotee y gaste
+        más. Por eso revisamos el sitio, la parte eléctrica y la capacidad que
+        necesitas.
+      </p>
+    </div>
+
+    <div>
+      <h2>Equipos que instalamos</h2>
+      <ul>
+        <li>
+          <strong>Mini split e inverter:</strong> para cuartos, salas, oficinas y
+          locales.
+        </li>
+        <li>
+          <strong>Cassette:</strong> va en el techo, para locales y oficinas
+          grandes.
+        </li>
+        <li>
+          <strong>VRF:</strong> un solo sistema para muchos espacios de un
+          edificio.
+        </li>
+        <li>
+          <strong>Chiller:</strong> para clínicas, industrias y centros
+          comerciales.
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Qué tener listo antes de cotizar</h2>
+      <ul>
+        <li>Largo y ancho del espacio.</li>
+        <li>Si tienes conexión de 110 o de 220 voltios.</li>
+        <li>Una foto de la pared donde iría el aire.</li>
+        <li>Una foto del sitio donde iría la unidad de afuera.</li>
+      </ul>
+      <p>
+        ¿Todavía no tienes el equipo? Mira
+        <a href="/tienda">precios de aires acondicionados</a> y la tabla para
+        saber <a href="/tienda#btu">cuántos BTU necesitas</a>. Después de
+        instalarlo, te ayudamos con el
+        <a href="/mantenimiento-aire-acondicionado-neiva">mantenimiento</a>.
+      </p>
+    </div>
+  </Guia>
+
+  <Preguntas preguntas={preguntas} />
+  <Contacto />
+</Layout1>

@@ -1,162 +1,231 @@
----
-import SectionHeader from "../components/SectionHeader.astro";
----
-
 <section id="servicios">
-  <SectionHeader
-    eyebrow="Lo que hacemos"
-    title="PORTAFOLIO DE SERVICIOS"
-    description="Soluciones integrales en climatización para sectores doméstico, comercial, industrial y hospitalario"
-  />
+  <h2>Servicios</h2>
 
   <div class="srv-grid">
-    <div class="srv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-tools"></i></div>
-      <div class="srv-content">
-        <h3>Mantenimiento</h3>
-        <p>
-          Mantenimiento preventivo, predictivo y correctivo de equipos de aires
-          acondicionados doméstico, comercial, industrial y hospitalario en
-          todas las marcas.
-        </p>
-      </div>
-    </div>
+    <article class="srv-principal srv-azul">
+      <h3>
+        <a href="/mantenimiento-aire-acondicionado-neiva">Mantenimiento y reparación</a>
+      </h3>
+      <p>
+        Preventivo, predictivo y correctivo, en todas las marcas. Para casas,
+        comercios, industrias y hospitales.
+      </p>
+      <i class="bi bi-arrow-right srv-flecha" aria-hidden="true"></i>
+      <i class="bi bi-tools srv-dibujo" aria-hidden="true"></i>
+    </article>
 
-    <div class="srv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-cpu"></i></div>
-      <div class="srv-content">
-        <h3>Automatización y Control</h3>
-        <p>
-          Armado de tableros de control y fuerza para todo tipo de maquinaria
-          industrial. Automatización de sistemas de climatización y
-          refrigeración.
-        </p>
-      </div>
-    </div>
+    <article class="srv-principal srv-blanca">
+      <h3><a href="/tienda">Venta de equipos</a></h3>
+      <p>Aires acondicionados, ventilación mecánica y cuartos fríos.</p>
+      <i class="bi bi-arrow-right srv-flecha" aria-hidden="true"></i>
+      <i class="bi bi-snow2 srv-dibujo" aria-hidden="true"></i>
+    </article>
 
-    <div class="srv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-box-seam"></i></div>
-      <div class="srv-content">
-        <h3>Suministro de Equipos</h3>
-        <p>
-          Suministro de equipos de aire acondicionado, ventilación mecánica y
-          cuartos fríos de las mejores marcas a los mejores precios del mercado.
-        </p>
-      </div>
-    </div>
+    <article class="srv-chica">
+      <h3>Diseño y consultoría</h3>
+      <p>Montaje y reparación de Chiller, VRF y equipos de precisión.</p>
+    </article>
 
-    <div class="srv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-rulers"></i></div>
-      <div class="srv-content">
-        <h3>Diseño y Consultoría</h3>
-        <p>
-          Diseño, consultoría, montaje y reparación de equipos especiales
-          Chiller, VRF y equipos de precisión con altos estándares técnicos y
-          proyectos integrales.
-        </p>
-      </div>
-    </div>
+    <article class="srv-chica">
+      <h3>Automatización y control</h3>
+      <p>Tableros de control y fuerza para climatización e industria.</p>
+    </article>
 
-    <div class="srv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-wind"></i></div>
-      <div class="srv-content">
-        <h3>Ventilación Mecánica</h3>
-        <p>
-          Diseño e instalación de sistemas de ventilación mecánica para espacios
-          comerciales, industriales y hospitalarios, garantizando calidad de
-          aire óptima.
-        </p>
-      </div>
-    </div>
+    <article class="srv-chica">
+      <h3>Ventilación mecánica</h3>
+      <p>Diseño e instalación para comercios, industrias y hospitales.</p>
+    </article>
 
-    <div class="srv-card">
-      <div class="icon-badge flex-row">
-        <i class="bi bi-wrench-adjustable"></i>
-      </div>
-      <div class="srv-content">
-        <h3>Repuestos y Herramientas</h3>
-        <p>
-          Venta de herramientas especializadas y repuestos para equipos de
-          climatización y refrigeración. Gases refrigerantes, manómetros y
-          accesorios.
-        </p>
-      </div>
-    </div>
+    <article class="srv-chica">
+      <h3>Repuestos y herramientas</h3>
+      <p>Gases refrigerantes, manómetros y accesorios.</p>
+    </article>
   </div>
 </section>
 
 <style>
   #servicios {
+    gap: 36px;
+    padding: 72px 24px;
     background-color: var(--clr-primary);
-    padding: 80px 24px;
-    gap: 52px;
-    align-items: center;
-    --sh-h2-color: #fff;
-    --sh-p-color: rgba(255, 255, 255, 0.5);
-    --border-soft: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(255, 255, 255, 0.25);
   }
 
-  /* ─── GRID ─── */
-  .srv-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 980px;
+  #servicios > * {
     width: 100%;
+    max-width: 1080px;
   }
 
-  .srv-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-soft);
-    border-radius: 18px;
-    padding: 28px 24px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    transition: all 0.25s ease;
-  }
-
-  .srv-content {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  h2 {
+    padding-left: 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: #fff;
   }
 
   h3 {
+    padding-left: 0;
+    letter-spacing: 0;
+    line-height: 1.15;
+    text-transform: none;
+  }
+
+  .srv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .srv-principal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 270px;
+    padding: 28px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .srv-azul {
+    background: var(--clr-accent);
+  }
+
+  .srv-blanca {
+    background: #fff;
+  }
+
+  .srv-principal h3 {
+    max-width: 11em;
+    padding-right: 56px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .srv-principal a {
+    color: var(--clr-primary);
+  }
+
+  .srv-principal a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+  }
+
+  .srv-principal a:focus-visible {
+    outline: none;
+  }
+
+  .srv-principal a:focus-visible::after {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: -8px;
+  }
+
+  .srv-principal p {
+    position: relative;
+    z-index: 1;
+    max-width: 330px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--clr-primary);
+  }
+
+  .srv-flecha {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
     color: #fff;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+    background: var(--clr-primary);
+    border-radius: 50%;
+    transition: transform 0.25s ease;
   }
 
-  .srv-card p {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.55);
+  .srv-dibujo {
+    position: absolute;
+    right: -24px;
+    bottom: -48px;
+    font-size: 190px;
+    line-height: 1;
+    color: var(--clr-primary);
+    opacity: 0.12;
+    transition: transform 0.5s ease;
   }
 
-  /* ─── HOVER ─── */
+  .srv-blanca .srv-dibujo {
+    color: var(--clr-accent);
+    opacity: 0.5;
+  }
+
+  .srv-chica {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+  }
+
+  .srv-chica h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .srv-chica p {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
   @media (hover: hover) {
-    .srv-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
+    .srv-principal:hover .srv-flecha {
+      transform: translateX(5px);
     }
 
-    .srv-card:hover .icon-badge {
-      background: var(--clr-accent);
-      color: #fff;
+    .srv-principal:hover .srv-dibujo {
+      transform: rotate(-10deg) scale(1.06);
     }
   }
 
-  /* ─── RESPONSIVE ─── */
-  @media (min-width: 600px) {
+  @media (min-width: 560px) {
     .srv-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .srv-principal {
+      min-height: 320px;
     }
   }
 
   @media (min-width: 900px) {
+    #servicios {
+      padding-block: 88px;
+    }
+
     .srv-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .srv-azul {
+      grid-column: span 7;
+    }
+
+    .srv-blanca {
+      grid-column: span 5;
+    }
+
+    .srv-chica {
+      grid-column: span 3;
+    }
+
+    .srv-principal {
+      padding: 36px;
+    }
+
+    .srv-dibujo {
+      font-size: 240px;
     }
   }
 </style>

@@ -1,283 +1,152 @@
 <section id="nosotros">
-  <div class="nos-grid">
-    <div class="nos-text">
-      <span class="nos-badge">
-        <i class="bi bi-geo-alt-fill"></i>
-        Empresa Huilense · Desde 2011
-      </span>
-
-      <h2>QUIÉNES<br />SOMOS</h2>
-
-      <div class="nos-body">
-        <p>
-          Somos especialistas en diseño, consultoría, suministro, instalación y
-          mantenimiento de sistemas de aire acondicionado, ventilación mecánica
-          y refrigeración, desarrollando proyectos integrales con altos
-          estándares técnicos, respaldo profesional y enfoque en ahorro
-          energético.
-        </p>
-        <p>
-          No solo instalamos equipos: diseñamos soluciones inteligentes que
-          optimizan el rendimiento, prolongan la vida útil de sus sistemas y
-          garantizan ambientes más seguros, confortables y eficientes.
-        </p>
-        <p>
-          Contamos con personal altamente calificado — Ingenieros de Proyectos,
-          Coordinadores de Alturas, Técnicos HVAC y Electricistas con Matrícula
-          CONTÉ — para dar apoyo a las necesidades de nuestros clientes en sus
-          proyectos y montajes.
-        </p>
-        <p>
-          Trabajamos con tecnología de alto nivel, marcas reconocidas y un
-          equipo técnico comprometido con resultados que superan expectativas y
-          generan verdadera tranquilidad operativa.
-        </p>
-      </div>
-
-      <p class="nos-slogan">
-        <strong>AC FRIOSYSTEM SAS</strong><br />
-        Ingeniería que enfría, eficiencia que perdura.
-      </p>
-    </div>
-
-    <div class="nos-visual" id="nosSlider">
-      <div class="slider-track">
-        <img src="/img/gallery/ind (1).avif" alt="AC Friosystem instalación 1" class="slide active" />
-        <img src="/img/gallery/ind (2).avif" alt="AC Friosystem instalación 2" class="slide" />
-        <img src="/img/gallery/ind (3).avif" alt="AC Friosystem instalación 3" class="slide" />
-        <img src="/img/gallery/ind (4).avif" alt="AC Friosystem instalación 4" class="slide" />
-        <img src="/img/gallery/ind (5).avif" alt="AC Friosystem instalación 5" class="slide" />
-        <img src="/img/gallery/ind (6).avif" alt="AC Friosystem instalación 6" class="slide" />
-        <img src="/img/gallery/ind (7).avif" alt="AC Friosystem instalación 7" class="slide" />
-        <img src="/img/gallery/ind (8).avif" alt="AC Friosystem instalación 8" class="slide" />
-        <img src="/img/gallery/ind (9).avif" alt="AC Friosystem instalación 9" class="slide" />
-      </div>
-
-      <div class="nos-overlay-badge">
-        <i class="bi bi-people-fill"></i>
-        <span>Equipo altamente calificado</span>
-      </div>
-
-      <div class="slider-dots" id="nosDots"></div>
-    </div>
-
-    <script>
-      (function () {
-        const slider = document.getElementById("nosSlider");
-        if (!slider) return;
-        const slides = slider.querySelectorAll(".slide");
-        const dotsContainer = slider.querySelector("#nosDots");
-        let current = 0;
-        let timer;
-
-        slides.forEach((_, i) => {
-          const d = document.createElement("button");
-          d.className = "dot" + (i === 0 ? " dot-active" : "");
-          d.setAttribute("aria-label", `Foto ${i + 1}`);
-          d.addEventListener("click", () => goTo(i));
-          dotsContainer.appendChild(d);
-        });
-
-        function goTo(n) {
-          slides[current].classList.remove("active");
-          dotsContainer.children[current].classList.remove("dot-active");
-          current = (n + slides.length) % slides.length;
-          slides[current].classList.add("active");
-          dotsContainer.children[current].classList.add("dot-active");
-        }
-
-        function start() {
-          timer = setInterval(() => goTo(current + 1), 4000);
-        }
-
-        function stop() {
-          clearInterval(timer);
-        }
-
-        slider.addEventListener("mouseenter", stop);
-        slider.addEventListener("mouseleave", start);
-        start();
-      })();
-    </script>
+  <div class="nos-texto">
+    <h2>Quiénes<br />somos</h2>
+    <p class="nos-frase">
+      Empresa huilense de aire acondicionado, ventilación y refrigeración desde
+      2011.
+    </p>
+    <p>
+      Diseñamos, suministramos, instalamos y mantenemos cada sistema con
+      personal calificado:
+    </p>
+    <ul>
+      <li>Ingenieros de Proyectos</li>
+      <li>Coordinadores de Alturas</li>
+      <li>Técnicos HVAC</li>
+      <li>Electricistas con Matrícula CONTÉ</li>
+    </ul>
   </div>
+
+  <figure>
+    <img
+      src="/img/gallery/ind (8).avif"
+      alt="Grúa subiendo un equipo de aire acondicionado a una azotea"
+      width="1200"
+      height="1600"
+      loading="lazy"
+    />
+    <figcaption>Ingeniería que enfría, eficiencia que perdura.</figcaption>
+  </figure>
 </section>
 
 <style>
   #nosotros {
-    background: #fff;
-    padding: 80px 24px;
-    align-items: center;
-    gap: 0;
-  }
-
-  .nos-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 52px;
-    max-width: 960px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  #nosotros > * {
+    max-width: none;
+  }
+
+  .nos-texto {
     width: 100%;
-  }
-
-  /* ─── TEXT COLUMN ─── */
-  .nos-text {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .nos-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-soft);
-    color: var(--clr-primary);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 6px 14px;
-    border-radius: 50px;
-    text-transform: uppercase;
-    width: fit-content;
-  }
-
-  .nos-badge i {
-    font-size: 11px;
-    color: var(--clr-accent);
-    display: inline-flex;
+    padding: 72px 24px 56px;
   }
 
   h2 {
-    font-size: 2.8rem;
-    color: var(--clr-primary);
-    line-height: 1;
-    letter-spacing: 5px;
-  }
-
-  .nos-body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    border-left: 3px solid var(--clr-gray);
-    padding-left: 20px;
-  }
-
-  .nos-body p {
-    font-size: 0.87rem;
-    color: var(--clr-dark2);
-    text-align: left;
-  }
-
-  .nos-slogan {
-    font-size: 0.85rem;
-    color: var(--clr-primary);
-    border-left: 3px solid var(--clr-accent);
-    padding-left: 16px;
-    font-style: italic;
-    text-align: left;
-  }
-
-  .nos-slogan strong {
-    font-style: normal;
+    margin-bottom: 28px;
+    padding-left: 0;
+    font-size: clamp(2.7rem, 5vw, 4.2rem);
     font-weight: 800;
-    letter-spacing: 1px;
-    display: block;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: var(--clr-primary);
   }
 
-  /* ─── IMAGE COLUMN / SLIDER ─── */
-  .nos-visual {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background: var(--clr-gray);
-    box-shadow: var(--shadow-lg);
+  .nos-texto p {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
-  .slider-track {
+  .nos-texto .nos-frase {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--clr-primary);
+  }
+
+  ul {
+    margin-top: 24px;
+  }
+
+  li {
+    padding: 14px 0;
+    font-weight: 600;
+    color: var(--clr-primary);
+    border-top: 1px solid var(--clr-gray);
+  }
+
+  figure {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: 480px;
+    overflow: hidden;
+    background: var(--clr-primary);
   }
 
-  .slide {
-    position: absolute;
-    inset: 0;
+  img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-    display: block;
+    object-position: center 35%;
   }
 
-  .slide.active {
-    opacity: 1;
-  }
-
-  .slider-dots {
+  figcaption {
     position: absolute;
-    bottom: 52px;
-    right: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 10;
+    inset: auto 0 0;
+    padding: 120px 24px 32px;
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(var(--rgb-primary), 0.92));
   }
 
-
-  .nos-overlay-badge {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    background: var(--overlay-card);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: white;
-    border-radius: 12px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  @keyframes nos-subir {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-16.6%);
+    }
   }
 
-  .nos-overlay-badge i {
-    font-size: 16px;
-    color: var(--clr-accent);
-    display: inline-flex;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      img {
+        height: 120%;
+        animation: nos-subir linear both;
+        animation-timeline: view();
+      }
+    }
   }
 
-  /* ─── RESPONSIVE ─── */
   @media (min-width: 750px) {
-    .nos-grid {
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
+    #nosotros {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(32px, 5vw, 72px);
+      padding: 88px max(24px, calc((100% - 1080px) / 2));
     }
 
-    h2 {
-      font-size: 3.4rem;
+    .nos-texto {
+      align-self: center;
+      padding: 0;
     }
-  }
-</style>
 
-<style is:global>
-  .slider-dots .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255, 255, 255, 0.45);
-    cursor: pointer;
-    padding: 0;
-    transition: background 0.3s, transform 0.3s;
-  }
+    figure {
+      height: 620px;
+      border-radius: 22px;
+    }
 
-  .slider-dots .dot-active {
-    background: white;
-    transform: scale(1.35);
+    figcaption {
+      padding: 140px 32px 32px;
+    }
   }
 </style>
