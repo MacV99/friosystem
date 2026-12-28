@@ -15,6 +15,13 @@
     </article>
 
     <article class="srv-principal srv-blanca">
+      <h3><a href="/instalacion-aire-acondicionado-neiva">Instalación</a></h3>
+      <p>En casas, negocios, empresas y clínicas de Neiva y el Huila.</p>
+      <i class="bi bi-arrow-right srv-flecha" aria-hidden="true"></i>
+      <i class="bi bi-fan srv-dibujo" aria-hidden="true"></i>
+    </article>
+
+    <article class="srv-principal srv-oscura">
       <h3><a href="/tienda">Venta de equipos</a></h3>
       <p>Aires acondicionados, ventilación mecánica y cuartos fríos.</p>
       <i class="bi bi-arrow-right srv-flecha" aria-hidden="true"></i>
@@ -82,7 +89,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-height: 270px;
+    min-height: 172px;
     padding: 28px;
     border-radius: 22px;
     overflow: hidden;
@@ -94,6 +101,10 @@
 
   .srv-blanca {
     background: #fff;
+  }
+
+  .srv-oscura {
+    background: color-mix(in oklch, var(--clr-accent) 38%, var(--clr-primary));
   }
 
   .srv-principal h3 {
@@ -150,8 +161,8 @@
   .srv-dibujo {
     position: absolute;
     right: -24px;
-    bottom: -48px;
-    font-size: 190px;
+    bottom: -36px;
+    font-size: 128px;
     line-height: 1;
     color: var(--clr-primary);
     opacity: 0.12;
@@ -163,14 +174,33 @@
     opacity: 0.5;
   }
 
+  .srv-principal.srv-oscura a,
+  .srv-principal.srv-oscura p {
+    color: #fff;
+  }
+
+  .srv-oscura .srv-flecha {
+    color: var(--clr-primary);
+    background: #fff;
+  }
+
+  .srv-oscura .srv-dibujo {
+    color: var(--clr-accent);
+    opacity: 0.35;
+  }
+
+  .srv-principal.srv-oscura a:focus-visible::after {
+    outline-color: #fff;
+  }
+
   .srv-chica {
-    padding: 24px;
+    padding: 18px 20px;
     background: rgba(255, 255, 255, 0.07);
     border-radius: 18px;
   }
 
   .srv-chica h3 {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-size: 1.1rem;
     color: #fff;
   }
@@ -194,8 +224,8 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .srv-principal {
-      min-height: 320px;
+    .srv-azul {
+      grid-column: span 2;
     }
   }
 
@@ -208,12 +238,21 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .srv-azul {
-      grid-column: span 7;
+    .srv-principal {
+      grid-column: span 6;
     }
 
-    .srv-blanca {
-      grid-column: span 5;
+    .srv-azul {
+      grid-row: span 2;
+    }
+
+    .srv-azul h3 {
+      font-size: 3rem;
+    }
+
+    .srv-azul p {
+      max-width: 380px;
+      font-size: 1.1rem;
     }
 
     .srv-chica {
@@ -221,11 +260,11 @@
     }
 
     .srv-principal {
-      padding: 36px;
+      padding: 28px 32px;
     }
 
-    .srv-dibujo {
-      font-size: 240px;
+    .srv-azul .srv-dibujo {
+      font-size: 210px;
     }
   }
 </style>

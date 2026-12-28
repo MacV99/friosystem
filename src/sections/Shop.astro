@@ -430,7 +430,10 @@ import SectionHeader from "../components/SectionHeader.astro";
     totalSection.classList.add("cart-total");
     totalSection.innerHTML = `<strong>Total: $${totalPrice.toLocaleString("es-CO")}</strong>`;
     listCartHTML.appendChild(totalSection);
-    if (iconCartSpan) iconCartSpan.innerText = totalQuantity;
+    if (iconCartSpan) {
+      iconCartSpan.innerText = totalQuantity;
+      iconCartSpan.hidden = totalQuantity === 0;
+    }
   };
 
   // Cambiar cantidad en carrito

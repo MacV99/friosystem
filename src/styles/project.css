@@ -66,39 +66,6 @@
   display: block;
 }
 
-.icon-badge {
-  width: 50px;
-  height: 50px;
-  min-width: 50px;
-  flex-shrink: 0;
-  background: var(--border-soft);
-  border-radius: 14px;
-  color: var(--clr-accent);
-  font-size: 22px;
-  transition: all 0.25s ease;
-}
-
-/* ── ANIMACIÓN PARTÍCULAS (tema AC — viento) ── */
-@keyframes windDrift {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-
-  12% {
-    opacity: 0.55;
-  }
-
-  85% {
-    opacity: 0.45;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(40px, -55px) rotate(28deg);
-  }
-}
-
 @view-transition {
   navigation: auto;
 }

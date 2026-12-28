@@ -1,100 +1,85 @@
----
-import SectionHeader from "../components/SectionHeader.astro";
----
-
 <section id="mision-vision">
-  <SectionHeader title="MISIÓN & VISIÓN" />
-
-  <div class="mv-cards">
-    <div class="mv-card">
-      <div class="icon-badge flex-row">
-        <i class="bi bi-graph-up-arrow"></i>
-      </div>
-      <h3>Misión</h3>
+  <div class="mv-textos">
+    <div>
+      <h2>Misión</h2>
       <p>
         Brindar soluciones integrales en climatización, ventilación mecánica y
-        refrigeración, con altos estándares técnicos y un equipo humano
-        altamente calificado, entregando a cada cliente experiencia,
-        responsabilidad, confiabilidad y servicio en todos sus proyectos y
-        montajes.
+        refrigeración, con experiencia, responsabilidad y confiabilidad en cada
+        proyecto.
       </p>
     </div>
 
-    <div class="mv-card">
-      <div class="icon-badge flex-row"><i class="bi bi-lightbulb"></i></div>
-      <h3>Visión</h3>
+    <div>
+      <h2>Visión</h2>
       <p>
-        Consolidarnos como la empresa líder en soluciones de climatización en el
-        Huila y la región, reconocidos por la calidad de nuestros proyectos, el
-        uso de tecnología de alto nivel y nuestro compromiso permanente con el
-        ahorro energético, la innovación y la excelencia en el servicio.
+        Ser la empresa líder en climatización en el Huila y la región,
+        reconocida por la calidad de sus proyectos, la tecnología y el ahorro
+        energético.
       </p>
     </div>
   </div>
+
+  <i class="bi bi-snow2 mv-dibujo" aria-hidden="true"></i>
 </section>
 
 <style>
   #mision-vision {
-    background-color: var(--clr-primary-mid);
-    padding: 80px 24px;
-    gap: 52px;
-    align-items: center;
-    --sh-h2-color: #fff;
-    --sh-p-color: rgba(255, 255, 255, 0.5);
-    --border-soft: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(255, 255, 255, 0.25);
-  }
-
-  /* ─── CARDS ─── */
-  .mv-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    width: 100%;
-    max-width: 860px;
-  }
-
-  .mv-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    padding: 36px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: all 0.25s ease;
+    padding: 72px 24px;
+    background: var(--clr-accent);
     overflow: hidden;
   }
 
-  h3 {
-    color: #fff;
-    font-size: 0.9rem;
-    letter-spacing: 3px;
+  #mision-vision .mv-textos {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 48px;
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    padding-left: 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: var(--clr-primary);
   }
 
   p {
-    color: rgba(255, 255, 255, 0.58);
-    font-size: 0.85rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: pretty;
+    color: var(--clr-primary);
   }
 
-  /* ─── HOVER ─── */
-  @media (hover: hover) {
-    .mv-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-3px);
-    }
-
-    .mv-card:hover .icon-badge {
-      background: var(--clr-accent);
-      color: #fff;
-    }
+  .mv-dibujo {
+    position: absolute;
+    right: -90px;
+    bottom: -130px;
+    max-width: none;
+    font-size: 380px;
+    line-height: 1;
+    color: #fff;
+    opacity: 0.28;
   }
 
-  /* ─── RESPONSIVE ─── */
   @media (min-width: 750px) {
-    .mv-cards {
-      grid-template-columns: repeat(2, 1fr);
+    #mision-vision {
+      padding-block: 88px;
+    }
+
+    #mision-vision .mv-textos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(40px, 7vw, 96px);
+    }
+
+    .mv-dibujo {
+      font-size: 520px;
     }
   }
 </style>

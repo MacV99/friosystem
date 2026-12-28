@@ -1,6 +1,4 @@
 ---
-import SectionHeader from "../components/SectionHeader.astro";
-
 interface Pregunta {
   pregunta: string;
   respuesta: string;
@@ -15,12 +13,12 @@ const { preguntas } = Astro.props;
 ---
 
 <section id="preguntas">
-  <SectionHeader title="PREGUNTAS FRECUENTES" />
+  <h2>Preguntas frecuentes</h2>
 
   <div class="lista">
     {
-      preguntas.map(({ pregunta, respuesta, enlace }) => (
-        <details>
+      preguntas.map(({ pregunta, respuesta, enlace }, i) => (
+        <details name="preguntas" open={i === 0}>
           <summary>
             <h3>{pregunta}</h3>
             <i class="bi bi-chevron-down" />
@@ -37,18 +35,37 @@ const { preguntas } = Astro.props;
 
 <style>
   #preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+    padding: 72px max(24px, calc((100% - 1080px) / 2));
     background: #fff;
-    padding: 80px 24px;
-    gap: 40px;
+  }
+
+  h2 {
+    padding-left: 0;
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -1px;
+    color: var(--clr-primary);
   }
 
   .lista {
+    display: grid;
+    gap: 10px;
     width: 100%;
-    max-width: 760px;
   }
 
   details {
-    border-bottom: 1px solid var(--clr-gray);
+    background: #f4f6f8;
+    border-radius: 18px;
+    transition: background 0.25s ease;
+  }
+
+  details[open] {
+    background: var(--clr-accent);
   }
 
   summary {
@@ -56,7 +73,8 @@ const { preguntas } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 0;
+    padding: 18px 22px;
+    border-radius: inherit;
     cursor: pointer;
     list-style: none;
   }
@@ -65,18 +83,24 @@ const { preguntas } = Astro.props;
     display: none;
   }
 
+  summary:focus-visible {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: -3px;
+  }
+
   h3 {
-    font-size: 0.95rem;
-    letter-spacing: 0;
-    line-height: 1.4;
     padding-left: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    letter-spacing: 0;
     text-transform: none;
     color: var(--clr-primary);
   }
 
   summary i {
-    color: var(--clr-dark2);
-    transition: var(--transition);
+    flex-shrink: 0;
+    color: var(--clr-primary);
+    transition: transform 0.25s ease;
   }
 
   details[open] summary i {
@@ -84,13 +108,31 @@ const { preguntas } = Astro.props;
   }
 
   p {
-    padding-bottom: 20px;
-    line-height: 1.7;
+    padding: 0 22px 22px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--clr-primary);
   }
 
   p a {
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
-    color: var(--clr-primary);
+    text-underline-offset: 3px;
+    color: inherit;
+  }
+
+  @media (hover: hover) {
+    details:not([open]):hover {
+      background: var(--clr-primary-light);
+    }
+  }
+
+  @media (min-width: 900px) {
+    #preguntas {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 56px;
+      padding-block: 88px;
+    }
   }
 </style>

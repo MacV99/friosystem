@@ -1,132 +1,178 @@
-<nav class="flex-column" aria-label="Menú principal">
-  <i class="bi bi-list open-nav" aria-label="Abrir menú"></i>
+---
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const enlaces = [
+  { nombre: "Inicio", href: "/" },
+  { nombre: "Tienda", href: "/tienda" },
+  { nombre: "Clientes", href: "/clientes" },
+  { nombre: "Reporte", href: "/reporte" },
+];
+---
 
-  <div class="flex-column" id="overlay">
-    <a href="/">Inicio</a>
-    <a href="/reporte">Reporte</a>
-    <!-- 🔧 FIX: "clientes" → "Clientes" (consistencia visual) -->
-    <a href="/clientes">Clientes</a>
-    <a href="/tienda">Tienda</a>
-    <i class="bi bi-x-lg close-nav" aria-label="Cerrar menú"></i>
+<nav aria-label="Menú principal">
+  <button class="nav-boton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-lista">
+    <i class="bi bi-list" aria-hidden="true"></i>
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+
+  <div id="nav-lista">
+    {
+      enlaces.map(({ nombre, href }) => (
+        <a href={href} aria-current={href === ruta ? "page" : undefined}>
+          {nombre}
+        </a>
+      ))
+    }
+    <div class="nav-lg">
+      <img src="/img/marcas/LG_logo.png" alt="LG" loading="lazy" />
+      Distribuidor autorizado
+    </div>
   </div>
 </nav>
 
 <style>
-  /* BASE */
-  .open-nav {
-    font-size: 20px;
+  .nav-boton {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+    color: var(--clr-primary);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
-    background-color: var(--clr-white);
-    border: solid 1px var(--clr-gray);
-    border-radius: 12px;
-    padding: 11.2px;
   }
 
-  #overlay {
+  .nav-boton .bi-x-lg {
     display: none;
-    position: fixed;
-    inset: 0;
-    gap: 7%;
-    background: var(--clr-white);
-    z-index: 100;
+    font-size: 20px;
   }
 
-  #overlay.new-nav {
+  .nav-boton[aria-expanded="true"] .bi-x-lg {
     display: flex;
   }
 
-  .close-nav {
+  .nav-boton[aria-expanded="true"] .bi-list {
+    display: none;
+  }
+
+  #nav-lista {
     position: absolute;
-    top: 0;
+    top: calc(100% + 8px);
+    left: 0;
     right: 0;
-    margin: 28px;
-    font-size: 24px;
-    cursor: pointer;
-    border-radius: 10px;
-    padding: 7px;
-    background: var(--clr-white);
-    color: var(--clr-dark);
-    border: solid 1px var(--clr-gray);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(var(--rgb-primary), 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
   }
 
-  #overlay a {
-    font-size: 15px;
+  .nav-boton[aria-expanded="true"] + #nav-lista {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  #nav-lista a {
+    padding: 14px 18px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    border-radius: 14px;
+    transition: background 0.2s ease;
+  }
+
+  #nav-lista a[aria-current="page"] {
+    color: #fff;
+    background: var(--clr-primary);
+  }
+
+  .nav-boton:focus-visible,
+  #nav-lista a:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 2px;
+  }
+
+  .nav-lg {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 16px 18px 8px;
+    font-size: 0.95rem;
     font-weight: 600;
-    background: var(--clr-white);
-    padding: 12px 20px;
-    border: solid 1px var(--clr-gray);
-    border-radius: 12px;
-    letter-spacing: 5px;
-    width: 210px;
-    text-align: center;
-    text-transform: uppercase;
-    color: var(--clr-dark);
-    transition: var(--transition);
+    color: var(--clr-dark2);
+    border-top: 1px solid var(--clr-gray);
   }
 
-  /* HOVER */
+  .nav-lg img {
+    width: auto;
+    height: 24px;
+  }
+
   @media (hover: hover) {
-    #overlay a:hover {
-      background-color: var(--clr-primary);
-      color: var(--clr-white);
-      border-color: var(--clr-primary);
+    #nav-lista a:not([aria-current="page"]):hover {
+      background: rgba(var(--rgb-primary), 0.08);
     }
   }
 
-  /* RESPONSIVE */
   @media (min-width: 750px) {
-    .open-nav,
-    .close-nav {
+    .nav-boton,
+    .nav-lg {
       display: none;
     }
 
-    #overlay {
-      display: flex;
-      position: relative;
-      inset: auto;
+    #nav-lista {
+      position: static;
       flex-direction: row;
-      width: auto;
-      height: auto;
-      gap: 7px;
+      gap: 4px;
+      padding: 0;
       background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
     }
 
-    #overlay a {
-      font-size: 12px;
-      letter-spacing: 2px;
-      width: auto;
-      padding: 8px 14px;
+    #nav-lista a {
+      padding: 11px 13px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    #nav-lista a {
+      padding: 11px 18px;
     }
   }
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const overlay = document.getElementById("overlay");
-    const openBtn = document.querySelector(".open-nav");
-    const closeBtn = document.querySelector(".close-nav");
+  const boton = document.querySelector<HTMLButtonElement>(".nav-boton");
+  const abrir = (si: boolean) => boton?.setAttribute("aria-expanded", String(si));
+  const abierto = () => boton?.getAttribute("aria-expanded") === "true";
 
-    const open = () => {
-      if (overlay) overlay.style.display = "flex";
-    };
-    const close = () => {
-      if (overlay) overlay.style.display = "none";
-    };
+  boton?.addEventListener("click", () => abrir(!abierto()));
 
-    openBtn?.addEventListener("click", open);
-    closeBtn?.addEventListener("click", close);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") close();
-    });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && abierto()) {
+      abrir(false);
+      boton?.focus();
+    }
+  });
 
-    // Marcar link activo
-    const currentPath = window.location.pathname;
-    overlay?.querySelectorAll("a").forEach((link) => {
-      if (link.getAttribute("href") === currentPath) {
-        link.style.backgroundColor = "var(--clr-primary)";
-        link.style.color = "#fff";
-        link.style.borderColor = "var(--clr-primary)";
-      }
-    });
+  document.addEventListener("click", (e) => {
+    if (abierto() && !boton?.parentElement?.contains(e.target as Node)) abrir(false);
   });
 </script>

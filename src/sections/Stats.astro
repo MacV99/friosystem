@@ -1,100 +1,72 @@
+---
+const datos = [
+  { numero: `${new Date().getFullYear() - 2011}`, texto: "años de experiencia" },
+  { numero: "6+", texto: "marcas" },
+  { numero: "30+", texto: "clientes de referencia" },
+];
+---
+
 <section id="stats">
-  <div class="stats-inner">
-    <div class="stat-item">
-      <span class="stat-num">13<sup>+</sup></span>
-      <span class="stat-lbl">Años de<br />Experiencia</span>
-    </div>
-
-    <div class="stat-divider"></div>
-
-    <div class="stat-item">
-      <span class="stat-num">4</span>
-      <span class="stat-lbl">Sectores<br />Atendidos</span>
-    </div>
-
-    <div class="stat-divider"></div>
-
-    <div class="stat-item">
-      <span class="stat-num">6<sup>+</sup></span>
-      <span class="stat-lbl">Marcas<br />Representadas</span>
-    </div>
-
-    <div class="stat-divider"></div>
-
-    <div class="stat-item">
-      <span class="stat-num">30<sup>+</sup></span>
-      <span class="stat-lbl">Clientes<br />de Referencia</span>
-    </div>
-  </div>
+  <ul>
+    {
+      datos.map(({ numero, texto }) => (
+        <li>
+          <strong>{numero}</strong>
+          <span>{texto}</span>
+        </li>
+      ))
+    }
+  </ul>
 </section>
 
 <style>
   #stats {
-    background-color: var(--clr-primary);
-    padding: 0;
-    gap: 0;
-    align-items: center;
+    padding: 28px 24px;
+    background: var(--clr-primary);
   }
 
-  .stats-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     width: 100%;
-    max-width: 960px;
-    gap: 0;
+    max-width: 1080px;
   }
 
-  .stat-item {
+  li {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
-    padding: 36px 32px;
-    flex: 1 1 140px;
-  }
-
-  .stat-num {
-    font-size: 3rem;
-    font-weight: 800;
-    color: #fff;
-    line-height: 1;
-    letter-spacing: 1px;
-  }
-
-  .stat-num sup {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--clr-accent);
-    vertical-align: super;
-  }
-
-  .stat-lbl {
-    font-size: 0.68rem;
-    color: rgba(255, 255, 255, 0.55);
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    gap: 4px;
     text-align: center;
-    line-height: 1.6;
+  }
+
+  strong {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--clr-accent);
+  }
+
+  span {
+    font-size: 0.85rem;
     font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
   }
 
-  .stat-divider {
-    width: 1px;
-    height: 48px;
-    background: rgba(255, 255, 255, 0.12);
-    display: none;
-    flex-shrink: 0;
-  }
-
-  @media (min-width: 640px) {
-    .stat-divider {
-      display: block;
+  @media (min-width: 750px) {
+    li {
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+      text-align: left;
     }
 
-    .stat-num {
-      font-size: 3.5rem;
+    span {
+      max-width: 6.5em;
+      font-size: 1rem;
     }
   }
 </style>

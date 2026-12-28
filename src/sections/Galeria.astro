@@ -1,66 +1,39 @@
----
-import SectionHeader from "../components/SectionHeader.astro";
----
-
 <section id="galeria">
-  <SectionHeader title="GALERÍA DE PROYECTOS" />
-
-  <div class="tech-banner">
-    <div class="tech-item">
-      <i class="bi bi-cpu-fill"></i>
-      <span>VRF</span>
-      <p>Volumen de refrigerante variable</p>
-    </div>
-    <div class="tech-item">
-      <i class="bi bi-snow2"></i>
-      <span>Chiller</span>
-      <p>Enfriadores industriales y comerciales</p>
-    </div>
-    <div class="tech-item">
-      <i class="bi bi-hospital"></i>
-      <span>Hospitalario</span>
-      <p>Clínicas, laboratorios y centros médicos</p>
-    </div>
-    <div class="tech-item">
-      <i class="bi bi-buildings"></i>
-      <span>Comercial</span>
-      <p>Centros comerciales, oficinas e industria</p>
-    </div>
-  </div>
+  <h2>Proyectos</h2>
 
   <div class="gallery-grid" id="galleryGrid">
-    <div class="gallery-item">
-      <img src="/img/gallery/ind (5).avif" alt="Sistema VRF Samsung DVM S2 instalado en una terraza" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
-      <img src="/img/gallery/ind (1).avif" alt="Aire acondicionado cassette redondo instalado en el techo de una oficina" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
+    <button type="button" class="gallery-item">
       <img src="/img/gallery/ind (2).avif" alt="Grúa y equipos de aire acondicionado listos para montaje en un edificio" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
+      <span>Montaje con grúa</span>
+    </button>
+    <button type="button" class="gallery-item">
       <img src="/img/gallery/ind (3).avif" alt="Unidad exterior LG Multi V en la terraza de un edificio" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
-      <img src="/img/gallery/ind (4).avif" alt="Unidades exteriores LG Multi V instaladas en una azotea" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
+      <span>VRF LG Multi V</span>
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="/img/gallery/ind (5).avif" alt="Sistema VRF Samsung DVM S2 instalado en una terraza" loading="lazy" />
+      <span>VRF Samsung</span>
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="/img/gallery/ind (1).avif" alt="Aire acondicionado cassette redondo instalado en el techo de una oficina" loading="lazy" />
+      <span>Cassette en oficina</span>
+    </button>
+    <button type="button" class="gallery-item">
       <img src="/img/gallery/ind (6).avif" alt="Chiller en el cuarto de máquinas de un edificio" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
-      <img src="/img/gallery/ind (7).avif" alt="Unidades exteriores de aire acondicionado LG sobre base metálica" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
-    <div class="gallery-item">
+      <span>Chiller</span>
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="/img/gallery/ind (4).avif" alt="Unidades exteriores LG Multi V instaladas en una azotea" loading="lazy" />
+      <span>LG Multi V en azotea</span>
+    </button>
+    <button type="button" class="gallery-item">
       <img src="/img/gallery/ind (9).avif" alt="Mantenimiento de un chiller con refrigerante 134a" loading="lazy" />
-      <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-    </div>
+      <span>Mantenimiento de chiller</span>
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="/img/gallery/ind (7).avif" alt="Unidades exteriores de aire acondicionado LG sobre base metálica" loading="lazy" />
+      <span>Unidades LG</span>
+    </button>
   </div>
 
   <!-- Lightbox -->
@@ -73,7 +46,7 @@ import SectionHeader from "../components/SectionHeader.astro";
 </section>
 
 <script>
-  const items = document.querySelectorAll('#galleryGrid .gallery-item');
+  const items = document.querySelectorAll<HTMLButtonElement>('#galleryGrid .gallery-item');
   const lb = document.getElementById('lightbox') as HTMLDivElement;
   const lbImg = document.getElementById('lbImg') as HTMLImageElement;
   const lbClose = document.getElementById('lbClose')!;
@@ -101,9 +74,13 @@ import SectionHeader from "../components/SectionHeader.astro";
   function closeLb() {
     lb.classList.remove('open');
     document.body.style.overflow = prevOverflow;
+    items[current].focus({ preventScroll: true });
   }
 
-  items.forEach((item, i) => item.addEventListener('click', () => openLb(i)));
+  items.forEach((item, i) => item.addEventListener('click', () => {
+    openLb(i);
+    lbClose.focus();
+  }));
   lbClose.addEventListener('click', closeLb);
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   lbPrev.addEventListener('click', () => openLb((current - 1 + imgs.length) % imgs.length));
@@ -118,105 +95,90 @@ import SectionHeader from "../components/SectionHeader.astro";
 
 <style>
   #galeria {
+    gap: 36px;
+    padding: 72px 24px;
     background: #fff;
-    padding: 80px 24px;
-    gap: 52px;
-    align-items: center;
   }
 
-  /* ─── TECH BANNER ─── */
-  .tech-banner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    max-width: 960px;
+  h2,
+  #galeria .gallery-grid {
     width: 100%;
+    max-width: 1080px;
   }
 
-  .tech-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    background: #f4f6f8;
-    border: 1.5px solid #e2e6ea;
-    border-radius: 16px;
-    padding: 20px 28px;
-    flex: 1 1 160px;
-    text-align: center;
-    transition: transform 0.22s ease;
-  }
-
-  .tech-item i {
-    font-size: 22px;
+  h2 {
+    padding-left: 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -1px;
     color: var(--clr-primary);
   }
 
-  .tech-item span {
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--clr-primary);
-    text-transform: uppercase;
-  }
-
-  .tech-item p {
-    font-size: 0.7rem;
-    color: var(--clr-dark2);
-    text-align: center;
-    letter-spacing: 0.3px;
-  }
-
-  @media (hover: hover) {
-    .tech-item:hover { transform: translateY(-3px); }
-  }
-
-  /* ─── GALLERY GRID ─── */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    max-width: 960px;
-    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    gap: 10px;
   }
 
   .gallery-item {
     position: relative;
-    border-radius: 14px;
+    background: var(--clr-primary);
+    border: none;
+    border-radius: 18px;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
-    cursor: pointer;
-    background: var(--clr-gray);
+    cursor: zoom-in;
+  }
+
+  .gallery-item:first-child {
+    grid-area: span 2 / span 2;
+  }
+
+  .gallery-item:nth-child(2) {
+    grid-row: span 2;
   }
 
   .gallery-item img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
+    transition: transform 0.5s ease;
   }
 
-  .gallery-overlay {
+  .gallery-item:nth-child(3) img {
+    object-position: left;
+  }
+
+  .gallery-item span {
     position: absolute;
-    inset: 0;
-    background: rgba(3, 33, 50, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    inset: auto 0 0;
+    padding: 44px 14px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(var(--rgb-primary), 0.88));
   }
 
-  .gallery-overlay i {
-    font-size: 28px;
-    color: #fff;
+  .gallery-item:first-child span {
+    padding: 80px 20px 18px;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .gallery-item:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 3px;
   }
 
   @media (hover: hover) {
-    .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
   }
 
   /* ─── LIGHTBOX ─── */
@@ -282,19 +244,27 @@ import SectionHeader from "../components/SectionHeader.astro";
   }
 
   /* ─── RESPONSIVE ─── */
-  @media (min-width: 640px) {
+  @media (min-width: 700px) {
     .gallery-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: clamp(170px, 20vw, 240px);
+      gap: 14px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    #galeria {
+      padding-block: 88px;
     }
 
-    .gallery-item:first-child {
-      grid-column: span 2;
-      aspect-ratio: auto;
+    .gallery-item span {
+      padding: 56px 18px 16px;
+      font-size: 0.95rem;
     }
 
-    .gallery-item:first-child img {
-      position: absolute;
-      inset: 0;
+    .gallery-item:first-child span {
+      padding: 110px 28px 24px;
+      font-size: 1.8rem;
     }
   }
 </style>

@@ -1,253 +1,199 @@
----
-import SectionHeader from "../components/SectionHeader.astro";
----
-
 <section id="contacto">
-  <SectionHeader title="CONTÁCTANOS" />
+  <div class="con-datos">
+    <h2>Contacto</h2>
 
-  <div class="contact-grid">
+    <a
+      href="https://wa.link/o7aqgt"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="con-whatsapp"
+    >
+      <strong>Escríbenos por WhatsApp</strong>
+      <i class="bi bi-arrow-right con-flecha" aria-hidden="true"></i>
+      <i class="bi bi-whatsapp con-dibujo" aria-hidden="true"></i>
+    </a>
 
-    <!-- Info column -->
-    <div class="contact-info">
-
-      <div class="contact-item">
-        <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
-        <div>
-          <p class="contact-label">Dirección</p>
-          <p class="contact-value">Calle 7 # 23A – 29<br />Neiva, Huila, Colombia</p>
-        </div>
+    <dl>
+      <div>
+        <dt>Teléfono</dt>
+        <dd><a href="tel:+573107751017">+57 310 775 1017</a></dd>
       </div>
-
-      <div class="contact-item">
-        <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
-        <div>
-          <p class="contact-label">Teléfono</p>
-          <a class="contact-value contact-link" href="tel:+573107751017">+57 310 775 1017</a>
-        </div>
+      <div>
+        <dt>Correo</dt>
+        <dd>
+          <a href="mailto:friosystemneiva@gmail.com">friosystemneiva@gmail.com</a>
+        </dd>
       </div>
-
-      <div class="contact-item">
-        <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
-        <div>
-          <p class="contact-label">Correo electrónico</p>
-          <a class="contact-value contact-link" href="mailto:friosystemneiva@gmail.com">friosystemneiva@gmail.com</a>
-        </div>
+      <div>
+        <dt>Dirección</dt>
+        <dd>
+          <a
+            href="https://maps.google.com/maps?q=Calle+7+%23+23A-29+Neiva+Huila+Colombia"
+            target="_blank"
+            rel="noopener noreferrer">Calle 7 # 23A – 29, Neiva, Huila</a>
+        </dd>
       </div>
-
-      <div class="contact-item">
-        <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
-        <div>
-          <p class="contact-label">Horario de atención</p>
-          <p class="contact-value">Lun – Vie: 8:00 am – 6:00 pm<br />Sábado: 8:00 am – 1:00 pm</p>
-        </div>
+      <div>
+        <dt>Horario</dt>
+        <dd>
+          Lun – Vie: 8:00 am – 6:00 pm<br />Sábado: 8:00 am – 1:00 pm
+        </dd>
       </div>
-
-      <div class="contact-ctas">
-        <a
-          href="https://wa.link/o7aqgt"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="cta-wa"
-        >
-          <i class="bi bi-whatsapp"></i>
-          Escribir por WhatsApp
-        </a>
-        <a
-          href="mailto:friosystemneiva@gmail.com"
-          class="cta-email"
-        >
-          <i class="bi bi-envelope"></i>
-          Enviar correo
-        </a>
-      </div>
-
-    </div>
-
-    <!-- Map column -->
-    <div class="contact-map">
-      <iframe
-        title="Ubicación AC Friosystem SAS en Neiva"
-        src="https://maps.google.com/maps?q=Calle+7+%23+23A-29+Neiva+Huila+Colombia&hl=es&z=16&output=embed"
-        width="100%"
-        height="100%"
-        style="border:0;"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
-      <a
-        href="https://maps.google.com/maps?q=Calle+7+%23+23A-29+Neiva+Huila+Colombia"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="map-link"
-      >
-        <i class="bi bi-box-arrow-up-right"></i>
-        Abrir en Google Maps
-      </a>
-    </div>
-
+    </dl>
   </div>
+
+  <iframe
+    title="Ubicación AC Friosystem SAS en Neiva"
+    src="https://maps.google.com/maps?q=Calle+7+%23+23A-29+Neiva+Huila+Colombia&hl=es&z=16&output=embed"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 
 <style>
   #contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 72px max(24px, calc((100% - 1080px) / 2));
     background: #f4f6f8;
-    padding: 80px 24px;
-    gap: 52px;
-    align-items: center;
   }
 
-  /* ─── GRID ─── */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-    max-width: 960px;
+  .con-datos {
     width: 100%;
   }
 
-  /* ─── INFO ─── */
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .contact-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .contact-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--bg-subtle, #f0f2f4);
-    border: 1px solid var(--border-soft, #e2e6ea);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .contact-icon i {
-    font-size: 16px;
+  h2 {
+    margin-bottom: 32px;
+    padding-left: 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -1px;
     color: var(--clr-primary);
   }
 
-  .contact-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--clr-dark2);
-    margin-bottom: 3px;
-  }
-
-  .contact-value {
-    font-size: 0.85rem;
-    color: var(--clr-dark);
-    font-weight: 500;
-    line-height: 1.6;
-  }
-
-  .contact-link {
-    transition: color 0.2s;
-    display: inline-block;
-  }
-
-  @media (hover: hover) {
-    .contact-link:hover { color: var(--clr-primary); }
-  }
-
-  /* ─── CTAs ─── */
-  .contact-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .cta-wa, .cta-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.73rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 12px 22px;
-    border-radius: 50px;
-    transition: all 0.22s ease;
-  }
-
-  .cta-wa {
-    background: #d4f5e2;
-    color: #1a7a45;
-    border: 1.5px solid #a8e6c3;
-  }
-
-  .cta-email {
-    background: #e8ecf0;
-    color: var(--clr-primary);
-    border: 1.5px solid #c8d0d9;
-  }
-
-  .cta-wa i, .cta-email i { font-size: 16px; }
-
-  @media (hover: hover) {
-    .cta-wa:hover { background: #bfedd5; transform: translateY(-2px); }
-    .cta-email:hover { background: #dde2e8; transform: translateY(-2px); }
-  }
-
-  /* ─── MAP ─── */
-  .contact-map {
+  .con-whatsapp {
     position: relative;
-    border-radius: 20px;
+    display: block;
+    padding: 30px 90px 30px 24px;
+    color: var(--clr-primary);
+    background: #25d366;
+    border-radius: 22px;
     overflow: hidden;
-    height: 360px;
-    box-shadow: var(--shadow-lg);
-    display: flex;
-    flex-direction: column;
   }
 
-  .contact-map iframe {
-    flex: 1;
-    border-radius: 20px 20px 0 0;
+  .con-whatsapp strong {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
   }
 
-  .map-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 12px;
+  .con-flecha {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    margin-top: -23px;
+    font-size: 20px;
+    color: #fff;
     background: var(--clr-primary);
-    color: rgba(255,255,255,0.7);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.2s;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
   }
 
-  .map-link i { font-size: 13px; }
+  .con-dibujo {
+    position: absolute;
+    right: 40px;
+    bottom: -50px;
+    font-size: 170px;
+    line-height: 1;
+    color: #fff;
+    opacity: 0.25;
+    transition: transform 0.5s ease;
+  }
+
+  dl {
+    margin-top: 20px;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 0.95rem;
+    padding: 14px 0;
+    border-top: 1px solid var(--clr-gray);
+  }
+
+  dl > div:first-child {
+    border-top: none;
+  }
+
+  dt {
+    color: var(--clr-dark2);
+  }
+
+  dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    color: var(--clr-primary);
+  }
+
+  dd a {
+    color: inherit;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--clr-primary);
+    outline-offset: 3px;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 360px;
+    background: var(--clr-gray);
+    border: none;
+    border-radius: 22px;
+  }
 
   @media (hover: hover) {
-    .map-link:hover { color: #fff; }
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (min-width: 750px) {
-    .contact-grid {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
+    .con-whatsapp:hover .con-flecha {
+      transform: translateX(5px);
     }
 
-    .contact-map {
+    .con-whatsapp:hover .con-dibujo {
+      transform: rotate(-10deg) scale(1.06);
+    }
+
+    dd a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    #contacto {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 56px;
+      padding-block: 88px;
+    }
+
+    dl > div {
+      grid-template-columns: 96px minmax(0, 1fr);
+      font-size: 1rem;
+    }
+
+    iframe {
       height: 100%;
-      min-height: 400px;
+      min-height: 460px;
     }
   }
 </style>
