@@ -2,7 +2,7 @@
 <aside class="cartTab vacio" aria-label="Carrito">
   <div class="cart-header">
     <h2>Tu carrito</h2>
-    <button class="cart-btn-close" type="button" aria-label="Cerrar">
+    <button class="cart-btn-close cerrar" type="button" aria-label="Cerrar">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
   </div>
@@ -23,7 +23,7 @@
     inset: 0;
     z-index: 110;
     max-width: none;
-    background: rgba(3, 33, 50, 0.6);
+    background: var(--ventana-fondo);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -76,19 +76,6 @@
     letter-spacing: -0.02em;
     text-transform: none;
     color: var(--clr-primary);
-  }
-
-  .cart-btn-close {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    font-size: 15px;
-    color: #fff;
-    background: var(--clr-primary);
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
   }
 
   .cart-vacio {
@@ -157,7 +144,7 @@
     display: flex;
     align-items: center;
     background: var(--clr-white);
-    border-radius: 50px;
+    border-radius: var(--control-radio);
   }
 
   .listCart .quantity span {
@@ -176,7 +163,7 @@
     color: var(--clr-primary);
     background: none;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--control-radio);
     cursor: pointer;
   }
 
@@ -207,14 +194,15 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
-    padding: 12px;
+    padding: 0 16px;
     font-size: 1.01rem;
     font-weight: 700;
     color: var(--clr-primary);
     background: #25d366;
     border: 0;
-    border-radius: 50px;
+    border-radius: var(--control-radio);
     cursor: pointer;
+    height: var(--control-alto);
   }
 
   .cart-btn-clean {
@@ -226,7 +214,7 @@
     color: var(--clr-dark2);
     background: none;
     border: 0;
-    border-radius: 50px;
+    border-radius: var(--control-radio);
     cursor: pointer;
   }
 

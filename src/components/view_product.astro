@@ -1,5 +1,5 @@
 <dialog id="v-product" aria-labelledby="vp-titulo">
-  <button class="close-v-product" type="button" aria-label="Cerrar">
+  <button class="close-v-product cerrar" type="button" aria-label="Cerrar">
     <i class="bi bi-x-lg" aria-hidden="true"></i>
   </button>
   <div class="images"></div>
@@ -40,7 +40,7 @@
   }
 
   #v-product::backdrop {
-    background: rgba(3, 33, 50, 0.6);
+    background: var(--ventana-fondo);
   }
 
   #v-product .close-v-product {
@@ -48,21 +48,6 @@
     top: 12px;
     right: 12px;
     z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    font-size: 15px;
-    color: #fff;
-    background: var(--clr-primary);
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-
-  #v-product .close-v-product:focus-visible {
-    outline: 3px solid var(--clr-accent);
-    outline-offset: 2px;
   }
 
   #v-product .images {
@@ -157,7 +142,6 @@
   }
 
   #v-product .addCart {
-    padding: 12px;
     font-size: 1.01rem;
   }
 
