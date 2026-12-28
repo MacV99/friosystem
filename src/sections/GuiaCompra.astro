@@ -1,7 +1,7 @@
 ---
 const capacidades = [
-  { btu: "9.000", espacio: "Hasta 12 m²", ejemplo: "Cuarto de 3 x 4", tono: 14 },
-  { btu: "12.000", espacio: "Hasta 18 m²", ejemplo: "Cuarto de 4 x 4", tono: 32 },
+  { btu: "9.000", espacio: "Hasta 12 m²", ejemplo: "Oficina de 3 x 4", tono: 14 },
+  { btu: "12.000", espacio: "Hasta 18 m²", ejemplo: "Oficina de 4 x 4", tono: 32 },
   { btu: "18.000", espacio: "Hasta 26 m²", tono: 52 },
   { btu: "24.000", espacio: "Hasta 35 m²", tono: 74 },
   { btu: "36.000", espacio: "Hasta 50 m²", tono: 100 },
@@ -10,7 +10,7 @@ const tipos = [
   {
     nombre: "Inverter",
     texto:
-      "Baja la velocidad cuando el cuarto ya está frío, así que gasta menos luz y hace menos ruido. Conviene si lo prendes muchas horas al día.",
+      "Baja la velocidad cuando el espacio ya está frío, así que gasta menos luz y hace menos ruido. Conviene si lo prendes muchas horas al día.",
   },
   {
     nombre: "Tradicional",
@@ -19,7 +19,7 @@ const tipos = [
   {
     nombre: "Portátil",
     texto:
-      "No necesita unidad afuera, pero sí sacar el aire caliente por una ventana con su manguera. Sirve si vives en arriendo o no puedes abrir la pared. Para uso diario, un mini split enfría mejor y gasta menos.",
+      "No necesita unidad afuera, pero sí sacar el aire caliente por una ventana con su manguera. Sirve si el local es arrendado o no puedes abrir la pared. Para uso diario, un mini split enfría mejor y gasta menos.",
   },
 ];
 ---
@@ -27,7 +27,7 @@ const tipos = [
 <section id="guia-compra">
   <div id="btu">
     <h2>¿Cuántos BTU necesito?</h2>
-    <p>Los BTU son la fuerza del aire para enfriar. Esta guía es para Neiva, con techo de altura normal.</p>
+    <p>Los BTU son la fuerza del aire para enfriar. Esta guía es para clima cálido, con techo de altura normal.</p>
     <ul class="gc-btu">
       {
         capacidades.map(({ btu, espacio, ejemplo, tono }) => (
@@ -58,7 +58,7 @@ const tipos = [
     </ul>
     <p>
       También hacemos la <a href="/instalacion-aire-acondicionado-neiva">instalación</a> y el
-      <a href="/mantenimiento-aire-acondicionado-neiva">mantenimiento</a> en Neiva y el Huila.
+      <a href="/mantenimiento-aire-acondicionado-neiva">mantenimiento</a> en todo el país.
     </p>
   </div>
 </section>
