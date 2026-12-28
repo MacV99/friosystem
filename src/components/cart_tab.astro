@@ -266,7 +266,8 @@
     const total = totalEl ? totalEl.innerText : "Total: $0";
     let mensaje = `Hola AC FRIOSYSTEM!, quiero hacer un pedido:\n\n`;
     cart.forEach((item) => {
-      const p = products[item.product_id];
+      const p = buscarProducto(item.product_id);
+      if (!p) return;
       const pStr = p.price > 0 ? `$${p.price.toLocaleString("es-CO")}` : "Consultar precio";
       const tStr = p.price > 0 ? `$${(p.price * item.quantity).toLocaleString("es-CO")}` : "Consultar precio";
       mensaje += `- ${p.name} - ${pStr} x ${item.quantity} = ${tStr}\n`;

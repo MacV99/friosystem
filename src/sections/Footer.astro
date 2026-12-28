@@ -42,6 +42,7 @@ import Particles from "../components/Particles.astro";
   </div>
 
   <code>© copyright 2025 By MacV</code>
+  <a href="/panel" class="candado" rel="nofollow" aria-label="Administración"><i class="bi bi-lock"></i></a>
 </footer>
 
 <style>
@@ -103,11 +104,27 @@ import Particles from "../components/Particles.astro";
     border-bottom: solid 1px transparent;
   }
 
+  .candado {
+    padding: 14px;
+    margin: -14px 0 -20px;
+    opacity: 0.35;
+    transition: var(--transition);
+  }
+
+  .candado i {
+    font-size: 13px;
+    color: var(--clr-white);
+  }
+
   /* HOVER */
   @media (hover: hover) {
     .follow i:hover {
       color: var(--clr-white);
       background-color: var(--footer-hover-bg);
+    }
+
+    .candado:hover {
+      opacity: 1;
     }
   }
 </style>

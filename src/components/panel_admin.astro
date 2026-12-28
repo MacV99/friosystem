@@ -1,0 +1,987 @@
+---
+import FsToast from "./FsToast.astro";
+---
+
+<section id="panel">
+  <form id="pn-entrada" class="pn-entrada flex-column">
+    <i class="bi bi-shield-lock pn-entrada-icono"></i>
+    <h1>Panel</h1>
+    <input type="text" name="username" value="friosystem" autocomplete="username" hidden />
+    <label class="pn-campo">
+      <span>Clave</span>
+      <input type="password" id="pn-clave" autocomplete="current-password" required />
+    </label>
+    <p class="pn-error" id="pn-entrada-error" role="alert"></p>
+    <button type="submit" class="button1" id="pn-entrar">Entrar</button>
+  </form>
+
+  <div id="pn-contenido" class="pn-contenido" hidden>
+    <div class="pn-barra flex-row">
+      <h1>Panel</h1>
+      <div class="pn-pestanas flex-row">
+        <button type="button" class="button2 active" data-pestana="productos">Productos</button>
+        <button type="button" class="button2" data-pestana="tecnicos">Técnicos</button>
+      </div>
+      <button type="button" class="button2 pn-salir" id="pn-salir">Salir</button>
+    </div>
+    <p class="pn-nota">Los cambios se ven en la página en unos 5 minutos.</p>
+
+    <div id="pn-productos" class="pn-vista">
+      <div class="pn-herramientas flex-row">
+        <input type="search" id="pn-buscar" class="pn-entrada-texto" placeholder="Buscar producto..." aria-label="Buscar producto" autocomplete="off" />
+        <button type="button" class="button1" id="pn-nuevo"><i class="bi bi-plus-lg"></i> Nuevo producto</button>
+      </div>
+      <div id="pn-categorias" class="pn-categorias flex-row"></div>
+      <div id="pn-lista" class="pn-lista"></div>
+    </div>
+
+    <div id="pn-tecnicos" class="pn-vista" hidden>
+      <form id="pn-tecnico-nuevo" class="pn-herramientas flex-row">
+        <input type="text" id="pn-tecnico-nombre" class="pn-entrada-texto" placeholder="Nombre del técnico" aria-label="Nombre del técnico" autocomplete="off" maxlength="80" required />
+        <button type="submit" class="button1"><i class="bi bi-plus-lg"></i> Agregar</button>
+      </form>
+      <div id="pn-lista-tecnicos" class="pn-lista-tecnicos"></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="pn-ficha" class="pn-dialogo" aria-labelledby="pn-ficha-titulo">
+  <form id="pn-ficha-form" class="pn-ficha">
+    <div class="pn-ficha-cabeza flex-row">
+      <h2 id="pn-ficha-titulo">Producto</h2>
+      <button type="button" class="pn-cerrar flex-row" id="pn-ficha-cerrar" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="pn-ficha-cuerpo">
+      <div class="pn-campo">
+        <span>Fotos</span>
+        <div id="pn-fotos" class="pn-fotos flex-row"></div>
+        <input type="file" id="pn-foto-archivo" accept="image/*" multiple hidden />
+      </div>
+      <label class="pn-campo">
+        <span>Nombre</span>
+        <input type="text" id="pn-nombre" maxlength="160" autocomplete="off" required />
+      </label>
+      <div class="pn-doble">
+        <label class="pn-campo">
+          <span>Precio</span>
+          <input type="text" id="pn-precio" class="pn-dinero" inputmode="numeric" placeholder="Consultar precio" autocomplete="off" />
+        </label>
+        <label class="pn-campo">
+          <span>Precio anterior</span>
+          <input type="text" id="pn-anterior" class="pn-dinero" inputmode="numeric" placeholder="Sin oferta" autocomplete="off" />
+        </label>
+      </div>
+      <label class="pn-campo">
+        <span>Categoría</span>
+        <select id="pn-categoria" required></select>
+      </label>
+      <label class="pn-campo" id="pn-categoria-nueva-campo" hidden>
+        <span>Nombre de la categoría nueva</span>
+        <input type="text" id="pn-categoria-nueva" maxlength="40" autocomplete="off" />
+      </label>
+      <label class="pn-campo">
+        <span>Detalles</span>
+        <textarea id="pn-detalles" rows="6" maxlength="2000"></textarea>
+      </label>
+    </div>
+    <p class="pn-error pn-ficha-error" id="pn-ficha-error" role="alert"></p>
+    <div class="pn-ficha-pie flex-row" id="pn-pie-normal">
+      <button type="button" class="button2 pn-borrar" id="pn-ficha-borrar">Borrar</button>
+      <button type="submit" class="button1" id="pn-ficha-guardar">Guardar</button>
+    </div>
+    <div class="pn-ficha-pie flex-row" id="pn-pie-borrar" hidden>
+      <button type="button" class="button2" id="pn-borrar-no">Cancelar</button>
+      <button type="button" class="button1 pn-boton-rojo" id="pn-borrar-si">Sí, borrar</button>
+    </div>
+  </form>
+</dialog>
+
+<FsToast toastId="pn-toast" />
+
+<style is:global>
+  #panel {
+    justify-content: flex-start;
+    min-height: 80vh;
+    padding: 30px 16px 80px;
+  }
+  #panel > * {
+    max-width: 1100px;
+  }
+  #panel [hidden],
+  .pn-dialogo [hidden] {
+    display: none;
+  }
+  body:has(#panel) .whatsapp-float,
+  body:has(#panel) .icon-cart {
+    display: none;
+  }
+  html:has(.pn-dialogo[open]) {
+    overflow: hidden;
+  }
+
+  .pn-entrada {
+    width: min(360px, 100%);
+    margin-top: 30px;
+    padding: 34px 26px;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--clr-gray);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .pn-entrada-icono {
+    font-size: 34px;
+    color: var(--clr-primary);
+  }
+  .pn-entrada .button1 {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pn-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .pn-campo > span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--clr-dark2);
+  }
+  .pn-campo input,
+  .pn-campo select,
+  .pn-campo textarea,
+  .pn-entrada-texto,
+  .pn-tarjeta input,
+  .pn-tecnico input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--clr-dark);
+    background: #fff;
+    border: 1.5px solid var(--clr-gray);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .pn-campo textarea {
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .pn-campo input:focus,
+  .pn-campo select:focus,
+  .pn-campo textarea:focus,
+  .pn-entrada-texto:focus,
+  .pn-tarjeta input:focus,
+  .pn-tecnico input:focus {
+    border-color: var(--clr-primary);
+    box-shadow: var(--focus-ring);
+  }
+  .pn-error {
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-danger);
+  }
+  .pn-error:empty {
+    display: none;
+  }
+  #panel button:disabled,
+  .pn-dialogo button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+
+  .pn-contenido {
+    width: 100%;
+  }
+  .pn-barra {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pn-pestanas {
+    gap: 8px;
+    order: 3;
+    width: 100%;
+  }
+  .pn-pestanas .button2 {
+    flex: 1;
+  }
+  .pn-nota {
+    margin: 12px 0 18px;
+    font-size: 12px;
+  }
+  .pn-vista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pn-herramientas {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pn-herramientas .pn-entrada-texto {
+    flex: 1 1 220px;
+  }
+  .pn-herramientas .button1 {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 46px;
+  }
+  .pn-categorias {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+  }
+  .pn-categorias .button2 {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .pn-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 16px;
+  }
+  .pn-vacio {
+    grid-column: 1 / -1;
+    padding: 40px 0;
+    text-align: center;
+  }
+  .pn-silueta {
+    height: 372px;
+    background: var(--clr-gray);
+    border-radius: 18px;
+    animation: pn-latido 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes pn-latido {
+    to {
+      opacity: 0.45;
+    }
+  }
+  .pn-tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--clr-gray);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .pn-tarjeta-foto {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  .pn-tarjeta-foto img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    padding: 14px;
+    object-fit: contain;
+  }
+  .pn-tarjeta-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 14px;
+  }
+  .pn-tarjeta-categoria {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--clr-dark2);
+  }
+  .pn-tarjeta-nombre {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--clr-dark);
+  }
+  .pn-tarjeta .pn-campo > span {
+    font-size: 10px;
+  }
+  .pn-tarjeta input {
+    padding: 9px 10px;
+  }
+  .pn-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pn-tarjeta-botones {
+    gap: 8px;
+  }
+  .pn-tarjeta-botones > button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .pn-lista-tecnicos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pn-tecnico {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--clr-gray);
+    border-radius: 16px;
+  }
+  .pn-tecnico input {
+    flex: 1 1 160px;
+  }
+  .pn-tecnico button {
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+  .pn-tecnico:has(.button1:not([hidden])) input {
+    flex-basis: 100%;
+  }
+  .pn-tecnico:has(.button1:not([hidden])) button {
+    flex: 1;
+    justify-content: center;
+  }
+  .pn-borrar {
+    color: var(--clr-danger);
+  }
+
+  .pn-dialogo {
+    width: min(560px, calc(100% - 20px));
+    max-height: 94dvh;
+    margin: auto;
+    color: var(--clr-dark);
+    background: var(--clr-white);
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .pn-dialogo::backdrop {
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(6px);
+  }
+  .pn-ficha {
+    display: flex;
+    flex-direction: column;
+    max-height: 94dvh;
+  }
+  .pn-ficha-cabeza {
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--clr-primary);
+  }
+  .pn-ficha-cabeza h2 {
+    font-size: 14px;
+    color: #fff;
+  }
+  .pn-cerrar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .pn-ficha-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pn-ficha-error {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    background: var(--clr-modal-error);
+  }
+  .pn-ficha-pie {
+    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #fff;
+    border-top: 1px solid var(--clr-gray);
+  }
+  .pn-ficha-pie .button1 {
+    margin-left: auto;
+  }
+  .pn-ficha-pie button {
+    min-height: 44px;
+  }
+  .pn-fotos {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .pn-foto {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    background: #fff;
+    border: 1px solid var(--clr-gray);
+    border-radius: 14px;
+  }
+  .pn-foto img {
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    object-fit: contain;
+  }
+  .pn-foto-quitar {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+    color: #fff;
+    background: var(--clr-danger);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .pn-foto-agregar {
+    width: 92px;
+    height: 92px;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--clr-dark2);
+    background: transparent;
+    border: 2px dashed var(--clr-gray);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .pn-foto-agregar i {
+    font-size: 20px;
+  }
+  .pn-boton-rojo {
+    background-color: var(--clr-danger);
+  }
+
+  @media (hover: hover) {
+    .pn-boton-rojo:hover {
+      background-color: var(--clr-danger);
+    }
+    .pn-foto-agregar:hover {
+      border-color: var(--clr-primary);
+    }
+  }
+
+  @media (min-width: 750px) {
+    .pn-tecnico:has(.button1:not([hidden])) input {
+      flex-basis: 160px;
+    }
+    .pn-tecnico:has(.button1:not([hidden])) button {
+      flex: 0 0 auto;
+    }
+    .pn-pestanas {
+      order: 0;
+      width: auto;
+    }
+    .pn-categorias {
+      flex-wrap: wrap;
+    }
+    .pn-herramientas .button1 {
+      flex: 0 0 auto;
+    }
+  }
+</style>
+
+<script>
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbzO7TUz_kLC2dQBo4p-su7O0ltJ2NMoX8H7JbXXey6FUwNEe60XOIkw9K4UDbhLmzpX/exec";
+  const TOKEN_KEY = "fs_panel_token";
+  const SIN_FOTO = "/img/branding/icon.png";
+  const TODAS = "TODOS";
+  const NUEVA = "__nueva__";
+  const FOTOS_MAX = 8;
+  const FOTO_LADO = 1200;
+
+  const $ = (id) => document.getElementById(id);
+  const estado = { productos: [], tecnicos: [], categoria: TODAS, busqueda: "", abierto: null, fotos: [] };
+  let ocupado = false;
+
+  const crear = (etiqueta, clase = "", texto = "") => {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  };
+  const normalizar = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const aNumero = (t) => {
+    const d = String(t ?? "").replace(/\D/g, "");
+    return d ? Number(d) : null;
+  };
+  const aDinero = (n) => (n ? n.toLocaleString("es-CO") : "");
+
+  let avisoReloj;
+  function avisar(mensaje, icono = "✅") {
+    clearTimeout(avisoReloj);
+    $("pn-toast-icon").textContent = icono;
+    $("pn-toast-msg").textContent = mensaje;
+    $("pn-toast").classList.add("fs-toast-visible");
+    avisoReloj = setTimeout(() => $("pn-toast").classList.remove("fs-toast-visible"), 3200);
+  }
+
+  function leerToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    } catch {
+      return "";
+    }
+  }
+  function ponerToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  async function pedir(accion, extra = {}) {
+    let json;
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ ...extra, accion, token: leerToken() }),
+      });
+      json = await res.json();
+    } catch {
+      throw new Error("No hay conexión. Revisa el internet e intenta de nuevo.");
+    }
+    if (json.sesion === false) {
+      cerrarSesion();
+      $("pn-entrada-error").textContent = json.error;
+    }
+    if (!json.ok) throw new Error(json.error || "No se pudo guardar.");
+    return json;
+  }
+
+  async function cambiar(accion, extra, boton, mensaje) {
+    if (ocupado) {
+      avisar("Espera, estoy guardando lo anterior", "⏳");
+      return "ocupado";
+    }
+    ocupado = true;
+    const texto = boton.innerHTML;
+    boton.style.minWidth = `${boton.offsetWidth}px`;
+    boton.disabled = true;
+    boton.textContent = "Guardando...";
+    try {
+      recibir(await pedir(accion, extra));
+      avisar(mensaje);
+      return "";
+    } catch (err) {
+      avisar(err.message, "❌");
+      return err.message;
+    } finally {
+      ocupado = false;
+      boton.disabled = false;
+      boton.innerHTML = texto;
+      boton.style.minWidth = "";
+    }
+  }
+
+  function recibir(json) {
+    const pendientes = new Map();
+    document.querySelectorAll(".pn-tarjeta.pn-cambiada").forEach((t) => {
+      const [precio, anterior] = t.querySelectorAll("input");
+      pendientes.set(t.dataset.id, [precio.value, anterior.value]);
+    });
+    estado.productos = json.productos;
+    estado.tecnicos = json.tecnicos;
+    pintarTodo(pendientes);
+  }
+
+  function pintarTodo(pendientes) {
+    pintarCategorias();
+    pintarProductos(pendientes);
+    pintarTecnicos();
+  }
+
+  function mostrarPanel(dentro) {
+    $("pn-entrada").hidden = dentro;
+    $("pn-contenido").hidden = !dentro;
+  }
+
+  function cerrarSesion() {
+    ponerToken("");
+    if ($("pn-ficha").open) $("pn-ficha").close();
+    mostrarPanel(false);
+  }
+
+  async function abrirPanel() {
+    mostrarPanel(true);
+    $("pn-lista").replaceChildren(...Array.from({ length: 8 }, () => crear("div", "pn-silueta")));
+    try {
+      recibir(await pedir("datos"));
+    } catch (err) {
+      $("pn-lista").replaceChildren(crear("p", "pn-vacio", err.message));
+    }
+  }
+
+  $("pn-entrada").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const boton = $("pn-entrar");
+    $("pn-entrada-error").textContent = "";
+    boton.disabled = true;
+    boton.textContent = "Entrando...";
+    try {
+      const json = await pedir("entrar", { clave: $("pn-clave").value });
+      ponerToken(json.token);
+      $("pn-clave").value = "";
+      await abrirPanel();
+    } catch (err) {
+      $("pn-entrada-error").textContent = err.message;
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Entrar";
+    }
+  });
+
+  $("pn-salir").addEventListener("click", cerrarSesion);
+
+  document.querySelectorAll("[data-pestana]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      document.querySelectorAll("[data-pestana]").forEach((b) => b.classList.toggle("active", b === boton));
+      $("pn-productos").hidden = boton.dataset.pestana !== "productos";
+      $("pn-tecnicos").hidden = boton.dataset.pestana !== "tecnicos";
+    });
+  });
+
+  const categorias = () => [...new Set(estado.productos.map((p) => p.categoria).filter(Boolean))];
+
+  function pintarCategorias() {
+    const lista = [TODAS, ...categorias()];
+    if (!lista.includes(estado.categoria)) estado.categoria = TODAS;
+    $("pn-categorias").replaceChildren(
+      ...lista.map((c) => {
+        const b = crear("button", "button2" + (c === estado.categoria ? " active" : ""), c);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          estado.categoria = c;
+          pintarCategorias();
+          pintarProductos();
+        });
+        return b;
+      }),
+    );
+  }
+
+  function ponerFoto(img, url) {
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = SIN_FOTO;
+    };
+    img.src = url || SIN_FOTO;
+  }
+
+  function campoDinero(titulo, valor, vacio) {
+    const etiqueta = crear("label", "pn-campo");
+    const input = crear("input", "pn-dinero");
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.autocomplete = "off";
+    input.placeholder = vacio;
+    input.value = aDinero(valor);
+    etiqueta.append(crear("span", "", titulo), input);
+    return { etiqueta, input };
+  }
+
+  function tarjeta(p, pendiente) {
+    const caja = crear("article", "pn-tarjeta");
+    caja.dataset.id = p.id;
+
+    const foto = crear("button", "pn-tarjeta-foto");
+    foto.type = "button";
+    foto.setAttribute("aria-label", "Editar " + p.nombre);
+    const img = crear("img");
+    img.alt = "";
+    img.loading = "lazy";
+    ponerFoto(img, p.fotos[0]);
+    foto.append(img);
+    foto.addEventListener("click", () => abrirFicha(p));
+
+    const precio = campoDinero("Precio", p.precio, "Consultar");
+    const anterior = campoDinero("Antes", p.anterior, "Sin oferta");
+    const precios = crear("div", "pn-doble");
+    precios.append(precio.etiqueta, anterior.etiqueta);
+
+    const editar = crear("button", "button2", "Editar");
+    editar.type = "button";
+    editar.addEventListener("click", () => abrirFicha(p));
+    const guardar = crear("button", "button1", "Guardar");
+    guardar.type = "button";
+    guardar.hidden = true;
+    const botones = crear("div", "pn-tarjeta-botones flex-row");
+    botones.append(editar, guardar);
+
+    const revisar = () => {
+      const cambio = aNumero(precio.input.value) !== (p.precio || null) || aNumero(anterior.input.value) !== (p.anterior || null);
+      guardar.hidden = !cambio;
+      caja.classList.toggle("pn-cambiada", cambio);
+    };
+    precios.addEventListener("input", revisar);
+    if (pendiente) {
+      [precio.input.value, anterior.input.value] = pendiente;
+      revisar();
+    }
+    const guardarPrecios = () => {
+      if (guardar.hidden) return;
+      const producto = { ...p, precio: aNumero(precio.input.value), anterior: aNumero(anterior.input.value) };
+      caja.classList.remove("pn-cambiada");
+      cambiar("guardarProducto", { producto }, guardar, "Precio guardado").then((error) => {
+        if (error) revisar();
+      });
+    };
+    guardar.addEventListener("click", guardarPrecios);
+    precios.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") guardarPrecios();
+    });
+
+    const cuerpo = crear("div", "pn-tarjeta-cuerpo");
+    cuerpo.append(
+      crear("span", "pn-tarjeta-categoria", p.categoria || "SIN CATEGORÍA"),
+      crear("p", "pn-tarjeta-nombre", p.nombre),
+      precios,
+      botones,
+    );
+    caja.append(foto, cuerpo);
+    return caja;
+  }
+
+  function pintarProductos(pendientes = new Map()) {
+    const buscado = normalizar(estado.busqueda);
+    const lista = estado.productos.filter(
+      (p) => (estado.categoria === TODAS || p.categoria === estado.categoria) && normalizar(p.nombre).includes(buscado),
+    );
+    if (!lista.length) {
+      $("pn-lista").replaceChildren(crear("p", "pn-vacio", "No hay productos aquí."));
+      return;
+    }
+    $("pn-lista").replaceChildren(...lista.map((p) => tarjeta(p, pendientes.get(p.id))));
+  }
+
+  $("pn-buscar").addEventListener("input", (e) => {
+    estado.busqueda = e.target.value;
+    pintarProductos();
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.classList?.contains("pn-dinero")) e.target.value = aDinero(aNumero(e.target.value));
+  });
+
+  function abrirFicha(p) {
+    estado.abierto = p;
+    estado.fotos = p ? [...p.fotos] : [];
+    $("pn-ficha-titulo").textContent = p ? "Editar producto" : "Nuevo producto";
+    $("pn-ficha-error").textContent = "";
+    $("pn-nombre").value = p?.nombre || "";
+    $("pn-precio").value = aDinero(p?.precio);
+    $("pn-anterior").value = aDinero(p?.anterior);
+    $("pn-detalles").value = p?.detalles || "";
+    $("pn-ficha-borrar").hidden = !p;
+    preguntarBorrar(false);
+    const elegida = p?.categoria || (estado.categoria === TODAS ? "" : estado.categoria);
+    const vacia = new Option("Elegir...", "");
+    $("pn-categoria").replaceChildren(
+      vacia,
+      ...categorias().map((c) => new Option(c, c)),
+      new Option("+ Categoría nueva", NUEVA),
+    );
+    $("pn-categoria").value = elegida;
+    $("pn-categoria-nueva").value = "";
+    verCategoriaNueva();
+    pintarFotos();
+    $("pn-ficha").showModal();
+  }
+
+  function verCategoriaNueva() {
+    const nueva = $("pn-categoria").value === NUEVA;
+    $("pn-categoria-nueva-campo").hidden = !nueva;
+    $("pn-categoria-nueva").required = nueva;
+  }
+  $("pn-categoria").addEventListener("change", verCategoriaNueva);
+
+  function pintarFotos() {
+    const cajas = estado.fotos.map((url, i) => {
+      const caja = crear("div", "pn-foto");
+      const img = crear("img");
+      img.alt = "Foto " + (i + 1);
+      ponerFoto(img, url);
+      const quitar = crear("button", "pn-foto-quitar flex-row");
+      quitar.type = "button";
+      quitar.setAttribute("aria-label", "Quitar foto " + (i + 1));
+      quitar.append(crear("i", "bi bi-x-lg"));
+      quitar.addEventListener("click", () => {
+        estado.fotos.splice(i, 1);
+        pintarFotos();
+      });
+      caja.append(img, quitar);
+      return caja;
+    });
+    if (estado.fotos.length < FOTOS_MAX) {
+      const agregar = crear("button", "pn-foto-agregar flex-column");
+      agregar.type = "button";
+      agregar.append(crear("i", "bi bi-camera"), crear("span", "", "Agregar"));
+      agregar.addEventListener("click", () => $("pn-foto-archivo").click());
+      cajas.push(agregar);
+    }
+    $("pn-fotos").replaceChildren(...cajas);
+  }
+
+  async function achicarFoto(archivo) {
+    const imagen = await createImageBitmap(archivo);
+    const escala = Math.min(1, FOTO_LADO / Math.max(imagen.width, imagen.height));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = Math.max(1, Math.round(imagen.width * escala));
+    lienzo.height = Math.max(1, Math.round(imagen.height * escala));
+    const pincel = lienzo.getContext("2d");
+    pincel.fillStyle = "#fff";
+    pincel.fillRect(0, 0, lienzo.width, lienzo.height);
+    pincel.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+    return lienzo.toDataURL("image/jpeg", 0.85);
+  }
+
+  $("pn-foto-archivo").addEventListener("change", async (e) => {
+    const archivos = [...e.target.files];
+    e.target.value = "";
+    const abierto = estado.fotos;
+    for (const archivo of archivos) {
+      if (abierto.length >= FOTOS_MAX) break;
+      try {
+        abierto.push(await achicarFoto(archivo));
+      } catch {
+        $("pn-ficha-error").textContent = "Esa foto no se pudo abrir.";
+      }
+    }
+    if (abierto === estado.fotos) pintarFotos();
+  });
+
+  $("pn-nuevo").addEventListener("click", () => abrirFicha(null));
+  $("pn-ficha-cerrar").addEventListener("click", () => {
+    if (!ocupado) $("pn-ficha").close();
+  });
+  $("pn-ficha").addEventListener("cancel", (e) => {
+    if (e.target === $("pn-ficha") && ocupado) e.preventDefault();
+  });
+
+  $("pn-ficha-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("pn-ficha-error").textContent = "";
+    const elegida = $("pn-categoria").value;
+    const producto = {
+      id: estado.abierto?.id || "",
+      nombre: $("pn-nombre").value,
+      precio: aNumero($("pn-precio").value),
+      anterior: aNumero($("pn-anterior").value),
+      categoria: elegida === NUEVA ? $("pn-categoria-nueva").value : elegida,
+      detalles: $("pn-detalles").value,
+      fotos: estado.fotos,
+    };
+    const error = await cambiar("guardarProducto", { producto }, $("pn-ficha-guardar"), "Producto guardado");
+    if (error) $("pn-ficha-error").textContent = error === "ocupado" ? "" : error;
+    else $("pn-ficha").close();
+  });
+
+  function preguntarBorrar(si) {
+    $("pn-pie-normal").hidden = si;
+    $("pn-pie-borrar").hidden = !si;
+  }
+  $("pn-ficha-borrar").addEventListener("click", () => {
+    preguntarBorrar(true);
+    $("pn-borrar-no").focus();
+  });
+  $("pn-borrar-no").addEventListener("click", () => {
+    if (!ocupado) preguntarBorrar(false);
+  });
+  $("pn-borrar-si").addEventListener("click", async () => {
+    const error = await cambiar("borrarProducto", { id: estado.abierto.id }, $("pn-borrar-si"), "Producto borrado");
+    if (error) $("pn-ficha-error").textContent = error === "ocupado" ? "" : error;
+    else $("pn-ficha").close();
+  });
+
+  function pintarTecnicos() {
+    $("pn-lista-tecnicos").replaceChildren(
+      ...estado.tecnicos.map((nombre) => {
+        const fila = crear("form", "pn-tecnico flex-row");
+        const input = crear("input");
+        input.type = "text";
+        input.value = nombre;
+        input.maxLength = 80;
+        input.required = true;
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", "Nombre de " + nombre);
+        const guardar = crear("button", "button1", "Guardar");
+        guardar.type = "submit";
+        guardar.hidden = true;
+        const borrar = crear("button", "button2 pn-borrar", "Borrar");
+        borrar.type = "button";
+        input.addEventListener("input", () => {
+          guardar.hidden = input.value.trim() === nombre;
+        });
+        fila.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!guardar.hidden) cambiar("guardarTecnico", { anterior: nombre, nombre: input.value }, guardar, "Técnico guardado");
+        });
+        const cancelar = crear("button", "button2", "Cancelar");
+        cancelar.type = "button";
+        const seguro = crear("button", "button1 pn-boton-rojo", "Sí, borrar");
+        seguro.type = "button";
+        const preguntar = (si) => {
+          borrar.hidden = si;
+          cancelar.hidden = !si;
+          seguro.hidden = !si;
+        };
+        preguntar(false);
+        borrar.addEventListener("click", () => {
+          preguntar(true);
+          cancelar.focus();
+        });
+        cancelar.addEventListener("click", () => preguntar(false));
+        seguro.addEventListener("click", async () => {
+          if (await cambiar("borrarTecnico", { nombre }, seguro, "Técnico borrado")) preguntar(false);
+        });
+        fila.append(input, guardar, borrar, cancelar, seguro);
+        return fila;
+      }),
+    );
+  }
+
+  $("pn-tecnico-nuevo").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const boton = e.currentTarget.querySelector("button");
+    const error = await cambiar("guardarTecnico", { nombre: $("pn-tecnico-nombre").value }, boton, "Técnico agregado");
+    if (!error) $("pn-tecnico-nombre").value = "";
+  });
+
+  if (leerToken()) abrirPanel();
+</script>

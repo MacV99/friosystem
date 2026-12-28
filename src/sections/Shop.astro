@@ -223,7 +223,17 @@ import SectionHeader from "../components/SectionHeader.astro";
   let currentProductIndex = null;
 
   // Utils
-  const cleanImagePath = (path) => (path ? path.trim() : "");
+  const cleanImagePath = (path) => (path ? path.trim() : "") || "/img/branding/icon.png";
+  const ponerFoto = (img, path) => {
+    const url = cleanImagePath(path);
+    if (url.includes("googleusercontent.com")) img.referrerPolicy = "no-referrer";
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = cleanImagePath("");
+    };
+    img.src = url;
+  };
+  const buscarProducto = (clave) => products.find((p) => p.clave === clave);
   const normalizeText = (text) =>
     text
       .toLowerCase()
@@ -276,14 +286,13 @@ import SectionHeader from "../components/SectionHeader.astro";
       const tpl = document.getElementById("product-card-tpl");
 
       filteredList.forEach((product, i) => {
-        const idx = products.indexOf(product);
         const node = tpl.content.firstElementChild.cloneNode(true);
 
-        node.dataset.id = idx;
+        node.dataset.id = product.clave;
         node.style.animationDelay = `${i * 0.06}s`;
 
         const img = node.querySelector("img");
-        img.src = cleanImagePath(product.images[0]);
+        ponerFoto(img, product.images[0]);
         img.alt = product.name;
 
         node.querySelector(".product-name").textContent = product.name;
@@ -314,16 +323,17 @@ import SectionHeader from "../components/SectionHeader.astro";
           imagesContainer.innerHTML = "";
           product.images.forEach((imgPath) => {
             const im = document.createElement("img");
-            im.src = cleanImagePath(imgPath);
+            ponerFoto(im, imgPath);
             im.alt = product.name;
             imagesContainer.appendChild(im);
           });
 
           $viewProduct.querySelector(".name").textContent = product.name;
-          $viewProduct.querySelector(".details").innerHTML =
-            product.details.replace(/\n/g, "<br>");
+          const detalles = $viewProduct.querySelector(".details");
+          detalles.style.whiteSpace = "pre-line";
+          detalles.textContent = product.details;
           $viewProduct.style.display = "flex";
-          currentProductIndex = idx;
+          currentProductIndex = product.clave;
         });
 
         fragment.appendChild(node);
@@ -387,7 +397,7 @@ import SectionHeader from "../components/SectionHeader.astro";
     const fragment = document.createDocumentFragment();
 
     cart.forEach((item) => {
-      const product = products[item.product_id];
+      const product = buscarProducto(item.product_id);
       if (!product) return;
 
       const itemTotal = product.price * item.quantity;
@@ -399,15 +409,18 @@ import SectionHeader from "../components/SectionHeader.astro";
       newItem.dataset.id = item.product_id;
       newItem.innerHTML = `
         <div class="image flex-row">
-          <img src="${cleanImagePath(product.images[0])}" alt="${product.name}">
+          <img alt="">
         </div>
-        <div class="name">${product.name}</div>
+        <div class="name"></div>
         <div class="totalPrice">$${itemTotal.toLocaleString("es-CO")}</div>
         <div class="quantity flex-row">
           <span class="minus"><i class="bi bi-dash"></i></span>
           <span>${item.quantity}</span>
           <span class="plus"><i class="bi bi-plus"></i></span>
         </div>`;
+      ponerFoto(newItem.querySelector("img"), product.images[0]);
+      newItem.querySelector("img").alt = product.name;
+      newItem.querySelector(".name").textContent = product.name;
       fragment.appendChild(newItem);
     });
 
@@ -488,6 +501,36 @@ import SectionHeader from "../components/SectionHeader.astro";
     return d ? Number(d) : null;
   };
 
+  const leerCatalogo = (head, rows, iNom, iPre, iAnt) => {
+    const iCat = head.findIndex((h) => h.includes("categoria"));
+    const iDet = head.findIndex((h) => h.includes("detalle"));
+    const iFot = head.findIndex((h) => h.includes("foto"));
+    if (iCat < 0 || iDet < 0 || iFot < 0) return null;
+    const catalogo = {};
+    rows.forEach((r) => {
+      const name = String(r[iNom] || "").trim();
+      if (!name) return;
+      const categoria = String(r[iCat] || "").trim() || "#OTROS";
+      (catalogo[categoria] ||= []).push({
+        name,
+        price: aNumero(r[iPre]) ?? 0,
+        originalPrice: iAnt >= 0 ? aNumero(r[iAnt]) : null,
+        details: String(r[iDet] || "").trim(),
+        images: String(r[iFot] || "").split(/\s+/).filter(Boolean),
+      });
+    });
+    return Object.keys(catalogo).length ? catalogo : null;
+  };
+
+  const ponerClaves = (lista) => {
+    const vistos = {};
+    lista.forEach((p) => {
+      const base = normNombre(p.name);
+      vistos[base] = (vistos[base] || 0) + 1;
+      p.clave = vistos[base] > 1 ? `${base} #${vistos[base]}` : base;
+    });
+  };
+
   const cargarPrecios = async () => {
     if (!PRECIOS_CSV_URL) return null;
     const ctrl = new AbortController();
@@ -507,7 +550,7 @@ import SectionHeader from "../components/SectionHeader.astro";
         const nom = normNombre(r[iNom]);
         if (nom) mapa.set(nom, { price: aNumero(r[iPre]), originalPrice: iAnt >= 0 ? aNumero(r[iAnt]) : null });
       });
-      return mapa;
+      return { mapa, catalogo: leerCatalogo(head, rows, iNom, iPre, iAnt) };
     } catch {
       return null;
     } finally {
@@ -527,20 +570,27 @@ import SectionHeader from "../components/SectionHeader.astro";
 
   // Init
   const initApp = () => {
-    Promise.all([
-      fetch("/JSON/products.json").then((response) => response.json()),
-      cargarPrecios(),
-    ])
-      .then(([data, precios]) => {
-        aplicarPrecios(data, precios);
+    cargarPrecios()
+      .then(async (hoja) => {
+        if (hoja?.catalogo) return { data: hoja.catalogo, deHoja: true };
+        const data = await fetch("/JSON/products.json").then((response) => response.json());
+        aplicarPrecios(data, hoja?.mapa);
+        return { data, deHoja: false };
+      })
+      .then(({ data, deHoja }) => {
         allProductsByCategory = data;
         products = Object.values(data).flat();
+        ponerClaves(products);
         renderCategoryButtons();
         addDataToHTML();
 
         const storedCart = localStorage.getItem("cart");
         if (storedCart) {
           cart = JSON.parse(storedCart);
+          if (deHoja) {
+            cart = cart.filter((item) => buscarProducto(item.product_id));
+            addCartToMemory();
+          }
           addCartToHTML();
         }
 
