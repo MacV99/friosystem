@@ -18,7 +18,7 @@ const corta = baja || !title;
 const ruta = Astro.url.pathname.replace(/\/$/, "");
 const accesos = [
   { nombre: "Venta", detalle: "Equipos y precios", icono: "box-seam", href: "/tienda" },
-  { nombre: "Instalación", detalle: "Casas y empresas", icono: "fan", href: "/instalacion-aire-acondicionado-neiva" },
+  { nombre: "Instalación", detalle: "Empresas e industria", icono: "fan", href: "/instalacion-aire-acondicionado-neiva" },
   { nombre: "Mantenimiento", detalle: "Todas las marcas", icono: "tools", href: "/mantenimiento-aire-acondicionado-neiva" },
 ].filter(({ href }) => href !== ruta);
 ---
