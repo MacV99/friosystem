@@ -54,8 +54,8 @@
   #contacto {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    padding: 72px max(24px, calc((100% - 1080px) / 2));
+    gap: 24px;
+    padding: 50px max(24px, calc((100% - 1080px) / 2));
     background: #f4f6f8;
   }
 
@@ -64,22 +64,23 @@
   }
 
   h2 {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
     padding-left: 0;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .con-whatsapp {
     position: relative;
     display: block;
-    padding: 30px 90px 30px 24px;
+    padding: 18px 70px 18px 20px;
     color: var(--clr-primary);
     background: #25d366;
-    border-radius: 22px;
+    border-radius: 16px;
     overflow: hidden;
   }
 
@@ -87,8 +88,8 @@
     position: relative;
     z-index: 1;
     display: block;
-    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-    font-weight: 800;
+    font-size: 1.27rem;
+    font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.5px;
   }
@@ -98,10 +99,10 @@
     top: 50%;
     right: 24px;
     z-index: 1;
-    width: 46px;
-    height: 46px;
-    margin-top: -23px;
-    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
+    font-size: 16px;
     color: #fff;
     background: var(--clr-primary);
     border-radius: 50%;
@@ -112,7 +113,7 @@
     position: absolute;
     right: 40px;
     bottom: -50px;
-    font-size: 170px;
+    font-size: 120px;
     line-height: 1;
     color: #fff;
     opacity: 0.25;
@@ -120,15 +121,15 @@
   }
 
   dl {
-    margin-top: 20px;
+    margin-top: 12px;
   }
 
   dl > div {
     display: grid;
     grid-template-columns: 78px minmax(0, 1fr);
     gap: 12px;
-    font-size: 0.95rem;
-    padding: 14px 0;
+    font-size: 0.98rem;
+    padding: 10px 0;
     border-top: 1px solid var(--clr-gray);
   }
 
@@ -158,10 +159,10 @@
   iframe {
     display: block;
     width: 100%;
-    height: 360px;
+    height: 280px;
     background: var(--clr-gray);
     border: none;
-    border-radius: 22px;
+    border-radius: 16px;
   }
 
   @media (hover: hover) {
@@ -182,18 +183,18 @@
   @media (min-width: 900px) {
     #contacto {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 56px;
-      padding-block: 88px;
+      gap: 40px;
+      padding-block: 64px;
     }
 
     dl > div {
       grid-template-columns: 96px minmax(0, 1fr);
-      font-size: 1rem;
+      font-size: 1.01rem;
     }
 
     iframe {
       height: 100%;
-      min-height: 460px;
+      min-height: 320px;
     }
   }
 </style>

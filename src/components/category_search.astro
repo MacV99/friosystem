@@ -1,67 +1,160 @@
----
-// Selector de Categoría + Buscador — HTML/CSS únicamente (lógica en Shop.astro)
----
-
 <div class="category-search">
-  <div class="category-buttons" id="category-buttons"></div>
-  <div class="search-bar">
-    <i class="bi bi-search search-icon"></i>
-    <input type="text" id="search-input" placeholder="Buscar productos..." autocomplete="off" />
+  <div class="cs-fila">
+    <label class="search-bar">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar"
+        aria-label="Buscar equipos"
+        autocomplete="off"
+      />
+    </label>
+    <a
+      class="cs-oferta"
+      href="https://wa.me/573107751017?text=Hola%2C%20quiero%20información%20sobre%20la%20oferta%20del%20día"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+      Oferta del día
+    </a>
   </div>
+  <div class="category-buttons" id="category-buttons" role="group" aria-label="Tipo de equipo"></div>
 </div>
 
-<style is:inline>
+<style is:global>
   .category-search {
-    width: 100%;
-    max-width: 900px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 8px;
+    gap: 10px;
+    width: 100%;
   }
 
-  /* ── BOTONES DE CATEGORÍA ── */
-  .category-buttons {
+  .cs-fila {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    justify-content: center;
   }
 
-  /* ── BUSCADOR ── */
   .search-bar {
     position: relative;
-    width: 100%;
-    max-width: 380px;
+    flex: 1;
+    min-width: 0;
   }
-  .search-icon {
+
+  .search-bar i {
     position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--clr-dark2);
-    font-size: 14px;
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    font-size: 15px;
+    color: var(--clr-primary);
     pointer-events: none;
   }
+
   .search-bar input {
     width: 100%;
-    padding: 11px 14px 11px 40px;
-    border: 1.5px solid var(--clr-gray);
-    border-radius: 14px;
-    font-size: 13px;
+    height: 44px;
+    padding: 0 6px 0 40px;
+    font-size: 1rem;
     font-weight: 500;
+    color: var(--clr-primary);
     background: #fff;
-    color: var(--clr-dark);
+    border: 0;
+    border-radius: 50px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+
   .search-bar input:focus {
-    border-color: var(--clr-primary);
-    box-shadow: var(--focus-ring);
+    box-shadow: 0 0 0 3px var(--clr-accent);
   }
+
   .search-bar input::placeholder {
-    color: #bbb;
-    font-weight: 400;
+    color: #66727a;
+    opacity: 1;
+  }
+
+  .cs-oferta {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--clr-primary);
+    background: #25d366;
+    border-radius: 50px;
+  }
+
+  .cs-oferta i {
+    display: none;
+  }
+
+  .cs-oferta:focus-visible,
+  .category-buttons .button2:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: -3px;
+  }
+
+  .category-buttons {
+    display: flex;
+    gap: 6px;
+    min-height: 38px;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category-buttons .button2 {
+    flex: none;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--clr-primary);
+    background: #fff;
+    border: 0;
+    border-radius: 50px;
+  }
+
+  .category-buttons .button2.active {
+    color: #fff;
+    background: var(--clr-primary);
+  }
+
+  @media (hover: hover) {
+    .category-buttons .button2:not(.active):hover {
+      color: var(--clr-primary);
+      background: var(--clr-primary-light);
+    }
+  }
+
+  @media (min-width: 750px) {
+    .cs-oferta {
+      padding: 0 20px;
+      font-size: 0.92rem;
+    }
+
+    .cs-oferta i {
+      display: flex;
+    }
+
+    .category-buttons {
+      flex-wrap: wrap;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .category-buttons .button2 {
+      padding: 0 12px;
+      height: 34px;
+      font-size: 0.84rem;
+    }
   }
 </style>

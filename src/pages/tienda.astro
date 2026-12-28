@@ -2,7 +2,7 @@
 import Layout1 from "../layouts/Layout1.astro";
 import Shop from "../sections/Shop.astro";
 import Hero from "../sections/Hero.astro";
-import Guia from "../sections/Guia.astro";
+import GuiaCompra from "../sections/GuiaCompra.astro";
 ---
 
 <Layout1
@@ -12,58 +12,9 @@ import Guia from "../sections/Guia.astro";
   <Hero
     title="Venta de aires acondicionados en Neiva"
     subtitle="Inverter, tradicionales y portátiles · Mabe y LG"
+    baja
   />
   <Shop />
 
-  <Guia>
-    <div id="btu">
-      <h2>¿Cuántos BTU necesito?</h2>
-      <p>
-        Los BTU son la fuerza del aire para enfriar. Esta tabla sirve de guía
-        para Neiva, con techo de altura normal:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Tamaño del espacio</th><th>Capacidad</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Hasta 12 m² (cuarto de 3 x 4)</td><td>9.000 BTU</td></tr>
-          <tr><td>Hasta 18 m² (cuarto de 4 x 4)</td><td>12.000 BTU</td></tr>
-          <tr><td>Hasta 26 m²</td><td>18.000 BTU</td></tr>
-          <tr><td>Hasta 35 m²</td><td>24.000 BTU</td></tr>
-          <tr><td>Hasta 50 m²</td><td>36.000 BTU</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Si le pega el sol de la tarde, el techo es alto o entra mucha gente,
-        sube a la siguiente capacidad.
-      </p>
-    </div>
-
-    <div>
-      <h2>¿Aire inverter o tradicional?</h2>
-      <p>
-        El inverter baja la velocidad cuando el cuarto ya está frío, así que
-        gasta menos luz y hace menos ruido. Conviene si lo prendes muchas horas
-        al día. El tradicional cuesta menos al comprarlo y sirve para sitios de
-        poco uso.
-      </p>
-    </div>
-
-    <div>
-      <h2>¿Y un aire portátil?</h2>
-      <p>
-        El portátil no necesita unidad afuera, pero sí sacar el aire caliente
-        por una ventana con su manguera. Sirve si vives en arriendo o no puedes
-        abrir la pared. Para uso diario, un mini split enfría mejor y gasta
-        menos.
-      </p>
-      <p>
-        También hacemos la
-        <a href="/instalacion-aire-acondicionado-neiva">instalación</a> y el
-        <a href="/mantenimiento-aire-acondicionado-neiva">mantenimiento</a> en
-        Neiva y el Huila.
-      </p>
-    </div>
-  </Guia>
+  <GuiaCompra />
 </Layout1>

@@ -1,6 +1,6 @@
 <section id="nosotros">
   <div class="nos-texto">
-    <h2>Quiénes<br />somos</h2>
+    <h2>Quiénes somos</h2>
     <p class="nos-frase">
       Empresa huilense de aire acondicionado, ventilación y refrigeración desde
       2011.
@@ -44,47 +44,49 @@
 
   .nos-texto {
     width: 100%;
-    padding: 72px 24px 56px;
+    padding: 50px 24px 32px;
   }
 
   h2 {
-    margin-bottom: 28px;
+    margin-bottom: 16px;
     padding-left: 0;
-    font-size: clamp(2.7rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .nos-texto p {
-    font-size: 1rem;
+    font-size: 1.01rem;
     line-height: 1.6;
   }
 
   .nos-texto .nos-frase {
-    margin-bottom: 16px;
-    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-size: 1.14rem;
     font-weight: 600;
     line-height: 1.4;
     color: var(--clr-primary);
   }
 
   ul {
-    margin-top: 24px;
+    margin-top: 16px;
   }
 
   li {
-    padding: 14px 0;
+    padding: 10px 0;
     font-weight: 600;
     color: var(--clr-primary);
     border-top: 1px solid var(--clr-gray);
+    font-size: 1.01rem;
   }
 
   figure {
     position: relative;
     width: 100%;
-    height: 480px;
+    height: 320px;
     overflow: hidden;
     background: var(--clr-primary);
   }
@@ -100,8 +102,8 @@
   figcaption {
     position: absolute;
     inset: auto 0 0;
-    padding: 120px 24px 32px;
-    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    padding: 80px 24px 20px;
+    font-size: 1.22rem;
     font-weight: 700;
     line-height: 1.2;
     text-wrap: balance;
@@ -131,8 +133,8 @@
   @media (min-width: 750px) {
     #nosotros {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(32px, 5vw, 72px);
-      padding: 88px max(24px, calc((100% - 1080px) / 2));
+      gap: clamp(28px, 4vw, 56px);
+      padding: 64px max(24px, calc((100% - 1080px) / 2));
     }
 
     .nos-texto {
@@ -141,12 +143,12 @@
     }
 
     figure {
-      height: 620px;
-      border-radius: 22px;
+      height: 400px;
+      border-radius: 16px;
     }
 
     figcaption {
-      padding: 140px 32px 32px;
+      padding: 100px 24px 22px;
     }
   }
 </style>

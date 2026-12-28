@@ -52,8 +52,8 @@
 
 <style>
   #servicios {
-    gap: 36px;
-    padding: 72px 24px;
+    gap: 22px;
+    padding: 50px 24px;
     background-color: var(--clr-primary);
   }
 
@@ -64,11 +64,12 @@
 
   h2 {
     padding-left: 0;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: #fff;
+    text-transform: none;
   }
 
   h3 {
@@ -81,17 +82,17 @@
   .srv-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
   }
 
   .srv-principal {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    min-height: 172px;
-    padding: 28px;
-    border-radius: 22px;
+    gap: 8px;
+    min-height: 128px;
+    padding: 20px;
+    border-radius: 16px;
     overflow: hidden;
   }
 
@@ -108,10 +109,10 @@
   }
 
   .srv-principal h3 {
-    max-width: 11em;
-    padding-right: 56px;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 800;
+    max-width: 18em;
+    padding-right: 48px;
+    font-size: 1.33rem;
+    font-weight: 700;
     letter-spacing: -0.5px;
   }
 
@@ -140,18 +141,18 @@
     position: relative;
     z-index: 1;
     max-width: 330px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 500;
     color: var(--clr-primary);
   }
 
   .srv-flecha {
     position: absolute;
-    top: 24px;
-    right: 24px;
-    width: 46px;
-    height: 46px;
-    font-size: 20px;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
     color: #fff;
     background: var(--clr-primary);
     border-radius: 50%;
@@ -160,9 +161,9 @@
 
   .srv-dibujo {
     position: absolute;
-    right: -24px;
-    bottom: -36px;
-    font-size: 128px;
+    right: -16px;
+    bottom: -24px;
+    font-size: 96px;
     line-height: 1;
     color: var(--clr-primary);
     opacity: 0.12;
@@ -194,19 +195,20 @@
   }
 
   .srv-chica {
-    padding: 18px 20px;
+    padding: 14px 16px;
     background: rgba(255, 255, 255, 0.07);
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   .srv-chica h3 {
-    margin-bottom: 6px;
-    font-size: 1.1rem;
+    margin-bottom: 4px;
+    font-size: 1.04rem;
     color: #fff;
   }
 
   .srv-chica p {
     color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
   }
 
   @media (hover: hover) {
@@ -231,7 +233,7 @@
 
   @media (min-width: 900px) {
     #servicios {
-      padding-block: 88px;
+      padding-block: 64px;
     }
 
     .srv-grid {
@@ -247,12 +249,12 @@
     }
 
     .srv-azul h3 {
-      font-size: 3rem;
+      font-size: 1.8rem;
     }
 
     .srv-azul p {
       max-width: 380px;
-      font-size: 1.1rem;
+      font-size: 1.04rem;
     }
 
     .srv-chica {
@@ -260,11 +262,11 @@
     }
 
     .srv-principal {
-      padding: 28px 32px;
+      padding: 20px 24px;
     }
 
     .srv-azul .srv-dibujo {
-      font-size: 210px;
+      font-size: 160px;
     }
   }
 </style>

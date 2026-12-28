@@ -3,203 +3,136 @@ import Product_card from "../components/product_card.astro";
 import ViewProduct from "../components/view_product.astro";
 import CartTab from "../components/cart_tab.astro";
 import CategorySearch from "../components/category_search.astro";
-import SectionHeader from "../components/SectionHeader.astro";
 ---
 
-<!-- PRODUCTS + CART -->
-<section id="products" class="flex-column">
-  <!-- Encabezado de sección -->
-  <SectionHeader
-    title="Nuestro Catálogo"
-    description="Selecciona el equipo ideal para tu espacio y realiza tu pedido por WhatsApp"
-  />
-
-  <!-- Marcas + CTA -->
-  <div class="brands-bar">
-    <div class="brands-logos">
+<section id="products">
+  <div class="sh-cabeza">
+    <div>
+      <h2>Catálogo</h2>
+      <p>Agrega los equipos y haz el pedido por WhatsApp.</p>
+    </div>
+    <div class="sh-marcas">
       <img src="/img/marcas/Logotipo_Mabe.avif" alt="Mabe" />
-      <div class="brands-divider"></div>
       <img src="/img/marcas/LG_logo.png" alt="LG" />
-      <div class="brands-divider"></div>
       <img src="/img/marcas/Hisense.avif" alt="Hisense" />
     </div>
-    <a
-      href="https://wa.me/573107751017?text=Hola%2C%20quiero%20información%20sobre%20la%20oferta%20del%20día"
-      target="_blank"
-      rel="noopener"
-      class="brands-cta"
-    >
-      <span class="brands-live-dot"></span>
-      <span>Pregunta por la <strong>oferta del día</strong></span>
-      <i class="bi bi-arrow-right"></i>
-    </a>
   </div>
 
-  <!-- Selector de categoría + buscador -->
   <CategorySearch />
 
-  <!-- Grid de productos -->
-  <div class="main-listProduct">
-    <div class="listProduct"></div>
+  <div class="listProduct" aria-live="polite">
+    {Array.from({ length: 8 }).map(() => <div class="product-card espera" aria-hidden="true" />)}
   </div>
 
-  <!-- Carrito lateral -->
   <CartTab />
 </section>
 
-<!-- Vista de producto + modal -->
 <ViewProduct />
-
-<!-- Plantilla de tarjeta de producto -->
 <Product_card />
 
-<style is:inline>
-  /* ── SECCIÓN ── */
+<style is:global>
   #products {
-    background: var(--clr-white);
-    padding: 60px 20px 80px;
-    gap: 28px;
+    gap: 16px;
+    padding: 32px 24px 48px;
+    background: #e9f1f7;
   }
 
-  /* ── MARCAS + CTA ── */
-  .brands-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
+  #products > .sh-cabeza,
+  #products > .category-search,
+  #products > .listProduct {
     width: 100%;
-    max-width: 700px;
-    border-radius: 20px;
-    overflow: hidden;
-    animation: fadeInUp 0.55s ease both;
-    box-shadow: var(--shadow-md);
+    max-width: 1080px;
   }
-  .brands-logos {
+
+  .sh-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 32px;
+  }
+
+  .sh-cabeza h2 {
+    padding-left: 0;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--clr-primary);
+    text-transform: none;
+  }
+
+  .sh-cabeza p {
+    margin-top: 4px;
+    font-size: 0.98rem;
+  }
+
+  .sh-marcas {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0;
-    width: 100%;
-    padding: 20px 28px;
-    background: #fff;
+    gap: 26px;
   }
-  .brands-logos img {
-    height: 28px;
+
+  .sh-marcas img {
     width: auto;
-    object-fit: contain;
-    opacity: 0.9;
-    transition: opacity 0.25s;
-    flex: 1;
-    max-width: 110px;
-  }
-  .brands-divider {
-    width: 1px;
-    height: 28px;
-    background: var(--clr-gray);
-    flex-shrink: 0;
-    margin: 0 8px;
-  }
-  @media (hover: hover) {
-    .brands-logos img:hover {
-      opacity: 1;
-    }
-  }
-  .brands-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 11px 24px;
-    background: var(--clr-primary);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.8);
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .brands-cta strong {
-    color: #fff;
-    font-weight: 800;
-  }
-  .brands-cta .bi-arrow-right {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
-    transition: transform 0.2s;
-  }
-  @media (hover: hover) {
-    .brands-cta:hover .bi-arrow-right {
-      transform: translateX(3px);
-      color: #fff;
-    }
-  }
-  .brands-live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--clr-green);
-    flex-shrink: 0;
-    box-shadow: 0 0 0 0 rgba(var(--rgb-green), 0.5);
-    animation: pulse-dot 2s ease infinite;
-  }
-  @keyframes pulse-dot {
-    0% {
-      box-shadow: 0 0 0 0 rgba(var(--rgb-green), 0.5);
-    }
-    70% {
-      box-shadow: 0 0 0 6px rgba(var(--rgb-green), 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(var(--rgb-green), 0);
-    }
+    height: 20px;
+    mix-blend-mode: multiply;
   }
 
-  /* ── GRID DE PRODUCTOS ── */
-  #products .main-listProduct {
-    width: 100%;
-    max-width: 1100px;
+  .sh-marcas img:last-child {
+    height: 16px;
   }
-  #products .listProduct {
+
+  .listProduct {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 18px;
-    width: 100%;
-    min-height: 200px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  /* ── MENSAJE SIN RESULTADOS ── */
   .no-results {
     grid-column: 1 / -1;
+    padding: 48px 0;
+    font-size: 1.11rem;
+    font-weight: 600;
     text-align: center;
-    color: var(--clr-dark2);
-    font-size: 0.95rem;
-    font-weight: 500;
-    padding: 40px 0;
-    letter-spacing: 1px;
+    color: var(--clr-primary);
   }
 
-  /* ── ANIMACIÓN ICONO CARRITO ── */
+  .no-results a {
+    text-decoration: underline;
+    color: inherit;
+  }
+
   @keyframes shake {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    25% {
-      transform: translate(-4px, 0);
+    25%,
+    75% {
+      transform: translateX(-4px);
     }
     50% {
-      transform: translate(4px, 0);
-    }
-    75% {
-      transform: translate(-4px, 0);
+      transform: translateX(4px);
     }
   }
+
   .icon-cart.animate-cart {
     animation: shake 0.3s ease-in-out;
   }
 
+  @media (min-width: 750px) {
+    #products {
+      padding-block: 40px 64px;
+    }
+
+    .listProduct {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (min-width: 1050px) {
+    .listProduct {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 </style>
 
 <script is:inline>
@@ -238,115 +171,149 @@ import SectionHeader from "../components/SectionHeader.astro";
     text
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/(\d)[.,](?=\d{3})/g, "$1");
+  const conPuntos = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pesos = (n) => `$${conPuntos(n)}`;
+  const textoPrecio = (n) => (n > 0 ? pesos(n) : "Consultar precio");
 
-  // el click del carrito lo maneja Header.astro (global)
+  const partirNombre = (name) => {
+    let resto = name.replace(/aire\s+acondicionado/i, " ");
+    const tomar = (patron) => {
+      const hallado = resto.match(patron);
+      if (!hallado) return "";
+      resto = resto.replace(hallado[0], " ");
+      return hallado[1];
+    };
+    const btu = tomar(/(\d[\d.]*(?:\s*\+\s*\d[\d.]*)?)\s*BTU/i);
+    const voltaje = tomar(/\b(\d{3})\s*V\b/i);
+    const marca = tomar(/\b(Mabe|LG|Hisense)\b/i);
+    const tipo = resto.replace(/\s+/g, " ").trim();
+    return {
+      titulo: btu
+        ? `${btu.replace(/\d[\d.]*/g, (n) => conPuntos(n.replace(/\./g, "")))} BTU`
+        : tipo || name,
+      tipo: btu ? tipo : "",
+      datos: [voltaje && `${voltaje}V`, marca].filter(Boolean).join(" · "),
+    };
+  };
 
-  // Render: botones de categoría (solo se llama una vez al cargar datos)
+  const ponerPrecio = (caja, product) => {
+    const precio = caja.querySelector(".price");
+    const anterior = caja.querySelector(".original-price");
+    precio.textContent = textoPrecio(product.price);
+    precio.classList.toggle("price-consultar", !(product.price > 0));
+    anterior.textContent = product.originalPrice ? pesos(product.originalPrice) : "";
+    anterior.hidden = !product.originalPrice;
+  };
+
+  const nombreCategoria = (category) =>
+    category
+      .replace(/^#/, "")
+      .replace(/\p{L}+/gu, (w) =>
+        ["LG", "AI"].includes(w) ? w : w[0].toUpperCase() + w.slice(1).toLowerCase(),
+      );
+
   const renderCategoryButtons = () => {
     $categoryButtons.innerHTML = "";
-    const categories = ["TODOS", ...Object.keys(allProductsByCategory)];
-    const fragment = document.createDocumentFragment();
-    categories.forEach((category) => {
+    ["TODOS", ...Object.keys(allProductsByCategory)].forEach((category) => {
       const btn = document.createElement("button");
-      btn.textContent = category;
-      btn.classList.add("button2");
-      if (category === selectedCategory) btn.classList.add("active");
-      fragment.appendChild(btn);
+      const activo = category === selectedCategory;
+      btn.type = "button";
+      btn.textContent = nombreCategoria(category);
+      btn.dataset.categoria = category;
+      btn.className = activo ? "button2 active" : "button2";
+      btn.setAttribute("aria-pressed", activo);
+      $categoryButtons.appendChild(btn);
     });
-    $categoryButtons.appendChild(fragment);
   };
 
   $categoryButtons.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    selectedCategory = btn.textContent;
-    $categoryButtons.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("active", b === btn),
-    );
+    selectedCategory = btn.dataset.categoria;
+    $categoryButtons.querySelectorAll("button").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-pressed", b === btn);
+    });
+    btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     addDataToHTML();
   });
 
-  // Render: tarjetas de productos clonando el template del componente
-  const addDataToHTML = () => {
-    listProductHTML.innerHTML = "";
+  const abrirProducto = (product) => {
+    const { titulo, tipo, datos } = partirNombre(product.name);
+    const fotos = $viewProduct.querySelector(".images");
+    fotos.replaceChildren(
+      ...(product.images.length ? product.images : [""]).map((ruta) => {
+        const img = document.createElement("img");
+        ponerFoto(img, ruta);
+        img.alt = product.name;
+        return img;
+      }),
+    );
+    $viewProduct.querySelector("h2").textContent = titulo;
+    $viewProduct.querySelector(".vp-tipo").textContent = [tipo, datos].filter(Boolean).join(" · ");
+    ponerPrecio($viewProduct, product);
+    $viewProduct.querySelector(".details").replaceChildren(
+      ...String(product.details || "")
+        .split("\n")
+        .filter((linea) => linea.trim())
+        .map((linea) => {
+          const corte = linea.indexOf(":");
+          const fila = document.createElement("div");
+          const nombre = document.createElement("dt");
+          const valor = document.createElement("dd");
+          nombre.textContent = corte > 0 ? linea.slice(0, corte).trim() : linea.trim();
+          valor.textContent = corte > 0 ? linea.slice(corte + 1).trim() : "";
+          fila.append(nombre, valor);
+          return fila;
+        }),
+    );
+    currentProductIndex = product.clave;
+    $viewProduct.showModal();
+    $viewProduct.scrollTop = 0;
+  };
 
+  const avisar = (texto) => {
+    const aviso = document.createElement("p");
+    aviso.className = "no-results";
+    aviso.innerHTML = texto;
+    listProductHTML.replaceChildren(aviso);
+  };
+
+  const addDataToHTML = () => {
     const baseList =
       selectedCategory === "TODOS"
         ? Object.values(allProductsByCategory).flat()
         : allProductsByCategory[selectedCategory] || [];
+    const palabras = normalizeText(searchTerm).split(/\s+/).filter(Boolean);
+    const lista = baseList.filter((product) => {
+      const nombre = normalizeText(product.name);
+      return palabras.every((palabra) => nombre.includes(palabra));
+    });
 
-    const normalizedTerm = normalizeText(searchTerm);
-    const filteredList = baseList.filter((product) =>
-      normalizeText(product.name).includes(normalizedTerm),
-    );
-
-    if (filteredList.length > 0) {
-      const fragment = document.createDocumentFragment();
-      const tpl = document.getElementById("product-card-tpl");
-
-      filteredList.forEach((product, i) => {
-        const node = tpl.content.firstElementChild.cloneNode(true);
-
-        node.dataset.id = product.clave;
-        node.style.animationDelay = `${i * 0.06}s`;
-
-        const img = node.querySelector("img");
-        ponerFoto(img, product.images[0]);
-        img.alt = product.name;
-
-        node.querySelector(".product-name").textContent = product.name;
-
-        const origEl = node.querySelector(".original-price");
-        if (product.originalPrice) {
-          origEl.textContent = `$${product.originalPrice.toLocaleString("es-CO")}`;
-        } else {
-          origEl.style.display = "none";
-        }
-
-        const badgeEl = node.querySelector(".item-badge");
-        if (!product.originalPrice && badgeEl) badgeEl.style.display = "none";
-
-        const priceEl = node.querySelector(".price");
-        if (product.price > 0) {
-          priceEl.textContent = `$${product.price.toLocaleString("es-CO")}`;
-        } else {
-          priceEl.textContent = "Consultar precio";
-          priceEl.classList.add("price-consultar");
-        }
-
-        // Abrir vista de producto
-        node.addEventListener("click", (e) => {
-          if (e.target.closest(".addCart")) return;
-
-          const imagesContainer = $viewProduct.querySelector(".images");
-          imagesContainer.innerHTML = "";
-          product.images.forEach((imgPath) => {
-            const im = document.createElement("img");
-            ponerFoto(im, imgPath);
-            im.alt = product.name;
-            imagesContainer.appendChild(im);
-          });
-
-          $viewProduct.querySelector(".name").textContent = product.name;
-          const detalles = $viewProduct.querySelector(".details");
-          detalles.style.whiteSpace = "pre-line";
-          detalles.textContent = product.details;
-          $viewProduct.style.display = "flex";
-          currentProductIndex = product.clave;
-        });
-
-        fragment.appendChild(node);
-      });
-
-      listProductHTML.appendChild(fragment);
-    } else {
-      // ⚠️ Mostrar mensaje cuando no hay resultados
-      const message = document.createElement("div");
-      message.classList.add("no-results");
-      message.textContent = "No se encontraron productos..";
-      listProductHTML.appendChild(message);
+    if (!lista.length) {
+      avisar("No encontramos equipos con esa búsqueda.");
+      return;
     }
+
+    const tpl = document.getElementById("product-card-tpl");
+    listProductHTML.replaceChildren(
+      ...lista.map((product) => {
+        const node = tpl.content.firstElementChild.cloneNode(true);
+        const { titulo, tipo, datos } = partirNombre(product.name);
+        node.dataset.id = product.clave;
+        ponerFoto(node.querySelector("img"), product.images[0]);
+        node.querySelector(".pc-titulo").textContent = titulo;
+        node.querySelector(".pc-tipo").textContent = tipo;
+        node.querySelector(".pc-datos").textContent = datos;
+        node.querySelector(".pc-abrir").setAttribute("aria-label", product.name);
+        node.querySelector(".addCart").setAttribute("aria-label", `Agregar ${product.name}`);
+        node.querySelector(".pc-abrir").addEventListener("click", () => abrirProducto(product));
+        ponerPrecio(node, product);
+        return node;
+      }),
+    );
   };
 
   // Buscador
@@ -355,24 +322,25 @@ import SectionHeader from "../components/SectionHeader.astro";
     addDataToHTML();
   });
 
-  // Click en "Agregar" desde la card
+  const confirmarAgregado = (btn) => {
+    btn.classList.add("agregado");
+    clearTimeout(btn.espera);
+    btn.espera = setTimeout(() => btn.classList.remove("agregado"), 1400);
+    animateCartIcon();
+  };
+
   listProductHTML.addEventListener("click", (event) => {
-    if (event.target.classList.contains("addCart")) {
-      const product_id = event.target.closest(".product-card").dataset.id;
-      addToCart(product_id);
-      animateCartIcon();
-    }
+    const btn = event.target.closest(".addCart");
+    if (!btn) return;
+    addToCart(btn.closest(".product-card").dataset.id);
+    confirmarAgregado(btn);
   });
 
-  // Click en "Agregar" dentro de la vista de producto
-  document
-    .querySelector("#v-product .addCart")
-    ?.addEventListener("click", () => {
-      if (currentProductIndex !== null) {
-        addToCart(currentProductIndex);
-        animateCartIcon();
-      }
-    });
+  $viewProduct.querySelector(".addCart").addEventListener("click", (event) => {
+    if (currentProductIndex === null) return;
+    addToCart(currentProductIndex);
+    confirmarAgregado(event.currentTarget);
+  });
 
   // Carrito: lógica
   const addToCart = (product_id) => {
@@ -391,45 +359,49 @@ import SectionHeader from "../components/SectionHeader.astro";
   };
 
   const addCartToHTML = () => {
-    listCartHTML.innerHTML = "";
     let totalQuantity = 0;
     let totalPrice = 0;
-    const fragment = document.createDocumentFragment();
+    let porCotizar = 0;
+    const items = [];
 
     cart.forEach((item) => {
       const product = buscarProducto(item.product_id);
       if (!product) return;
-
+      const { titulo, tipo, datos } = partirNombre(product.name);
       const itemTotal = product.price * item.quantity;
       totalQuantity += item.quantity;
       totalPrice += itemTotal;
+      if (!(product.price > 0)) porCotizar += item.quantity;
 
       const newItem = document.createElement("div");
-      newItem.classList.add("item", "flex-row");
+      newItem.className = "item";
       newItem.dataset.id = item.product_id;
       newItem.innerHTML = `
-        <div class="image flex-row">
-          <img alt="">
-        </div>
-        <div class="name"></div>
-        <div class="totalPrice">$${itemTotal.toLocaleString("es-CO")}</div>
-        <div class="quantity flex-row">
-          <span class="minus"><i class="bi bi-dash"></i></span>
-          <span>${item.quantity}</span>
-          <span class="plus"><i class="bi bi-plus"></i></span>
+        <img alt="" width="72" height="72">
+        <div>
+          <p class="name"></p>
+          <p class="datos"></p>
+          <div class="linea">
+            <span class="totalPrice">${textoPrecio(itemTotal)}</span>
+            <div class="quantity">
+              <button class="minus" type="button" aria-label="Quitar uno"><i class="bi bi-dash" aria-hidden="true"></i></button>
+              <span>${item.quantity}</span>
+              <button class="plus" type="button" aria-label="Agregar uno"><i class="bi bi-plus" aria-hidden="true"></i></button>
+            </div>
+          </div>
         </div>`;
       ponerFoto(newItem.querySelector("img"), product.images[0]);
-      newItem.querySelector("img").alt = product.name;
-      newItem.querySelector(".name").textContent = product.name;
-      fragment.appendChild(newItem);
+      newItem.querySelector(".name").textContent = titulo;
+      newItem.querySelector(".datos").textContent = [tipo, datos].filter(Boolean).join(" · ");
+      items.push(newItem);
     });
 
-    listCartHTML.appendChild(fragment);
-
-    const totalSection = document.createElement("div");
-    totalSection.classList.add("cart-total");
-    totalSection.innerHTML = `<strong>Total: $${totalPrice.toLocaleString("es-CO")}</strong>`;
-    listCartHTML.appendChild(totalSection);
+    listCartHTML.replaceChildren(...items);
+    document.querySelector(".cartTab").classList.toggle("vacio", !items.length);
+    document.querySelector(".cart-total strong").textContent = pesos(totalPrice);
+    document.querySelector(".cart-total span").textContent = porCotizar
+      ? `Total (falta cotizar ${porCotizar})`
+      : "Total";
     if (iconCartSpan) {
       iconCartSpan.innerText = totalQuantity;
       iconCartSpan.hidden = totalQuantity === 0;
@@ -594,8 +566,8 @@ import SectionHeader from "../components/SectionHeader.astro";
             cart = cart.filter((item) => buscarProducto(item.product_id));
             addCartToMemory();
           }
-          addCartToHTML();
         }
+        addCartToHTML();
 
         if (
           new URLSearchParams(window.location.search).get("cart") === "open"
@@ -603,7 +575,12 @@ import SectionHeader from "../components/SectionHeader.astro";
           body.classList.add("showCart");
         }
       })
-      .catch((error) => console.error("Error cargando productos:", error));
+      .catch((error) => {
+        console.error("Error cargando productos:", error);
+        avisar(
+          'No pudimos cargar los productos. <a href="https://wa.link/o7aqgt" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.',
+        );
+      });
   };
 
   window.addEventListener("DOMContentLoaded", initApp);

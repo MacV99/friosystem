@@ -2,12 +2,16 @@
 interface Props {
   title?: string;
   subtitle?: string;
+  baja?: boolean;
 }
 
 const {
   title,
   subtitle = "Aire acondicionado en Neiva, Huila",
+  baja = false,
 } = Astro.props;
+
+const corta = baja || !title;
 
 const ruta = Astro.url.pathname.replace(/\/$/, "");
 const accesos = [
@@ -17,7 +21,7 @@ const accesos = [
 ].filter(({ href }) => href !== ruta);
 ---
 
-<section class:list={["hero", { corta: !title, larga: title && title.length > 30 }]}>
+<section class:list={["hero", { corta, larga: !corta && title && title.length > 30, baja }]}>
   <img
     src="/img/backgrounds/hero.avif"
     alt=""
@@ -27,13 +31,13 @@ const accesos = [
   />
 
   <div class="hero-texto">
-    {title && <p class="hero-nombre">AC Friosystem S.A.S</p>}
+    {!corta && <p class="hero-nombre">AC Friosystem S.A.S</p>}
     <h1>{title ?? "AC Friosystem"}</h1>
     <p class="hero-sub">{subtitle}</p>
   </div>
 
   {
-    title && (
+    !corta && (
       <nav class="hero-accesos" aria-label="Servicios principales">
         {accesos.map(({ nombre, detalle, icono, href }) => (
           <a href={href}>
@@ -54,16 +58,16 @@ const accesos = [
   .hero {
     position: relative;
     justify-content: center;
-    min-height: 440px;
+    min-height: 0;
     margin-top: -100px;
-    padding: 140px 24px 56px;
+    padding: 124px 24px 40px;
     background: #cfe6fb;
     overflow: hidden;
   }
 
   .hero.corta {
     min-height: 0;
-    padding-bottom: 40px;
+    padding-block: 120px 28px;
   }
 
   img {
@@ -83,43 +87,49 @@ const accesos = [
   }
 
   h1 {
-    max-width: 13em;
+    max-width: none;
     padding-left: 0;
-    font-size: clamp(1.5rem, 7.8vw, 2.9rem);
+    font-size: clamp(1.8rem, 7.84vw, 2.23rem);
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     text-wrap: balance;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .larga h1 {
-    max-width: 17em;
-    font-size: clamp(1.5rem, 7.4vw, 2.6rem);
+    max-width: none;
+    font-size: clamp(1.7rem, 7vw, 2.12rem);
   }
 
   .corta h1 {
-    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-size: clamp(1.59rem, 3.18vw, 2.12rem);
+  }
+
+  .baja h1 {
+    max-width: none;
+    font-size: clamp(1.5rem, 3.18vw, 2.12rem);
   }
 
   .hero-nombre {
-    margin-bottom: 14px;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    margin-bottom: 8px;
+    font-size: 1.01rem;
     font-weight: 700;
     color: var(--clr-primary);
   }
 
   .hero-sub {
     max-width: 40em;
-    margin-top: 18px;
-    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-    font-weight: 600;
+    margin-top: 10px;
+    font-size: clamp(1.04rem, 1.38vw, 1.17rem);
+    font-weight: 500;
     line-height: 1.45;
     color: var(--clr-primary);
   }
 
   .corta .hero-sub {
-    margin-top: 10px;
+    margin-top: 6px;
   }
 
   .hero-accesos {
@@ -130,19 +140,19 @@ const accesos = [
     gap: 10px;
     width: 100%;
     max-width: 1080px;
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   .hero-accesos a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 14px 4px;
+    gap: 6px;
+    padding: 12px 4px;
     text-align: center;
     color: var(--clr-primary);
     background: rgba(255, 255, 255, 0.72);
-    border-radius: 18px;
+    border-radius: 14px;
     backdrop-filter: blur(10px);
     transition: background 0.25s ease;
   }
@@ -158,14 +168,14 @@ const accesos = [
 
   .hero-accesos strong {
     display: block;
-    font-size: clamp(0.62rem, 2.95vw, 1.05rem);
+    font-size: clamp(0.62rem, 2.95vw, 0.95rem);
     font-weight: 700;
     line-height: 1.3;
   }
 
   .hero-accesos small {
     display: none;
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     font-weight: 500;
   }
 
@@ -196,27 +206,27 @@ const accesos = [
 
   @media (min-width: 750px) {
     .hero:not(.corta) h1 {
-      font-size: clamp(2.9rem, 5.8vw, 4.1rem);
+      font-size: clamp(2.44rem, 3.82vw, 3.07rem);
     }
 
     .hero.larga h1 {
-      font-size: clamp(2.6rem, 4.6vw, 3.3rem);
+      font-size: clamp(2.12rem, 3.18vw, 2.65rem);
     }
 
     .hero-accesos {
-      gap: 14px;
-      margin-top: 36px;
+      gap: 12px;
+      margin-top: 26px;
     }
 
     .hero-accesos a {
       flex-direction: row;
-      gap: 16px;
-      padding: 20px 22px;
+      gap: 14px;
+      padding: 13px 18px;
       text-align: left;
     }
 
     .hero-accesos i {
-      font-size: 28px;
+      font-size: 22px;
     }
 
     .hero-accesos small {
@@ -228,7 +238,7 @@ const accesos = [
     .hero-accesos .hero-flecha {
       display: flex;
       margin-left: auto;
-      font-size: 20px;
+      font-size: 17px;
       transition: transform 0.25s ease;
     }
 

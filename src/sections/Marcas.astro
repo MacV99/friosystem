@@ -42,8 +42,8 @@
 
 <style>
   #marcas {
-    gap: 36px;
-    padding: 72px 24px;
+    gap: 22px;
+    padding: 50px 24px;
     background: #f4f6f8;
   }
 
@@ -54,11 +54,12 @@
 
   h2 {
     padding-left: 0;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .marcas-lista {
@@ -71,12 +72,12 @@
     display: grid;
     grid-column: span 2;
     place-items: center;
-    min-height: 84px;
-    font-size: 1.05rem;
-    font-weight: 800;
+    min-height: 60px;
+    font-size: 1.01rem;
+    font-weight: 700;
     color: var(--clr-primary);
     background: #fff;
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   .marcas-lista li:nth-last-child(-n + 2) {
@@ -87,26 +88,26 @@
     grid-column: 1 / -1;
     grid-auto-flow: column;
     justify-content: center;
-    gap: 16px;
-    font-size: 0.95rem;
+    gap: 12px;
+    font-size: 0.93rem;
     font-weight: 600;
   }
 
   .marca-lg img {
     width: auto;
-    height: 36px;
+    height: 28px;
   }
 
   .clientes {
     display: grid;
-    gap: 28px;
-    padding: 36px 24px;
+    gap: 14px;
+    padding: 24px 20px;
     background: var(--clr-primary);
-    border-radius: 22px;
+    border-radius: 16px;
   }
 
   .clientes h2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-size: 1.33rem;
     color: #fff;
   }
 
@@ -116,8 +117,8 @@
   }
 
   .clientes li {
-    padding: 9px 0;
-    font-size: 0.9rem;
+    padding: 6px 0;
+    font-size: 0.91rem;
     font-weight: 500;
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.85);
@@ -126,7 +127,7 @@
 
   @media (min-width: 750px) {
     .clientes {
-      padding: 36px 40px;
+      padding: 24px 28px;
     }
 
     .clientes ul {
@@ -136,19 +137,19 @@
 
   @media (min-width: 900px) {
     #marcas {
-      padding-block: 88px;
+      padding-block: 64px;
     }
 
     .marcas-lista {
       grid-template-columns: 2.4fr repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
     }
 
     .marcas-lista li,
     .marcas-lista .marca-lg,
     .marcas-lista li:nth-last-child(-n + 2) {
       grid-column: auto;
-      min-height: 104px;
+      min-height: 68px;
     }
 
     .clientes ul {

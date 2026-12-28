@@ -95,8 +95,8 @@
 
 <style>
   #galeria {
-    gap: 36px;
-    padding: 72px 24px;
+    gap: 22px;
+    padding: 50px 24px;
     background: #fff;
   }
 
@@ -108,25 +108,26 @@
 
   h2 {
     padding-left: 0;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 150px;
-    gap: 10px;
+    grid-auto-rows: 120px;
+    gap: 8px;
   }
 
   .gallery-item {
     position: relative;
     background: var(--clr-primary);
     border: none;
-    border-radius: 18px;
+    border-radius: 14px;
     overflow: hidden;
     cursor: zoom-in;
   }
@@ -156,7 +157,7 @@
     position: absolute;
     inset: auto 0 0;
     padding: 44px 14px 12px;
-    font-size: 0.8rem;
+    font-size: 0.81rem;
     font-weight: 600;
     line-height: 1.25;
     text-align: left;
@@ -165,8 +166,8 @@
   }
 
   .gallery-item:first-child span {
-    padding: 80px 20px 18px;
-    font-size: 1.3rem;
+    padding: 60px 16px 14px;
+    font-size: 1.06rem;
     font-weight: 700;
   }
 
@@ -247,24 +248,24 @@
   @media (min-width: 700px) {
     .gallery-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: clamp(170px, 20vw, 240px);
-      gap: 14px;
+      grid-auto-rows: clamp(130px, 14vw, 168px);
+      gap: 10px;
     }
   }
 
   @media (min-width: 900px) {
     #galeria {
-      padding-block: 88px;
+      padding-block: 64px;
     }
 
     .gallery-item span {
-      padding: 56px 18px 16px;
-      font-size: 0.95rem;
+      padding: 44px 14px 12px;
+      font-size: 0.9rem;
     }
 
     .gallery-item:first-child span {
-      padding: 110px 28px 24px;
-      font-size: 1.8rem;
+      padding: 80px 20px 18px;
+      font-size: 1.22rem;
     }
   }
 </style>

@@ -1,0 +1,194 @@
+---
+const capacidades = [
+  { btu: "9.000", espacio: "Hasta 12 m²", ejemplo: "Cuarto de 3 x 4", tono: 14 },
+  { btu: "12.000", espacio: "Hasta 18 m²", ejemplo: "Cuarto de 4 x 4", tono: 32 },
+  { btu: "18.000", espacio: "Hasta 26 m²", tono: 52 },
+  { btu: "24.000", espacio: "Hasta 35 m²", tono: 74 },
+  { btu: "36.000", espacio: "Hasta 50 m²", tono: 100 },
+];
+const tipos = [
+  {
+    nombre: "Inverter",
+    texto:
+      "Baja la velocidad cuando el cuarto ya está frío, así que gasta menos luz y hace menos ruido. Conviene si lo prendes muchas horas al día.",
+  },
+  {
+    nombre: "Tradicional",
+    texto: "Cuesta menos al comprarlo y sirve para sitios de poco uso.",
+  },
+  {
+    nombre: "Portátil",
+    texto:
+      "No necesita unidad afuera, pero sí sacar el aire caliente por una ventana con su manguera. Sirve si vives en arriendo o no puedes abrir la pared. Para uso diario, un mini split enfría mejor y gasta menos.",
+  },
+];
+---
+
+<section id="guia-compra">
+  <div id="btu">
+    <h2>¿Cuántos BTU necesito?</h2>
+    <p>Los BTU son la fuerza del aire para enfriar. Esta guía es para Neiva, con techo de altura normal.</p>
+    <ul class="gc-btu">
+      {
+        capacidades.map(({ btu, espacio, ejemplo, tono }) => (
+          <li style={`--tono: ${tono}%`}>
+            <strong>{btu} BTU</strong>
+            <span>
+              {espacio}
+              {ejemplo && <small>{ejemplo}</small>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p>Si le pega el sol de la tarde, el techo es alto o entra mucha gente, sube a la siguiente capacidad.</p>
+  </div>
+
+  <div>
+    <h2>¿Aire inverter, tradicional o portátil?</h2>
+    <ul class="gc-tipos">
+      {
+        tipos.map(({ nombre, texto }) => (
+          <li>
+            <h3>{nombre}</h3>
+            <p>{texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      También hacemos la <a href="/instalacion-aire-acondicionado-neiva">instalación</a> y el
+      <a href="/mantenimiento-aire-acondicionado-neiva">mantenimiento</a> en Neiva y el Huila.
+    </p>
+  </div>
+</section>
+
+<style>
+  #guia-compra {
+    gap: 44px;
+    padding: 50px 24px;
+    background: #fff;
+  }
+
+  #guia-compra > div {
+    width: 100%;
+    max-width: 1080px;
+    scroll-margin-top: 90px;
+  }
+
+  h2 {
+    padding-left: 0;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--clr-primary);
+  }
+
+  p {
+    font-size: 0.98rem;
+  }
+
+  h2 + p {
+    margin-top: 8px;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin-block: 18px 14px;
+  }
+
+  .gc-btu li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--clr-primary);
+    background: color-mix(in srgb, var(--clr-accent) var(--tono), #fff);
+    border-radius: 14px;
+  }
+
+  .gc-btu strong {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .gc-btu span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: right;
+  }
+
+  .gc-btu small {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  .gc-tipos li {
+    padding: 16px 18px;
+    background: #e9f1f7;
+    border-radius: 14px;
+  }
+
+  h3 {
+    margin-bottom: 4px;
+    padding-left: 0;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--clr-primary);
+  }
+
+  .gc-tipos p {
+    font-size: 0.93rem;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--clr-primary);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 750px) {
+    #guia-compra {
+      padding-block: 64px;
+    }
+
+    ul {
+      gap: 10px;
+    }
+
+    .gc-btu {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .gc-btu li {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 16px;
+    }
+
+    .gc-btu span {
+      text-align: left;
+    }
+
+    .gc-tipos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

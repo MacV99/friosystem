@@ -38,29 +38,30 @@ const { preguntas } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 32px;
-    padding: 72px max(24px, calc((100% - 1080px) / 2));
+    gap: 20px;
+    padding: 50px max(24px, calc((100% - 1080px) / 2));
     background: #fff;
   }
 
   h2 {
     padding-left: 0;
-    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -1px;
+    font-size: clamp(1.64rem, 2.54vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--clr-primary);
+    text-transform: none;
   }
 
   .lista {
     display: grid;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
   }
 
   details {
     background: #f4f6f8;
-    border-radius: 18px;
+    border-radius: 14px;
     transition: background 0.25s ease;
   }
 
@@ -73,7 +74,7 @@ const { preguntas } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 22px;
+    padding: 13px 18px;
     border-radius: inherit;
     cursor: pointer;
     list-style: none;
@@ -90,7 +91,7 @@ const { preguntas } = Astro.props;
 
   h3 {
     padding-left: 0;
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     line-height: 1.35;
     letter-spacing: 0;
     text-transform: none;
@@ -108,7 +109,7 @@ const { preguntas } = Astro.props;
   }
 
   p {
-    padding: 0 22px 22px;
+    padding: 0 18px 16px;
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.6;
@@ -131,8 +132,8 @@ const { preguntas } = Astro.props;
   @media (min-width: 900px) {
     #preguntas {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-      gap: 56px;
-      padding-block: 88px;
+      gap: 40px;
+      padding-block: 64px;
     }
   }
 </style>

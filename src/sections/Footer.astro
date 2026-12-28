@@ -10,7 +10,7 @@ const redes = [
 <footer>
   <div class="ft-columnas">
     <div class="ft-marca">
-      <img src="/img/branding/logo.jpg" alt="AC Friosystem S.A.S" width="96" height="96" loading="lazy" />
+      <img src="/img/branding/logo.jpg" alt="AC Friosystem S.A.S" width="76" height="76" loading="lazy" />
       <div class="ft-redes">
         {
           redes.map(({ nombre, icono, href }) => (
@@ -45,7 +45,7 @@ const redes = [
     <a href="/panel" class="ft-candado" rel="nofollow" aria-label="Administración"><i class="bi bi-lock"></i></a>
   </div>
 
-  <svg class="ft-nombre" viewBox="0 0 1000 112" aria-hidden="true">
+  <svg class="ft-nombre" viewBox="0 26 1000 60" aria-hidden="true">
     <text x="0" y="134" textLength="1000" lengthAdjust="spacingAndGlyphs">FRIOSYSTEM</text>
   </svg>
 </footer>
@@ -53,7 +53,7 @@ const redes = [
 <style>
   footer {
     gap: 0;
-    padding: 64px 24px 0;
+    padding: 40px 24px 0;
     background: var(--clr-primary);
     overflow: hidden;
   }
@@ -66,20 +66,20 @@ const redes = [
   .ft-columnas {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 26px;
   }
 
   .ft-marca {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
   }
 
   img {
     display: block;
     object-fit: cover;
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   .ft-redes {
@@ -90,9 +90,9 @@ const redes = [
   .ft-redes a {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
     color: #fff;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 50%;
@@ -100,9 +100,9 @@ const redes = [
   }
 
   h3 {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     padding-left: 0;
-    font-size: 1.1rem;
+    font-size: 1.06rem;
     letter-spacing: 0;
     text-transform: none;
     color: #fff;
@@ -112,7 +112,7 @@ const redes = [
   h3 ~ a {
     display: block;
     width: fit-content;
-    padding: 6px 0;
+    padding: 5px 0;
     font-size: 0.95rem;
     color: rgba(255, 255, 255, 0.8);
   }
@@ -121,7 +121,7 @@ const redes = [
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 44px;
+    margin-top: 20px;
   }
 
   .ft-final p {
@@ -140,7 +140,7 @@ const redes = [
   .ft-nombre {
     display: block;
     height: auto;
-    margin-top: 20px;
+    margin-top: 8px;
     font-size: 150px;
     font-weight: 800;
     fill: color-mix(in oklch, var(--clr-accent) 38%, var(--clr-primary));
