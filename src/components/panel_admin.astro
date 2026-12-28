@@ -3,7 +3,7 @@ import FsToast from "./FsToast.astro";
 ---
 
 <section id="panel">
-  <form id="pn-entrada" class="pn-entrada flex-column">
+  <form id="pn-entrada" class="pn-entrada">
     <h1>Panel</h1>
     <input type="text" name="username" value="friosystem" autocomplete="username" hidden />
     <label class="pn-campo">
@@ -15,82 +15,114 @@ import FsToast from "./FsToast.astro";
   </form>
 
   <div id="pn-contenido" class="pn-contenido" hidden>
-    <div class="pn-barra flex-row">
-      <h1>Panel</h1>
-      <div class="pn-pestanas flex-row">
-        <button type="button" class="button2 active" data-pestana="productos">Productos</button>
-        <button type="button" class="button2" data-pestana="tecnicos">Técnicos</button>
+    <div class="pn-cabeza">
+      <div class="pn-ancho">
+        <div class="pn-titulo">
+          <h1>Panel</h1>
+          <p>Los cambios salen en la página en unos 5 minutos.</p>
+        </div>
+        <div class="pn-pestanas" role="group" aria-label="Qué quieres cambiar">
+          <button type="button" data-pestana="productos" aria-pressed="true">
+            Productos <span id="pn-total-productos"></span>
+          </button>
+          <button type="button" data-pestana="tecnicos" aria-pressed="false">
+            Técnicos <span id="pn-total-tecnicos"></span>
+          </button>
+        </div>
+        <button type="button" class="pn-salir" id="pn-salir">Salir</button>
       </div>
-      <button type="button" class="button2 pn-salir" id="pn-salir">Salir</button>
     </div>
-    <p class="pn-nota">Los cambios se ven en la página en unos 5 minutos.</p>
 
-    <div id="pn-productos" class="pn-vista">
-      <div class="pn-herramientas flex-row">
-        <input type="search" id="pn-buscar" class="pn-entrada-texto" placeholder="Buscar producto..." aria-label="Buscar producto" autocomplete="off" />
-        <button type="button" class="button1" id="pn-nuevo"><i class="bi bi-plus-lg"></i> Nuevo producto</button>
+    <div class="pn-ancho pn-cuerpo">
+      <div id="pn-productos" class="pn-vista">
+        <div class="pn-herramientas">
+          <label class="pn-buscador">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="pn-buscar" placeholder="Buscar" aria-label="Buscar producto" autocomplete="off" />
+          </label>
+          <button type="button" class="button1" id="pn-nuevo">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo <span class="pn-solo-pc">producto</span>
+          </button>
+        </div>
+        <div id="pn-categorias" class="pn-categorias" role="group" aria-label="Categoría"></div>
+        <div id="pn-lista" class="pn-lista"></div>
       </div>
-      <div id="pn-categorias" class="pn-categorias flex-row"></div>
-      <div id="pn-lista" class="pn-lista"></div>
+
+      <div id="pn-tecnicos" class="pn-vista" hidden>
+        <form id="pn-tecnico-nuevo" class="pn-herramientas">
+          <input type="text" id="pn-tecnico-nombre" class="pn-texto" placeholder="Técnico nuevo" aria-label="Nombre del técnico nuevo" autocomplete="off" maxlength="80" required />
+          <button type="submit" class="button1">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Agregar
+          </button>
+        </form>
+        <div id="pn-lista-tecnicos" class="pn-lista-tecnicos"></div>
+      </div>
     </div>
 
-    <div id="pn-tecnicos" class="pn-vista" hidden>
-      <form id="pn-tecnico-nuevo" class="pn-herramientas flex-row">
-        <input type="text" id="pn-tecnico-nombre" class="pn-entrada-texto" placeholder="Nombre del técnico" aria-label="Nombre del técnico" autocomplete="off" maxlength="80" required />
-        <button type="submit" class="button1"><i class="bi bi-plus-lg"></i> Agregar</button>
-      </form>
-      <div id="pn-lista-tecnicos" class="pn-lista-tecnicos"></div>
+    <div id="pn-pendientes" class="pn-pendientes" hidden>
+      <p id="pn-pendientes-texto" role="status"></p>
+      <button type="button" class="pn-descartar" id="pn-descartar">Descartar</button>
+      <button type="button" class="pn-guardar-todo" id="pn-guardar-todo">Guardar</button>
     </div>
   </div>
 </section>
 
 <dialog id="pn-ficha" class="pn-dialogo" aria-labelledby="pn-ficha-titulo">
   <form id="pn-ficha-form" class="pn-ficha">
-    <div class="pn-ficha-cabeza flex-row">
+    <div class="pn-ficha-cabeza">
       <h2 id="pn-ficha-titulo">Producto</h2>
-      <button type="button" class="pn-cerrar flex-row" id="pn-ficha-cerrar" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+      <button type="button" class="pn-cerrar" id="pn-ficha-cerrar" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
     <div class="pn-ficha-cuerpo">
-      <div class="pn-campo">
+      <div class="pn-campo pn-ficha-fotos">
         <span>Fotos</span>
-        <div id="pn-fotos" class="pn-fotos flex-row"></div>
+        <div id="pn-fotos" class="pn-fotos"></div>
+        <p>La primera sale en la tienda. Toca otra para ponerla de primera.</p>
         <input type="file" id="pn-foto-archivo" accept="image/*" multiple hidden />
       </div>
-      <label class="pn-campo">
-        <span>Nombre</span>
-        <input type="text" id="pn-nombre" maxlength="160" autocomplete="off" required />
-      </label>
-      <div class="pn-doble">
+      <div class="pn-ficha-datos">
         <label class="pn-campo">
-          <span>Precio</span>
-          <input type="text" id="pn-precio" class="pn-dinero" inputmode="numeric" placeholder="Consultar precio" autocomplete="off" />
+          <span>Nombre</span>
+          <input type="text" id="pn-nombre" maxlength="160" autocomplete="off" placeholder="Aire Acondicionado Inverter 220V 12000 BTU Blanco Mabe" required />
+        </label>
+        <div class="pn-doble">
+          <label class="pn-campo">
+            <span>Precio</span>
+            <input type="text" id="pn-precio" class="pn-dinero" inputmode="numeric" placeholder="Consultar" autocomplete="off" />
+          </label>
+          <label class="pn-campo">
+            <span>Precio de antes</span>
+            <input type="text" id="pn-anterior" class="pn-dinero" inputmode="numeric" placeholder="Sin oferta" autocomplete="off" />
+          </label>
+        </div>
+        <label class="pn-campo">
+          <span>Categoría</span>
+          <select id="pn-categoria" required></select>
+        </label>
+        <label class="pn-campo" id="pn-categoria-nueva-campo" hidden>
+          <span>Nombre de la categoría nueva</span>
+          <input type="text" id="pn-categoria-nueva" maxlength="40" autocomplete="off" />
         </label>
         <label class="pn-campo">
-          <span>Precio anterior</span>
-          <input type="text" id="pn-anterior" class="pn-dinero" inputmode="numeric" placeholder="Sin oferta" autocomplete="off" />
+          <span>Detalles, uno por línea</span>
+          <textarea id="pn-detalles" rows="6" maxlength="2000" placeholder={"Voltaje: 220V\nCapacidad: 12000 BTU\nColor: Blanco"}></textarea>
         </label>
       </div>
-      <label class="pn-campo">
-        <span>Categoría</span>
-        <select id="pn-categoria" required></select>
-      </label>
-      <label class="pn-campo" id="pn-categoria-nueva-campo" hidden>
-        <span>Nombre de la categoría nueva</span>
-        <input type="text" id="pn-categoria-nueva" maxlength="40" autocomplete="off" />
-      </label>
-      <label class="pn-campo">
-        <span>Detalles</span>
-        <textarea id="pn-detalles" rows="6" maxlength="2000"></textarea>
-      </label>
     </div>
     <p class="pn-error pn-ficha-error" id="pn-ficha-error" role="alert"></p>
-    <div class="pn-ficha-pie flex-row" id="pn-pie-normal">
+    <div class="pn-ficha-pie" data-pie="normal">
       <button type="button" class="button2 pn-borrar" id="pn-ficha-borrar">Borrar</button>
       <button type="submit" class="button1" id="pn-ficha-guardar">Guardar</button>
     </div>
-    <div class="pn-ficha-pie flex-row" id="pn-pie-borrar" hidden>
+    <div class="pn-ficha-pie" data-pie="borrar" hidden>
+      <strong>¿Borrar este producto?</strong>
       <button type="button" class="button2" id="pn-borrar-no">Cancelar</button>
-      <button type="button" class="button1 pn-boton-rojo" id="pn-borrar-si">Sí, borrar</button>
+      <button type="button" class="button1 pn-rojo" id="pn-borrar-si">Sí, borrar</button>
+    </div>
+    <div class="pn-ficha-pie" data-pie="cerrar" hidden>
+      <strong>No has guardado</strong>
+      <button type="button" class="button2" id="pn-cerrar-si">Cerrar sin guardar</button>
+      <button type="button" class="button1" id="pn-cerrar-no">Seguir editando</button>
     </div>
   </form>
 </dialog>
@@ -99,435 +131,928 @@ import FsToast from "./FsToast.astro";
 
 <style is:global>
   #panel {
-    justify-content: flex-start;
     flex-grow: 1;
-    padding: 30px 16px 80px;
+    justify-content: flex-start;
+    margin-top: -100px;
+    padding: 0;
+    background: #e9f1f7;
   }
+
   #panel:has(> #pn-entrada:not([hidden])) {
     justify-content: center;
-    margin-top: -100px;
     padding: 130px 24px 60px;
     background: #cfe6fb url("/img/backgrounds/hero.avif") center 22% / cover;
   }
-  #panel > * {
-    max-width: 1100px;
-  }
+
   #panel [hidden],
   .pn-dialogo [hidden] {
-    display: none;
+    display: none !important;
   }
+
   body:has(#panel) .whatsapp-float,
   body:has(#panel) .icon-cart {
     display: none;
   }
+
   html:has(.pn-dialogo[open]) {
     overflow: hidden;
   }
 
-  .pn-entrada {
-    width: min(360px, 100%);
-    align-items: stretch;
-    padding: 22px;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.82);
-    border-radius: 16px;
-    backdrop-filter: blur(10px);
-  }
-  .pn-entrada h1 {
+  #panel h1,
+  #panel h2,
+  .pn-dialogo h2 {
     padding-left: 0;
-    font-size: 1.27rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-transform: none;
     color: var(--clr-primary);
   }
-  .pn-entrada .pn-campo > span {
+
+  #panel .button1,
+  #panel .button2,
+  .pn-dialogo .button1,
+  .pn-dialogo .button2 {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 44px;
+    padding: 0 18px;
     font-size: 0.93rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--clr-primary);
+    white-space: nowrap;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+    transform: none;
   }
-  .pn-entrada .button1 {
-    width: 100%;
-    height: 46px;
-    justify-content: center;
-    font-size: 0.97rem;
-    letter-spacing: 0;
+
+  #panel .button1,
+  .pn-dialogo .button1 {
+    color: #fff;
     background: var(--clr-primary);
   }
 
-  .pn-campo {
+  #panel .button2,
+  .pn-dialogo .button2 {
+    color: var(--clr-primary);
+    background: color-mix(in srgb, var(--clr-accent) 28%, #fff);
+  }
+
+  #panel .button2.pn-borrar,
+  .pn-dialogo .button2.pn-borrar {
+    color: #a3162f;
+    background: transparent;
+  }
+
+  #panel .button1.pn-rojo,
+  .pn-dialogo .button1.pn-rojo {
+    background: #b4183a;
+  }
+
+  #panel button:disabled,
+  .pn-dialogo button:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+
+  #panel button:focus-visible,
+  .pn-dialogo button:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 2px;
+  }
+
+  .pn-entrada {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 14px;
+    width: min(360px, 100%);
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .pn-entrada h1 {
+    font-size: 1.27rem;
+  }
+
+  .pn-entrada .pn-campo input {
+    background-color: #fff;
+    border-color: #a9c3d4;
+  }
+
+  .pn-campo {
+    display: block;
     width: 100%;
     min-width: 0;
   }
+
   .pn-campo > span {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--clr-dark2);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.89rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--clr-primary);
   }
+
   .pn-campo input,
   .pn-campo select,
   .pn-campo textarea,
-  .pn-entrada-texto,
-  .pn-tarjeta input,
+  .pn-precio input,
   .pn-tecnico input {
+    display: block;
     width: 100%;
     min-width: 0;
-    padding: 11px 13px;
-    font-size: 16px;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 1rem;
     font-weight: 500;
-    color: var(--clr-dark);
-    background: #fff;
-    border: 1.5px solid var(--clr-gray);
+    color: var(--clr-primary);
+    background-color: #f1f6fa;
+    border: 2px solid transparent;
     border-radius: 12px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+
   .pn-campo textarea {
+    height: auto;
+    padding-block: 10px;
+    line-height: 1.5;
     resize: vertical;
-    line-height: 1.6;
   }
+
+  .pn-campo select {
+    cursor: pointer;
+  }
+
+  #panel ::placeholder,
+  .pn-dialogo ::placeholder {
+    color: #5d7280;
+    opacity: 1;
+  }
+
   .pn-campo input:focus,
   .pn-campo select:focus,
   .pn-campo textarea:focus,
-  .pn-entrada-texto:focus,
-  .pn-tarjeta input:focus,
+  .pn-precio input:focus,
   .pn-tecnico input:focus {
+    background-color: #fff;
     border-color: var(--clr-primary);
-    box-shadow: var(--focus-ring);
   }
+
   .pn-error {
-    width: 100%;
-    font-size: 13px;
+    font-size: 0.93rem;
     font-weight: 600;
-    color: var(--clr-danger);
+    color: #a3162f;
   }
+
   .pn-error:empty {
     display: none;
-  }
-  #panel button:disabled,
-  .pn-dialogo button:disabled {
-    opacity: 0.5;
-    cursor: wait;
   }
 
   .pn-contenido {
     width: 100%;
+    max-width: none;
   }
-  .pn-barra {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .pn-pestanas {
-    gap: 8px;
-    order: 3;
+
+  .pn-ancho {
     width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
   }
-  .pn-pestanas .button2 {
-    flex: 1;
+
+  .pn-cabeza {
+    padding: 116px 24px 22px;
+    background: #cfe6fb url("/img/backgrounds/hero.avif") center 22% / cover;
   }
-  .pn-nota {
-    margin: 12px 0 18px;
-    font-size: 12px;
+
+  .pn-cabeza .pn-ancho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
   }
+
+  .pn-titulo h1 {
+    font-size: clamp(1.59rem, 3.18vw, 2.12rem);
+    font-weight: 800;
+  }
+
+  .pn-titulo p {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--clr-primary);
+  }
+
+  .pn-pestanas {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+  }
+
+  .pn-pestanas button,
+  .pn-salir {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    background: transparent;
+    border: 0;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .pn-pestanas span {
+    margin-left: 4px;
+    font-weight: 500;
+  }
+
+  .pn-pestanas [aria-pressed="true"] {
+    color: #fff;
+    background: var(--clr-primary);
+  }
+
+  .pn-salir {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .pn-cuerpo {
+    padding: 20px 24px 110px;
+    max-width: 1128px;
+  }
+
   .pn-vista {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
+
   .pn-herramientas {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .pn-herramientas .pn-entrada-texto {
-    flex: 1 1 220px;
-  }
-  .pn-herramientas .button1 {
-    flex: 1 1 auto;
-    justify-content: center;
-    min-height: 46px;
-  }
-  .pn-categorias {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
+    display: flex;
     gap: 8px;
-    padding-bottom: 6px;
-    overflow-x: auto;
   }
-  .pn-categorias .button2 {
-    flex-shrink: 0;
-    font-size: 11px;
+
+  .pn-buscador {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pn-buscador i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    font-size: 15px;
+    color: var(--clr-primary);
+    pointer-events: none;
+  }
+
+  .pn-buscador input,
+  .pn-texto {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--clr-primary);
+    background: #fff;
+    border: 0;
+    border-radius: 12px;
+    outline: none;
+  }
+
+  .pn-buscador input {
+    padding-left: 42px;
+  }
+
+  .pn-buscador input:focus,
+  .pn-texto:focus {
+    box-shadow: 0 0 0 3px var(--clr-accent);
+  }
+
+  .pn-solo-pc {
+    display: none;
+  }
+
+  .pn-categorias {
+    display: flex;
+    gap: 6px;
+    min-height: 38px;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #panel .pn-categorias .button2 {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #fff;
+    border-radius: 50px;
+  }
+
+  #panel .pn-categorias .button2.active {
+    color: #fff;
+    background: var(--clr-primary);
+  }
+
+  #panel .pn-categorias .button2.pn-aviso:not(.active) {
+    background: #fff3cf;
   }
 
   .pn-lista {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-    gap: 16px;
-  }
-  .pn-vacio {
-    grid-column: 1 / -1;
-    padding: 40px 0;
-    text-align: center;
-  }
-  .pn-silueta {
-    height: 372px;
-    background: var(--clr-gray);
-    border-radius: 18px;
-    animation: pn-latido 1.2s ease-in-out infinite alternate;
-  }
-  @keyframes pn-latido {
-    to {
-      opacity: 0.45;
-    }
-  }
-  .pn-tarjeta {
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border: 1px solid var(--clr-gray);
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-  }
-  .pn-tarjeta-foto {
-    display: block;
-    width: 100%;
-    padding: 0;
-    background: #fff;
-    border: none;
-    cursor: pointer;
-  }
-  .pn-tarjeta-foto img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    padding: 14px;
-    object-fit: contain;
-  }
-  .pn-tarjeta-cuerpo {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 14px 14px;
-  }
-  .pn-tarjeta-categoria {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--clr-dark2);
-  }
-  .pn-tarjeta-nombre {
-    flex: 1;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--clr-dark);
-  }
-  .pn-tarjeta .pn-campo > span {
-    font-size: 10px;
-  }
-  .pn-tarjeta input {
-    padding: 9px 10px;
-  }
-  .pn-doble {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .pn-tarjeta-botones {
-    gap: 8px;
-  }
-  .pn-tarjeta-botones > button {
-    flex: 1;
-    justify-content: center;
-    padding: 10px 8px;
-    font-size: 12px;
-    letter-spacing: 1px;
+    gap: 22px;
+    margin-top: 6px;
   }
 
-  .pn-lista-tecnicos {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  .pn-grupo-cabeza {
+    display: grid;
+    align-items: end;
+    margin-bottom: 8px;
   }
-  .pn-tecnico {
-    flex-wrap: wrap;
+
+  .pn-grupo-cabeza h2 {
+    font-size: 1.2rem;
+  }
+
+  .pn-grupo-cabeza h2 span {
+    margin-left: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--clr-dark2);
+  }
+
+  .pn-grupo-cabeza > span {
+    display: none;
+    padding-left: 16px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: var(--clr-dark2);
+  }
+
+  .pn-filas {
+    display: grid;
+    gap: 6px;
+  }
+
+  .pn-fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     padding: 10px;
     background: #fff;
-    border: 1px solid var(--clr-gray);
-    border-radius: 16px;
+    border-radius: 14px;
+    scroll-margin-block: 100px;
   }
-  .pn-tecnico input {
-    flex: 1 1 160px;
+
+  .pn-abrir {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 0 8px 0 0;
+    text-align: left;
+    color: var(--clr-primary);
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
   }
-  .pn-tecnico button {
+
+  .pn-abrir img {
     flex-shrink: 0;
-    min-height: 44px;
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
   }
-  .pn-tecnico:has(.button1:not([hidden])) input {
-    flex-basis: 100%;
-  }
-  .pn-tecnico:has(.button1:not([hidden])) button {
+
+  .pn-abrir > span {
     flex: 1;
-    justify-content: center;
+    min-width: 0;
   }
-  .pn-borrar {
-    color: var(--clr-danger);
+
+  .pn-abrir strong,
+  .pn-abrir small {
+    display: block;
+    line-height: 1.35;
+  }
+
+  .pn-abrir strong {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .pn-abrir small {
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--clr-dark2);
+  }
+
+  .pn-abrir em {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 1px 8px;
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 600;
+    background: #fff3cf;
+    border-radius: 6px;
+  }
+
+  .pn-abrir > i {
+    flex-shrink: 0;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .pn-precio span {
+    display: block;
+    margin: 0 0 3px 2px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--clr-dark2);
+  }
+
+  .pn-precio input {
+    font-weight: 600;
+  }
+
+  .pn-precio input[data-campo="anterior"] {
+    font-weight: 500;
+  }
+
+  .pn-precio input.pn-cambiado {
+    background-color: color-mix(in srgb, var(--clr-accent) 28%, #fff);
+    border-color: var(--clr-accent);
+  }
+
+  .pn-nota-precio {
+    grid-column: 1 / -1;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #a3162f;
+  }
+
+  .pn-vacio {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 14px;
+  }
+
+  .pn-silueta {
+    height: 68px;
+    background: #fff;
+    border-radius: 14px;
+  }
+
+  @keyframes pn-latido {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pn-silueta {
+      animation: pn-latido 1.2s ease-in-out infinite;
+    }
+  }
+
+  .pn-pendientes {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: min(560px, calc(100% - 24px));
+    max-width: none;
+    padding: 8px 8px 8px 18px;
+    background: var(--clr-primary);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-50%);
+  }
+
+  .pn-pendientes p {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .pn-pendientes button {
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.93rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .pn-descartar {
+    color: #fff;
+    background: transparent;
+  }
+
+  .pn-guardar-todo {
+    color: var(--clr-primary);
+    background: var(--clr-accent);
+  }
+
+  body:has(#pn-pendientes:not([hidden])) #pn-toast {
+    bottom: 92px;
+  }
+
+  .pn-lista-tecnicos {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pn-tecnico {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px;
+    background: #fff;
+    border-radius: 14px;
+  }
+
+  .pn-tecnico input {
+    flex: 1;
+    font-weight: 600;
+    background-color: transparent;
+  }
+
+  .pn-tecnico strong {
+    flex: 1;
+    min-width: 0;
+    padding-left: 14px;
+    font-size: 0.97rem;
+    line-height: 1.3;
+    color: var(--clr-primary);
+  }
+
+  #panel .pn-tecnico .pn-borrar {
+    width: 44px;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  #panel .pn-tecnico .button1,
+  #panel .pn-tecnico .button2:not(.pn-borrar) {
+    padding: 0 14px;
   }
 
   .pn-dialogo {
-    width: min(560px, calc(100% - 20px));
+    width: min(860px, calc(100% - 20px));
+    max-width: none;
     max-height: 94dvh;
     margin: auto;
-    color: var(--clr-dark);
-    background: var(--clr-white);
+    color: var(--clr-primary);
+    background: #fff;
     border: none;
-    border-radius: 20px;
+    border-radius: 18px;
     box-shadow: var(--shadow-lg);
     overflow: hidden;
   }
+
   .pn-dialogo::backdrop {
-    background: var(--modal-backdrop);
-    backdrop-filter: blur(6px);
+    background: rgba(var(--rgb-primary), 0.55);
   }
+
   .pn-ficha {
     display: flex;
     flex-direction: column;
     max-height: 94dvh;
   }
+
   .pn-ficha-cabeza {
+    display: flex;
     flex-shrink: 0;
+    align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    background: var(--clr-primary);
+    padding: 14px 14px 10px 20px;
   }
+
   .pn-ficha-cabeza h2 {
-    font-size: 14px;
-    color: #fff;
+    font-size: 1.33rem;
   }
+
   .pn-cerrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 40px;
     height: 40px;
-    font-size: 16px;
-    color: #fff;
-    background: transparent;
-    border: none;
+    font-size: 15px;
+    color: var(--clr-primary);
+    background: #f1f6fa;
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
   }
+
   .pn-ficha-cuerpo {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    gap: 14px;
+    align-content: start;
+    gap: 16px;
     min-height: 0;
-    padding: 18px;
+    padding: 6px 20px 20px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .pn-ficha-error {
-    flex-shrink: 0;
-    padding: 10px 18px;
-    background: var(--clr-modal-error);
+
+  .pn-ficha-datos {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
   }
-  .pn-ficha-pie {
-    flex-shrink: 0;
-    justify-content: space-between;
+
+  .pn-doble {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    padding: 12px 18px;
-    background: #fff;
-    border-top: 1px solid var(--clr-gray);
   }
-  .pn-ficha-pie .button1 {
-    margin-left: auto;
-  }
-  .pn-ficha-pie button {
-    min-height: 44px;
-  }
+
   .pn-fotos {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
   }
+
   .pn-foto {
     position: relative;
-    width: 92px;
-    height: 92px;
-    background: #fff;
-    border: 1px solid var(--clr-gray);
-    border-radius: 14px;
+    aspect-ratio: 1;
   }
-  .pn-foto img {
+
+  .pn-foto-ver {
     width: 100%;
     height: 100%;
     padding: 6px;
+    background: #fff;
+    border: 2px solid #dbe6ee;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .pn-foto:first-child .pn-foto-ver {
+    border-color: var(--clr-accent);
+    cursor: default;
+  }
+
+  .pn-foto-ver img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
+
   .pn-foto-quitar {
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 30px;
     height: 30px;
     font-size: 12px;
     color: #fff;
-    background: var(--clr-danger);
-    border: 2px solid #fff;
+    background: var(--clr-primary);
+    border: 0;
     border-radius: 50%;
     cursor: pointer;
   }
+
   .pn-foto-agregar {
-    width: 92px;
-    height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--clr-dark2);
-    background: transparent;
-    border: 2px dashed var(--clr-gray);
-    border-radius: 14px;
+    aspect-ratio: 1;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    background: #f1f6fa;
+    border: 2px dashed #a9c3d4;
+    border-radius: 12px;
     cursor: pointer;
   }
+
   .pn-foto-agregar i {
     font-size: 20px;
   }
-  .pn-boton-rojo {
-    background-color: var(--clr-danger);
+
+  .pn-ficha-fotos p {
+    margin-top: 8px;
+    font-size: 0.87rem;
+  }
+
+  .pn-ficha-error {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    background: var(--clr-modal-error);
+  }
+
+  .pn-ficha-pie {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #f1f6fa;
+  }
+
+  .pn-ficha-pie strong {
+    flex: 1 1 100%;
+    font-size: 0.97rem;
+  }
+
+  .pn-ficha-pie:has(strong) button {
+    flex: 1;
+    padding: 0 8px;
+  }
+
+  .pn-ficha-pie #pn-ficha-guardar {
+    min-width: 130px;
+    margin-left: auto;
   }
 
   @media (hover: hover) {
-    .pn-boton-rojo:hover {
-      background-color: var(--clr-danger);
+    #panel .button1:not(:disabled):hover,
+    .pn-dialogo .button1:not(:disabled):hover {
+      background: var(--clr-primary-mid);
     }
+
+    #panel .button2:not(.active, .pn-borrar):hover,
+    .pn-dialogo .button2:not(.pn-borrar):hover {
+      color: var(--clr-primary);
+      background: color-mix(in srgb, var(--clr-accent) 55%, #fff);
+    }
+
+    #panel .button2.pn-borrar:hover,
+    .pn-dialogo .button2.pn-borrar:hover {
+      background: var(--clr-modal-error);
+    }
+
+    #panel .button1.pn-rojo:hover,
+    .pn-dialogo .button1.pn-rojo:hover {
+      background: #941230;
+    }
+
+    .pn-pestanas button:not([aria-pressed="true"]):hover,
+    .pn-salir:hover {
+      background: #fff;
+    }
+
+    .pn-abrir:hover > i {
+      transform: translateX(3px);
+    }
+
+    .pn-tecnico input:hover:not(:focus) {
+      background-color: #f1f6fa;
+    }
+
     .pn-foto-agregar:hover {
       border-color: var(--clr-primary);
     }
   }
 
   @media (min-width: 750px) {
-    .pn-tecnico:has(.button1:not([hidden])) input {
-      flex-basis: 160px;
+    .pn-cabeza {
+      padding-block: 120px 28px;
     }
-    .pn-tecnico:has(.button1:not([hidden])) button {
-      flex: 0 0 auto;
+
+    .pn-cabeza .pn-ancho {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
     }
+
     .pn-pestanas {
-      order: 0;
-      width: auto;
+      grid-row: auto;
+      grid-column: auto;
     }
+
+    .pn-salir {
+      height: 48px;
+      border-radius: 14px;
+    }
+
+    .pn-cuerpo {
+      padding-top: 28px;
+    }
+
+    .pn-solo-pc {
+      display: inline;
+    }
+
     .pn-categorias {
       flex-wrap: wrap;
+      margin-inline: 0;
+      padding-inline: 0;
     }
-    .pn-herramientas .button1 {
-      flex: 0 0 auto;
+
+    #panel .pn-categorias .button2 {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+    }
+
+    .pn-grupo-cabeza,
+    .pn-fila {
+      grid-template-columns: minmax(0, 1fr) 150px 150px;
+      align-items: center;
+      column-gap: 8px;
+    }
+
+    .pn-grupo-cabeza {
+      padding-inline: 10px;
+    }
+
+    .pn-grupo-cabeza > span {
+      display: block;
+    }
+
+    .pn-abrir {
+      grid-column: auto;
+    }
+
+    .pn-precio span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .pn-nota-precio {
+      text-align: right;
+    }
+
+    .pn-lista-tecnicos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pn-ficha-cuerpo {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .pn-fotos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pn-ficha-pie strong {
+      flex: 1;
+    }
+
+    .pn-ficha-pie:has(strong) button {
+      flex: none;
+      padding: 0 18px;
+    }
+
+    .pn-foto:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 3;
     }
   }
 </style>
@@ -537,14 +1062,17 @@ import FsToast from "./FsToast.astro";
     "https://script.google.com/macros/s/AKfycbzO7TUz_kLC2dQBo4p-su7O0ltJ2NMoX8H7JbXXey6FUwNEe60XOIkw9K4UDbhLmzpX/exec";
   const TOKEN_KEY = "fs_panel_token";
   const SIN_FOTO = "/img/branding/icon.png";
-  const TODAS = "TODOS";
+  const TODAS = "__todas__";
+  const SIN_PRECIO = "__sin_precio__";
   const NUEVA = "__nueva__";
   const FOTOS_MAX = 8;
   const FOTO_LADO = 1200;
 
   const $ = (id) => document.getElementById(id);
   const estado = { productos: [], tecnicos: [], categoria: TODAS, busqueda: "", abierto: null, fotos: [] };
+  const cambios = new Map();
   let ocupado = false;
+  let alAbrir = "";
 
   const crear = (etiqueta, clase = "", texto = "") => {
     const el = document.createElement(etiqueta);
@@ -552,17 +1080,55 @@ import FsToast from "./FsToast.astro";
     if (texto) el.textContent = texto;
     return el;
   };
-  const normalizar = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const icono = (nombre) => {
+    const i = crear("i", "bi bi-" + nombre);
+    i.setAttribute("aria-hidden", "true");
+    return i;
+  };
+  const boton = (clase, texto) => {
+    const b = crear("button", clase, texto);
+    b.type = "button";
+    return b;
+  };
+  const normalizar = (t) =>
+    String(t || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/(\d)[.,](?=\d{3})/g, "$1");
   const aNumero = (t) => {
     const d = String(t ?? "").replace(/\D/g, "");
     return d ? Number(d) : null;
   };
-  const aDinero = (n) => (n ? n.toLocaleString("es-CO") : "");
+  const conPuntos = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const aDinero = (n) => (n ? conPuntos(n) : "");
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  const nombreCategoria = (c) =>
+    c
+      .replace(/^#/, "")
+      .replace(/\p{L}+/gu, (w) => (["LG", "AI"].includes(w) ? w : w[0].toUpperCase() + w.slice(1).toLowerCase()));
+
+  function partirNombre(nombre) {
+    let resto = nombre.replace(/aire\s+acondicionado/i, " ");
+    const tomar = (patron) => {
+      const hallado = resto.match(patron);
+      if (!hallado) return "";
+      resto = resto.replace(hallado[0], " ");
+      return hallado[1];
+    };
+    const btu = tomar(/(\d[\d.]*(?:\s*\+\s*\d[\d.]*)?)\s*BTU/i);
+    const voltaje = tomar(/\b(\d{3})\s*V\b/i);
+    const marca = tomar(/\b(Mabe|LG|Hisense)\b/i);
+    const tipo = resto.replace(/\s+/g, " ").trim();
+    return {
+      titulo: btu ? btu.replace(/\d[\d.]*/g, (n) => conPuntos(n.replace(/\./g, ""))) + " BTU" : tipo || nombre,
+      detalle: [btu && tipo, voltaje && voltaje + "V", marca].filter(Boolean).join(" · "),
+    };
+  }
 
   let avisoReloj;
-  function avisar(mensaje, icono = "✅") {
+  function avisar(mensaje) {
     clearTimeout(avisoReloj);
-    $("pn-toast-icon").textContent = icono;
     $("pn-toast-msg").textContent = mensaje;
     $("pn-toast").classList.add("fs-toast-visible");
     avisoReloj = setTimeout(() => $("pn-toast").classList.remove("fs-toast-visible"), 3200);
@@ -603,46 +1169,46 @@ import FsToast from "./FsToast.astro";
     return json;
   }
 
-  async function cambiar(accion, extra, boton, mensaje) {
+  async function cambiar(accion, extra, b, mensaje) {
     if (ocupado) {
-      avisar("Espera, estoy guardando lo anterior", "⏳");
+      avisar("Espera, estoy guardando lo anterior.");
       return "ocupado";
     }
     ocupado = true;
-    const texto = boton.innerHTML;
-    boton.style.minWidth = `${boton.offsetWidth}px`;
-    boton.disabled = true;
-    boton.textContent = "Guardando...";
+    const contenido = [...b.childNodes];
+    b.style.minWidth = `${b.offsetWidth}px`;
+    b.disabled = true;
+    b.textContent = "Guardando…";
     try {
       recibir(await pedir(accion, extra));
       avisar(mensaje);
       return "";
     } catch (err) {
-      avisar(err.message, "❌");
+      if (!$("pn-ficha").open) avisar(err.message);
       return err.message;
     } finally {
       ocupado = false;
-      boton.disabled = false;
-      boton.innerHTML = texto;
-      boton.style.minWidth = "";
+      b.disabled = false;
+      b.replaceChildren(...contenido);
+      b.style.minWidth = "";
     }
   }
 
   function recibir(json) {
-    const pendientes = new Map();
-    document.querySelectorAll(".pn-tarjeta.pn-cambiada").forEach((t) => {
-      const [precio, anterior] = t.querySelectorAll("input");
-      pendientes.set(t.dataset.id, [precio.value, anterior.value]);
-    });
     estado.productos = json.productos;
     estado.tecnicos = json.tecnicos;
-    pintarTodo(pendientes);
+    const ids = new Set(estado.productos.map((p) => p.id));
+    [...cambios.keys()].filter((id) => !ids.has(id)).forEach((id) => cambios.delete(id));
+    pintarTodo();
   }
 
-  function pintarTodo(pendientes) {
+  function pintarTodo() {
+    $("pn-total-productos").textContent = estado.productos.length || "";
+    $("pn-total-tecnicos").textContent = estado.tecnicos.length || "";
     pintarCategorias();
-    pintarProductos(pendientes);
+    pintarProductos();
     pintarTecnicos();
+    pintarPendientes();
   }
 
   function mostrarPanel(dentro) {
@@ -656,22 +1222,35 @@ import FsToast from "./FsToast.astro";
     mostrarPanel(false);
   }
 
+  function vacio(texto, accion) {
+    const caja = crear("div", "pn-vacio");
+    caja.append(crear("p", "", texto));
+    if (accion) {
+      const b = boton("button2", accion.texto);
+      b.addEventListener("click", accion.hacer);
+      caja.append(b);
+    }
+    return caja;
+  }
+
   async function abrirPanel() {
     mostrarPanel(true);
-    $("pn-lista").replaceChildren(...Array.from({ length: 8 }, () => crear("div", "pn-silueta")));
+    const siluetas = crear("div", "pn-filas");
+    siluetas.append(...Array.from({ length: 8 }, () => crear("div", "pn-silueta")));
+    $("pn-lista").replaceChildren(siluetas);
     try {
       recibir(await pedir("datos"));
     } catch (err) {
-      $("pn-lista").replaceChildren(crear("p", "pn-vacio", err.message));
+      $("pn-lista").replaceChildren(vacio(err.message, { texto: "Intentar de nuevo", hacer: abrirPanel }));
     }
   }
 
   $("pn-entrada").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const boton = $("pn-entrar");
+    const b = $("pn-entrar");
     $("pn-entrada-error").textContent = "";
-    boton.disabled = true;
-    boton.textContent = "Entrando...";
+    b.disabled = true;
+    b.textContent = "Entrando…";
     try {
       const json = await pedir("entrar", { clave: $("pn-clave").value });
       ponerToken(json.token);
@@ -680,33 +1259,46 @@ import FsToast from "./FsToast.astro";
     } catch (err) {
       $("pn-entrada-error").textContent = err.message;
     } finally {
-      boton.disabled = false;
-      boton.textContent = "Entrar";
+      b.disabled = false;
+      b.textContent = "Entrar";
     }
   });
 
-  $("pn-salir").addEventListener("click", cerrarSesion);
+  $("pn-salir").addEventListener("click", () => {
+    if (cambios.size) avisar("Primero guarda o descarta los precios.");
+    else cerrarSesion();
+  });
 
-  document.querySelectorAll("[data-pestana]").forEach((boton) => {
-    boton.addEventListener("click", () => {
-      document.querySelectorAll("[data-pestana]").forEach((b) => b.classList.toggle("active", b === boton));
-      $("pn-productos").hidden = boton.dataset.pestana !== "productos";
-      $("pn-tecnicos").hidden = boton.dataset.pestana !== "tecnicos";
+  document.querySelectorAll("[data-pestana]").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("[data-pestana]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("pn-productos").hidden = b.dataset.pestana !== "productos";
+      $("pn-tecnicos").hidden = b.dataset.pestana !== "tecnicos";
     });
   });
 
   const categorias = () => [...new Set(estado.productos.map((p) => p.categoria).filter(Boolean))];
 
   function pintarCategorias() {
-    const lista = [TODAS, ...categorias()];
-    if (!lista.includes(estado.categoria)) estado.categoria = TODAS;
+    const sinPrecio = estado.productos.filter((p) => !p.precio).length;
+    const lista = [
+      { clave: TODAS, texto: "Todos" },
+      ...(sinPrecio ? [{ clave: SIN_PRECIO, texto: `Sin precio (${sinPrecio})`, clase: " pn-aviso" }] : []),
+      ...categorias().map((c) => ({ clave: c, texto: nombreCategoria(c) })),
+    ];
+    if (!lista.some((c) => c.clave === estado.categoria)) estado.categoria = TODAS;
     $("pn-categorias").replaceChildren(
-      ...lista.map((c) => {
-        const b = crear("button", "button2" + (c === estado.categoria ? " active" : ""), c);
-        b.type = "button";
+      ...lista.map(({ clave, texto, clase = "" }) => {
+        const activa = clave === estado.categoria;
+        const b = boton("button2" + clase + (activa ? " active" : ""), texto);
+        b.setAttribute("aria-pressed", String(activa));
         b.addEventListener("click", () => {
-          estado.categoria = c;
-          pintarCategorias();
+          estado.categoria = clave;
+          $("pn-categorias").querySelectorAll("button").forEach((x) => {
+            x.classList.toggle("active", x === b);
+            x.setAttribute("aria-pressed", String(x === b));
+          });
+          b.scrollIntoView({ block: "nearest", inline: "center" });
           pintarProductos();
         });
         return b;
@@ -714,100 +1306,165 @@ import FsToast from "./FsToast.astro";
     );
   }
 
-  function ponerFoto(img, url) {
+  function ponerFoto(img, url, alFallar) {
     img.referrerPolicy = "no-referrer";
     img.onerror = () => {
       img.onerror = null;
       img.src = SIN_FOTO;
+      alFallar?.();
     };
     img.src = url || SIN_FOTO;
   }
 
-  function campoDinero(titulo, valor, vacio) {
-    const etiqueta = crear("label", "pn-campo");
-    const input = crear("input", "pn-dinero");
-    input.type = "text";
-    input.inputMode = "numeric";
-    input.autocomplete = "off";
-    input.placeholder = vacio;
-    input.value = aDinero(valor);
-    etiqueta.append(crear("span", "", titulo), input);
-    return { etiqueta, input };
-  }
+  const preciosDe = (p) => cambios.get(p.id) || { precio: p.precio || null, anterior: p.anterior || null };
 
-  function tarjeta(p, pendiente) {
-    const caja = crear("article", "pn-tarjeta");
+  function fila(p) {
+    const caja = crear("li", "pn-fila");
     caja.dataset.id = p.id;
+    const { titulo, detalle } = partirNombre(p.nombre);
 
-    const foto = crear("button", "pn-tarjeta-foto");
-    foto.type = "button";
-    foto.setAttribute("aria-label", "Editar " + p.nombre);
+    const abrir = boton("pn-abrir");
+    abrir.setAttribute("aria-label", "Editar " + p.nombre);
     const img = crear("img");
     img.alt = "";
     img.loading = "lazy";
-    ponerFoto(img, p.fotos[0]);
-    foto.append(img);
-    foto.addEventListener("click", () => abrirFicha(p));
+    img.width = 64;
+    img.height = 48;
+    const texto = crear("span");
+    texto.append(crear("strong", "", titulo), crear("small", "", detalle));
+    const alertar = (t) => texto.append(crear("em", "", t));
+    if (!p.fotos.length) alertar("Sin foto");
+    ponerFoto(img, p.fotos[0], () => alertar("La foto no abre"));
+    abrir.append(img, texto, icono("chevron-right"));
+    abrir.addEventListener("click", () => abrirFicha(p));
 
-    const precio = campoDinero("Precio", p.precio, "Consultar");
-    const anterior = campoDinero("Antes", p.anterior, "Sin oferta");
-    const precios = crear("div", "pn-doble");
-    precios.append(precio.etiqueta, anterior.etiqueta);
-
-    const editar = crear("button", "button2", "Editar");
-    editar.type = "button";
-    editar.addEventListener("click", () => abrirFicha(p));
-    const guardar = crear("button", "button1", "Guardar");
-    guardar.type = "button";
-    guardar.hidden = true;
-    const botones = crear("div", "pn-tarjeta-botones flex-row");
-    botones.append(editar, guardar);
-
-    const revisar = () => {
-      const cambio = aNumero(precio.input.value) !== (p.precio || null) || aNumero(anterior.input.value) !== (p.anterior || null);
-      guardar.hidden = !cambio;
-      caja.classList.toggle("pn-cambiada", cambio);
-    };
-    precios.addEventListener("input", revisar);
-    if (pendiente) {
-      [precio.input.value, anterior.input.value] = pendiente;
-      revisar();
-    }
-    const guardarPrecios = () => {
-      if (guardar.hidden) return;
-      const producto = { ...p, precio: aNumero(precio.input.value), anterior: aNumero(anterior.input.value) };
-      caja.classList.remove("pn-cambiada");
-      cambiar("guardarProducto", { producto }, guardar, "Precio guardado").then((error) => {
-        if (error) revisar();
-      });
-    };
-    guardar.addEventListener("click", guardarPrecios);
-    precios.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") guardarPrecios();
+    const nota = crear("p", "pn-nota-precio", "El precio de antes debe ser mayor que el de ahora.");
+    const valores = preciosDe(p);
+    const campos = [
+      ["precio", "Precio", "Consultar"],
+      ["anterior", "Antes", "Sin oferta"],
+    ].map(([campo, nombre, sinValor]) => {
+      const etiqueta = crear("label", "pn-precio");
+      const input = crear("input", "pn-dinero");
+      input.type = "text";
+      input.inputMode = "numeric";
+      input.autocomplete = "off";
+      input.placeholder = sinValor;
+      input.dataset.campo = campo;
+      input.value = aDinero(valores[campo]);
+      etiqueta.append(crear("span", "", nombre), input);
+      return { campo, etiqueta, input };
     });
 
-    const cuerpo = crear("div", "pn-tarjeta-cuerpo");
-    cuerpo.append(
-      crear("span", "pn-tarjeta-categoria", p.categoria || "SIN CATEGORÍA"),
-      crear("p", "pn-tarjeta-nombre", p.nombre),
-      precios,
-      botones,
-    );
-    caja.append(foto, cuerpo);
+    const marcar = () => {
+      const v = preciosDe(p);
+      campos.forEach(({ campo, input }) => input.classList.toggle("pn-cambiado", v[campo] !== (p[campo] || null)));
+      nota.hidden = !(v.precio && v.anterior && v.anterior <= v.precio);
+    };
+    campos.forEach(({ input }) => {
+      input.addEventListener("input", () => {
+        const nuevo = Object.fromEntries(campos.map((c) => [c.campo, aNumero(c.input.value)]));
+        const igual = nuevo.precio === (p.precio || null) && nuevo.anterior === (p.anterior || null);
+        if (igual) cambios.delete(p.id);
+        else cambios.set(p.id, nuevo);
+        marcar();
+        pintarPendientes();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") guardarPrecios();
+      });
+    });
+    marcar();
+    caja.append(abrir, ...campos.map((c) => c.etiqueta), nota);
     return caja;
   }
 
-  function pintarProductos(pendientes = new Map()) {
-    const buscado = normalizar(estado.busqueda);
+  function pintarProductos() {
+    const activo = document.activeElement;
+    const foco = $("pn-lista").contains(activo) && {
+      id: activo.closest("[data-id]")?.dataset.id,
+      campo: activo.dataset.campo,
+      cursor: activo.selectionStart,
+    };
+    const palabras = normalizar(estado.busqueda).split(/\s+/).filter(Boolean);
     const lista = estado.productos.filter(
-      (p) => (estado.categoria === TODAS || p.categoria === estado.categoria) && normalizar(p.nombre).includes(buscado),
+      (p) =>
+        (estado.categoria === TODAS || (estado.categoria === SIN_PRECIO ? !p.precio : p.categoria === estado.categoria)) &&
+        palabras.every((t) => normalizar(p.nombre).includes(t)),
     );
     if (!lista.length) {
-      $("pn-lista").replaceChildren(crear("p", "pn-vacio", "No hay productos aquí."));
+      $("pn-lista").replaceChildren(vacio(estado.productos.length ? "No hay productos con esa búsqueda." : "Todavía no hay productos."));
       return;
     }
-    $("pn-lista").replaceChildren(...lista.map((p) => tarjeta(p, pendientes.get(p.id))));
+    const grupos = new Map();
+    lista.forEach((p) => grupos.set(p.categoria, [...(grupos.get(p.categoria) || []), p]));
+    $("pn-lista").replaceChildren(
+      ...[...grupos].map(([categoria, productos]) => {
+        const grupo = crear("div", "pn-grupo");
+        const cabeza = crear("div", "pn-grupo-cabeza");
+        const titulo = crear("h2", "", categoria ? nombreCategoria(categoria) : "Sin categoría");
+        titulo.append(" ", crear("span", "", String(productos.length)));
+        cabeza.append(titulo, crear("span", "", "Precio"), crear("span", "", "Antes"));
+        const filas = crear("ul", "pn-filas");
+        filas.append(...productos.map(fila));
+        grupo.append(cabeza, filas);
+        return grupo;
+      }),
+    );
+    if (foco?.id) {
+      const caja = $("pn-lista").querySelector(`[data-id="${CSS.escape(foco.id)}"]`);
+      const destino = caja?.querySelector(foco.campo ? `[data-campo="${foco.campo}"]` : ".pn-abrir");
+      destino?.focus({ preventScroll: true });
+      if (foco.campo) destino?.setSelectionRange(foco.cursor, foco.cursor);
+    }
   }
+
+  function pintarPendientes(texto = "") {
+    $("pn-pendientes").hidden = !cambios.size;
+    $("pn-pendientes-texto").textContent = texto || plural(cambios.size, "precio sin guardar", "precios sin guardar");
+  }
+
+  async function guardarPrecios() {
+    if (!cambios.size) return;
+    if (ocupado) {
+      avisar("Espera, estoy guardando lo anterior.");
+      return;
+    }
+    ocupado = true;
+    const botones = [$("pn-guardar-todo"), $("pn-descartar")];
+    botones.forEach((b) => (b.disabled = true));
+    const cola = [...cambios.keys()];
+    let hechos = 0;
+    let fallo = "";
+    let ultimo = null;
+    for (const id of cola) {
+      const producto = estado.productos.find((p) => p.id === id);
+      const enviado = cambios.get(id);
+      if (!producto || !enviado) continue;
+      pintarPendientes(cola.length > 1 ? `Guardando ${hechos + 1} de ${cola.length}…` : "Guardando…");
+      try {
+        ultimo = await pedir("guardarProducto", { producto: { ...producto, ...enviado } });
+        const ahora = cambios.get(id);
+        if (ahora && ahora.precio === enviado.precio && ahora.anterior === enviado.anterior) cambios.delete(id);
+        hechos++;
+      } catch (err) {
+        fallo = err.message;
+        break;
+      }
+    }
+    ocupado = false;
+    botones.forEach((b) => (b.disabled = false));
+    if (ultimo) recibir(ultimo);
+    pintarPendientes(fallo);
+    if (!fallo) avisar(plural(hechos, "precio guardado", "precios guardados"));
+  }
+
+  $("pn-guardar-todo").addEventListener("click", guardarPrecios);
+  $("pn-descartar").addEventListener("click", () => {
+    cambios.clear();
+    pintarProductos();
+    pintarPendientes();
+  });
 
   $("pn-buscar").addEventListener("input", (e) => {
     estado.busqueda = e.target.value;
@@ -815,32 +1472,72 @@ import FsToast from "./FsToast.astro";
   });
 
   document.addEventListener("input", (e) => {
-    if (e.target.classList?.contains("pn-dinero")) e.target.value = aDinero(aNumero(e.target.value));
+    const input = e.target;
+    if (!input.classList?.contains("pn-dinero")) return;
+    const antes = input.value.slice(0, input.selectionStart).replace(/\D/g, "").length;
+    input.value = aDinero(aNumero(input.value));
+    let cursor = 0;
+    for (let vistos = 0; vistos < antes && cursor < input.value.length; cursor++) {
+      if (/\d/.test(input.value[cursor])) vistos++;
+    }
+    input.setSelectionRange(cursor, cursor);
   });
 
+  const leerFicha = () =>
+    JSON.stringify([
+      ...["pn-nombre", "pn-precio", "pn-anterior", "pn-categoria", "pn-categoria-nueva", "pn-detalles"].map((id) => $(id).value),
+      estado.fotos,
+    ]);
+  const fichaCambio = () => $("pn-ficha").open && leerFicha() !== alAbrir;
+
+  window.addEventListener("beforeunload", (e) => {
+    if (cambios.size || fichaCambio()) e.preventDefault();
+  });
+
+  function verPie(cual) {
+    document.querySelectorAll("[data-pie]").forEach((pie) => {
+      pie.hidden = pie.dataset.pie !== cual;
+    });
+  }
+
   function abrirFicha(p) {
+    if (ocupado) {
+      avisar("Espera, estoy guardando lo anterior.");
+      return;
+    }
+    const precios = p ? preciosDe(p) : {};
     estado.abierto = p;
     estado.fotos = p ? [...p.fotos] : [];
-    $("pn-ficha-titulo").textContent = p ? "Editar producto" : "Nuevo producto";
+    $("pn-ficha-titulo").textContent = p ? "Editar producto" : "Producto nuevo";
     $("pn-ficha-error").textContent = "";
     $("pn-nombre").value = p?.nombre || "";
-    $("pn-precio").value = aDinero(p?.precio);
-    $("pn-anterior").value = aDinero(p?.anterior);
+    $("pn-precio").value = aDinero(precios.precio);
+    $("pn-anterior").value = aDinero(precios.anterior);
     $("pn-detalles").value = p?.detalles || "";
     $("pn-ficha-borrar").hidden = !p;
-    preguntarBorrar(false);
-    const elegida = p?.categoria || (estado.categoria === TODAS ? "" : estado.categoria);
-    const vacia = new Option("Elegir...", "");
+    verPie("normal");
     $("pn-categoria").replaceChildren(
-      vacia,
-      ...categorias().map((c) => new Option(c, c)),
-      new Option("+ Categoría nueva", NUEVA),
+      new Option("Elegir", ""),
+      ...categorias().map((c) => new Option(nombreCategoria(c), c)),
+      new Option("Crear una categoría", NUEVA),
     );
-    $("pn-categoria").value = elegida;
+    $("pn-categoria").value = p?.categoria || (categorias().includes(estado.categoria) ? estado.categoria : "");
     $("pn-categoria-nueva").value = "";
     verCategoriaNueva();
     pintarFotos();
+    alAbrir = leerFicha();
     $("pn-ficha").showModal();
+    $("pn-ficha").querySelector(".pn-ficha-cuerpo").scrollTop = 0;
+  }
+
+  function cerrarFicha() {
+    if (ocupado) return;
+    if (!fichaCambio()) {
+      $("pn-ficha").close();
+      return;
+    }
+    verPie("cerrar");
+    $("pn-cerrar-no").focus();
   }
 
   function verCategoriaNueva() {
@@ -848,29 +1545,38 @@ import FsToast from "./FsToast.astro";
     $("pn-categoria-nueva-campo").hidden = !nueva;
     $("pn-categoria-nueva").required = nueva;
   }
-  $("pn-categoria").addEventListener("change", verCategoriaNueva);
+  $("pn-categoria").addEventListener("change", () => {
+    verCategoriaNueva();
+    if ($("pn-categoria").value === NUEVA) $("pn-categoria-nueva").focus();
+  });
 
   function pintarFotos() {
     const cajas = estado.fotos.map((url, i) => {
       const caja = crear("div", "pn-foto");
+      const ver = boton("pn-foto-ver");
+      ver.setAttribute("aria-label", i ? `Poner la foto ${i + 1} de primera` : "Foto que sale en la tienda");
       const img = crear("img");
-      img.alt = "Foto " + (i + 1);
+      img.alt = "";
       ponerFoto(img, url);
-      const quitar = crear("button", "pn-foto-quitar flex-row");
-      quitar.type = "button";
-      quitar.setAttribute("aria-label", "Quitar foto " + (i + 1));
-      quitar.append(crear("i", "bi bi-x-lg"));
+      ver.append(img);
+      ver.addEventListener("click", () => {
+        if (!i) return;
+        estado.fotos.unshift(...estado.fotos.splice(i, 1));
+        pintarFotos();
+      });
+      const quitar = boton("pn-foto-quitar");
+      quitar.setAttribute("aria-label", "Quitar la foto " + (i + 1));
+      quitar.append(icono("x-lg"));
       quitar.addEventListener("click", () => {
         estado.fotos.splice(i, 1);
         pintarFotos();
       });
-      caja.append(img, quitar);
+      caja.append(ver, quitar);
       return caja;
     });
     if (estado.fotos.length < FOTOS_MAX) {
-      const agregar = crear("button", "pn-foto-agregar flex-column");
-      agregar.type = "button";
-      agregar.append(crear("i", "bi bi-camera"), crear("span", "", "Agregar"));
+      const agregar = boton("pn-foto-agregar");
+      agregar.append(icono("camera"), "Agregar");
       agregar.addEventListener("click", () => $("pn-foto-archivo").click());
       cajas.push(agregar);
     }
@@ -894,6 +1600,7 @@ import FsToast from "./FsToast.astro";
     const archivos = [...e.target.files];
     e.target.value = "";
     const abierto = estado.fotos;
+    $("pn-ficha-error").textContent = "";
     for (const archivo of archivos) {
       if (abierto.length >= FOTOS_MAX) break;
       try {
@@ -906,19 +1613,23 @@ import FsToast from "./FsToast.astro";
   });
 
   $("pn-nuevo").addEventListener("click", () => abrirFicha(null));
-  $("pn-ficha-cerrar").addEventListener("click", () => {
-    if (!ocupado) $("pn-ficha").close();
-  });
+  $("pn-ficha-cerrar").addEventListener("click", cerrarFicha);
+  $("pn-cerrar-no").addEventListener("click", () => verPie("normal"));
+  $("pn-cerrar-si").addEventListener("click", () => $("pn-ficha").close());
   $("pn-ficha").addEventListener("cancel", (e) => {
-    if (e.target === $("pn-ficha") && ocupado) e.preventDefault();
+    if (e.target !== $("pn-ficha")) return;
+    e.preventDefault();
+    cerrarFicha();
   });
 
   $("pn-ficha-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    verPie("normal");
     $("pn-ficha-error").textContent = "";
     const elegida = $("pn-categoria").value;
+    const id = estado.abierto?.id || "";
     const producto = {
-      id: estado.abierto?.id || "",
+      id,
       nombre: $("pn-nombre").value,
       precio: aNumero($("pn-precio").value),
       anterior: aNumero($("pn-anterior").value),
@@ -926,21 +1637,23 @@ import FsToast from "./FsToast.astro";
       detalles: $("pn-detalles").value,
       fotos: estado.fotos,
     };
+    const pendiente = cambios.get(id);
+    cambios.delete(id);
     const error = await cambiar("guardarProducto", { producto }, $("pn-ficha-guardar"), "Producto guardado");
-    if (error) $("pn-ficha-error").textContent = error === "ocupado" ? "" : error;
-    else $("pn-ficha").close();
+    if (!error) {
+      $("pn-ficha").close();
+      return;
+    }
+    if (pendiente) cambios.set(id, pendiente);
+    $("pn-ficha-error").textContent = error === "ocupado" ? "" : error;
   });
 
-  function preguntarBorrar(si) {
-    $("pn-pie-normal").hidden = si;
-    $("pn-pie-borrar").hidden = !si;
-  }
   $("pn-ficha-borrar").addEventListener("click", () => {
-    preguntarBorrar(true);
+    verPie("borrar");
     $("pn-borrar-no").focus();
   });
   $("pn-borrar-no").addEventListener("click", () => {
-    if (!ocupado) preguntarBorrar(false);
+    if (!ocupado) verPie("normal");
   });
   $("pn-borrar-si").addEventListener("click", async () => {
     const error = await cambiar("borrarProducto", { id: estado.abierto.id }, $("pn-borrar-si"), "Producto borrado");
@@ -948,57 +1661,65 @@ import FsToast from "./FsToast.astro";
     else $("pn-ficha").close();
   });
 
+  function filaTecnico(nombre) {
+    const caja = crear("form", "pn-tecnico");
+    const input = crear("input");
+    input.type = "text";
+    input.value = nombre;
+    input.maxLength = 80;
+    input.required = true;
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Nombre de " + nombre);
+    const guardar = crear("button", "button1", "Guardar");
+    guardar.type = "submit";
+    const borrar = boton("button2 pn-borrar");
+    borrar.setAttribute("aria-label", "Borrar a " + nombre);
+    borrar.append(icono("trash"));
+    const pregunta = crear("strong", "", `¿Borrar a ${nombre}?`);
+    const cancelar = boton("button2", "Cancelar");
+    const seguro = boton("button1 pn-rojo", "Borrar");
+
+    const ver = (preguntando) => {
+      const cambio = input.value.trim() !== nombre;
+      input.hidden = preguntando;
+      guardar.hidden = preguntando || !cambio;
+      borrar.hidden = preguntando || cambio;
+      [pregunta, cancelar, seguro].forEach((el) => (el.hidden = !preguntando));
+    };
+    ver(false);
+    input.addEventListener("input", () => ver(false));
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      input.value = nombre;
+      ver(false);
+    });
+    caja.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!guardar.hidden) cambiar("guardarTecnico", { anterior: nombre, nombre: input.value }, guardar, "Técnico guardado");
+    });
+    borrar.addEventListener("click", () => {
+      ver(true);
+      cancelar.focus();
+    });
+    cancelar.addEventListener("click", () => {
+      ver(false);
+      borrar.focus();
+    });
+    seguro.addEventListener("click", async () => {
+      if (await cambiar("borrarTecnico", { nombre }, seguro, "Técnico borrado")) ver(false);
+    });
+    caja.append(input, guardar, borrar, pregunta, cancelar, seguro);
+    return caja;
+  }
+
   function pintarTecnicos() {
-    $("pn-lista-tecnicos").replaceChildren(
-      ...estado.tecnicos.map((nombre) => {
-        const fila = crear("form", "pn-tecnico flex-row");
-        const input = crear("input");
-        input.type = "text";
-        input.value = nombre;
-        input.maxLength = 80;
-        input.required = true;
-        input.autocomplete = "off";
-        input.setAttribute("aria-label", "Nombre de " + nombre);
-        const guardar = crear("button", "button1", "Guardar");
-        guardar.type = "submit";
-        guardar.hidden = true;
-        const borrar = crear("button", "button2 pn-borrar", "Borrar");
-        borrar.type = "button";
-        input.addEventListener("input", () => {
-          guardar.hidden = input.value.trim() === nombre;
-        });
-        fila.addEventListener("submit", (e) => {
-          e.preventDefault();
-          if (!guardar.hidden) cambiar("guardarTecnico", { anterior: nombre, nombre: input.value }, guardar, "Técnico guardado");
-        });
-        const cancelar = crear("button", "button2", "Cancelar");
-        cancelar.type = "button";
-        const seguro = crear("button", "button1 pn-boton-rojo", "Sí, borrar");
-        seguro.type = "button";
-        const preguntar = (si) => {
-          borrar.hidden = si;
-          cancelar.hidden = !si;
-          seguro.hidden = !si;
-        };
-        preguntar(false);
-        borrar.addEventListener("click", () => {
-          preguntar(true);
-          cancelar.focus();
-        });
-        cancelar.addEventListener("click", () => preguntar(false));
-        seguro.addEventListener("click", async () => {
-          if (await cambiar("borrarTecnico", { nombre }, seguro, "Técnico borrado")) preguntar(false);
-        });
-        fila.append(input, guardar, borrar, cancelar, seguro);
-        return fila;
-      }),
-    );
+    $("pn-lista-tecnicos").replaceChildren(...estado.tecnicos.map(filaTecnico));
   }
 
   $("pn-tecnico-nuevo").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const boton = e.currentTarget.querySelector("button");
-    const error = await cambiar("guardarTecnico", { nombre: $("pn-tecnico-nombre").value }, boton, "Técnico agregado");
+    const b = e.currentTarget.querySelector("button");
+    const error = await cambiar("guardarTecnico", { nombre: $("pn-tecnico-nombre").value }, b, "Técnico agregado");
     if (!error) $("pn-tecnico-nombre").value = "";
   });
 
