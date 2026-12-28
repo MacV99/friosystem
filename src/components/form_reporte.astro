@@ -262,7 +262,7 @@ import FsToast from "./FsToast.astro";
     flex-grow: 1;
     width: 100%;
     padding: 32px 24px 50px;
-    background: #e9f1f7;
+    background: var(--fondo-suave);
   }
 
   #reporte-mantenimiento.abierto {
@@ -343,12 +343,12 @@ import FsToast from "./FsToast.astro";
 
   .campo label[data-error]::after {
     content: " " attr(data-error);
-    color: var(--clr-danger);
+    color: var(--control-rojo);
   }
 
   .req {
     font-weight: 700;
-    color: var(--clr-danger);
+    color: var(--control-rojo);
   }
 
   .campo input,
@@ -357,12 +357,12 @@ import FsToast from "./FsToast.astro";
     display: block;
     width: 100%;
     min-width: 0;
-    padding: 0 14px;
+    padding: 0 15px;
     font-size: 1rem;
     font-weight: 500;
     color: var(--clr-primary);
     background-color: var(--campo-fondo);
-    border: 2px solid transparent;
+    border: 1px solid var(--campo-borde);
     border-radius: var(--control-radio);
     scroll-margin-top: 130px;
   }
@@ -384,10 +384,12 @@ import FsToast from "./FsToast.astro";
     outline: none;
     background-color: #fff;
     border-color: var(--clr-primary);
+    box-shadow: 0 0 0 1px var(--clr-primary);
   }
 
   .campo [aria-invalid="true"] {
-    border-color: var(--clr-danger);
+    border-color: var(--control-rojo);
+    box-shadow: 0 0 0 1px var(--control-rojo);
   }
 
   .campo ::placeholder {
@@ -452,7 +454,7 @@ import FsToast from "./FsToast.astro";
     height: 120px;
     color: var(--clr-primary);
     background: #f1f6fa;
-    border: 2px dashed #a9c3d4;
+    border: 2px dashed var(--campo-borde);
     border-radius: var(--control-radio);
     cursor: pointer;
     overflow: hidden;
@@ -660,7 +662,7 @@ import FsToast from "./FsToast.astro";
     gap: 8px;
     font-size: 14px;
     font-weight: 600;
-    color: #8a9aa5;
+    color: #5d7280;
     pointer-events: none;
     transition: opacity 0.2s;
   }
@@ -683,7 +685,7 @@ import FsToast from "./FsToast.astro";
     bottom: 4px;
     left: 0;
     font-size: 13px;
-    color: #8a9aa5;
+    color: #5d7280;
   }
 
   .firma-botones {
@@ -844,7 +846,7 @@ import FsToast from "./FsToast.astro";
 
   .fsr-pend-info .fsr-pend-err {
     font-weight: 600;
-    color: #a3162f;
+    color: var(--control-rojo);
   }
 
   .fsr-pend-acciones {

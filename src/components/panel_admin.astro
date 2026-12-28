@@ -135,7 +135,7 @@ import FsToast from "./FsToast.astro";
     justify-content: flex-start;
     margin-top: -100px;
     padding: 0;
-    background: #e9f1f7;
+    background: var(--fondo-suave);
   }
 
   #panel:has(> #pn-entrada:not([hidden])) {
@@ -204,7 +204,7 @@ import FsToast from "./FsToast.astro";
 
   #panel .button2.pn-borrar,
   .pn-dialogo .button2.pn-borrar {
-    color: #a3162f;
+    color: var(--control-rojo);
     background: transparent;
   }
 
@@ -242,7 +242,7 @@ import FsToast from "./FsToast.astro";
 
   .pn-entrada .pn-campo input {
     background-color: #fff;
-    border-color: #a9c3d4;
+    border-color: var(--campo-borde);
   }
 
   .pn-campo {
@@ -269,12 +269,12 @@ import FsToast from "./FsToast.astro";
     width: 100%;
     min-width: 0;
     height: var(--control-alto);
-    padding: 0 14px;
+    padding: 0 15px;
     font-size: 1rem;
     font-weight: 500;
     color: var(--clr-primary);
     background-color: var(--campo-fondo);
-    border: 2px solid transparent;
+    border: 1px solid var(--campo-borde);
     border-radius: var(--control-radio);
     outline: none;
   }
@@ -308,12 +308,13 @@ import FsToast from "./FsToast.astro";
   .pn-tecnico input:focus {
     background-color: #fff;
     border-color: var(--clr-primary);
+    box-shadow: 0 0 0 1px var(--clr-primary);
   }
 
   .pn-error {
     font-size: 0.93rem;
     font-weight: 600;
-    color: #a3162f;
+    color: var(--control-rojo);
   }
 
   .pn-error:empty {
@@ -611,7 +612,7 @@ import FsToast from "./FsToast.astro";
     font-weight: 500;
   }
 
-  .pn-precio input.pn-cambiado {
+  .pn-precio input.pn-cambiado:not(:focus) {
     background-color: color-mix(in srgb, var(--clr-accent) 28%, #fff);
     border-color: var(--clr-accent);
   }
@@ -620,7 +621,7 @@ import FsToast from "./FsToast.astro";
     grid-column: 1 / -1;
     font-size: 0.87rem;
     font-weight: 600;
-    color: #a3162f;
+    color: var(--control-rojo);
   }
 
   .pn-vacio {
@@ -720,7 +721,11 @@ import FsToast from "./FsToast.astro";
   .pn-tecnico input {
     flex: 1;
     font-weight: 600;
+  }
+
+  .pn-tecnico input:not(:focus) {
     background-color: transparent;
+    border-color: transparent;
   }
 
   .pn-tecnico strong {
@@ -863,7 +868,7 @@ import FsToast from "./FsToast.astro";
     font-weight: 700;
     color: var(--clr-primary);
     background: var(--campo-fondo);
-    border: 2px dashed #a9c3d4;
+    border: 2px dashed var(--campo-borde);
     border-radius: var(--control-radio);
     cursor: pointer;
   }
@@ -928,7 +933,7 @@ import FsToast from "./FsToast.astro";
 
     #panel .button1.pn-rojo:hover,
     .pn-dialogo .button1.pn-rojo:hover {
-      background: #941230;
+      background: var(--control-rojo-oscuro);
     }
 
     .pn-pestanas button:not([aria-pressed="true"]):hover,
