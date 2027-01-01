@@ -750,8 +750,10 @@ import FsToast from "./FsToast.astro";
 
   .pn-dialogo {
     width: min(860px, calc(100% - 20px));
+    top: var(--arriba, 0px);
+    bottom: var(--teclado, 0px);
     max-width: none;
-    max-height: 94dvh;
+    max-height: min(94dvh, calc(var(--alto-visible, 100dvh) - 12px));
     margin: auto;
     color: var(--clr-primary);
     background: #fff;
@@ -768,7 +770,7 @@ import FsToast from "./FsToast.astro";
   .pn-ficha {
     display: flex;
     flex-direction: column;
-    max-height: 94dvh;
+    max-height: min(94dvh, calc(var(--alto-visible, 100dvh) - 12px));
   }
 
   .pn-ficha-cabeza {
@@ -1051,6 +1053,10 @@ import FsToast from "./FsToast.astro";
 </style>
 
 <script>
+  import { initTeclado } from "../scripts/teclado.js";
+
+  initTeclado();
+
   const API_URL =
     "https://script.google.com/macros/s/AKfycbzO7TUz_kLC2dQBo4p-su7O0ltJ2NMoX8H7JbXXey6FUwNEe60XOIkw9K4UDbhLmzpX/exec";
   const TOKEN_KEY = "fs_panel_token";
